@@ -280,7 +280,7 @@ def _select(raw: pd.DataFrame, mapping: dict[str, str]) -> pd.DataFrame:
 
 
 def _clean_text(series: pd.Series) -> pd.Series:
-    text = series.astype("string").str.strip().str.replace(r"\s+", " ", regex=True)
+    text = series.astype("string").str.normalize("NFKC").str.strip().str.replace(r"\s+", " ", regex=True)
     return text.mask(text.isin(["", "nan", "None", "-", "–", "k.A.", "n/a"]))
 
 

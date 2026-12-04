@@ -1,32 +1,41 @@
-"""Seite 8: Netzbetreiber-Suche und Detailansicht (Profil)."""
+"""Netzbetreiber-Profil: Kapazität, Zugang, offene Prüfungen und Verlauf für einen Netzbetreiber."""
+import numpy as np
 import pandas as pd
 import streamlit as st
 
-from src import charts, metrics
+from src import bottleneck as bn
+from src import charts
 from src.context import get_context
-from src.exports import download_buttons, labelled
+from src.data_loader import MODE_DEMO, data_mode
+from src.exports import download_buttons
 from src.filters import add_to_watchlist, max_watchlist, remove_from_watchlist
 from src.name_matching import search_operators
-from src.ui import styled_table, badge, empty_state, gpi_disclaimer, page_header, period_caption, source_box
-from src.utils import TECH_BESS, TECH_PV, TECH_WIND, fmt_date, fmt_int, fmt_mw, fmt_number, fmt_pct, settings
+from src.ui import empty_state, source_box
+from src.utils import fmt_date, fmt_int, fmt_number, settings
 
 ctx = get_context()
-f, win = ctx.f, ctx.win
-page_header("Netzbetreiber-Suche & Profil", "Einzelnen Netzbetreiber finden und im Detail betrachten", ctx)
+f = ctx.f
+demo = data_mode() == MODE_DEMO
+st.title("Netzbetreiber-Profil")
+st.caption("Einen Netzbetreiber suchen und sehen, wie viel bei ihm herein kommt, wie viel er prüft und wie viel offen ist.")
+if demo:
+    st.markdown('<div class="gcm-synthetic">⚠️ Angezeigt werden <b>synthetische, fiktive Beispieldaten</b>.</div>',
+                unsafe_allow_html=True)
 
-names = ctx.ds.operator_names
-if not names:
-    empty_state("Es sind keine Netzbetreiber in den Daten vorhanden.")
+raw = bn.load(demo)
+if raw.empty:
+    empty_state("Die Daten zur Netzbetreiberprüfung sind noch nicht verfügbar. Zum Ausprobieren: Datenbasis „Demo“ wählen.")
+    source_box(ctx)
     st.stop()
+assessed = bn.assess(raw)  # Bewertung relativ zu allen Netzbetreibern
+names = sorted(assessed["operator"].tolist())
 
-query = st.text_input("Netzbetreiber suchen", key="search_query", placeholder="Name oder Namensbestandteil, z. B. „West“ oder „Bayern“",
+query = st.text_input("Netzbetreiber suchen", key="search_query", placeholder="Name oder Namensbestandteil, z. B. „Bochum“",
                       help="Groß-/Kleinschreibung, Umlaute und kleine Tippfehler werden toleriert.")
 results = search_operators(query, names, threshold=settings().get("name_matching", {}).get("search_threshold", 80)) if query else names
 if query and not results:
-    st.warning("Kein passender Netzbetreiber gefunden. Bitte anderen Namensbestandteil versuchen.")
+    st.warning("Kein passender Netzbetreiber gefunden.")
     st.stop()
-if query:
-    st.caption(f"{len(results)} Treffer")
 current = st.session_state.get("profile_operator")
 operator = st.selectbox("Netzbetreiber auswählen", results, index=results.index(current) if current in results else None,
                         placeholder="Netzbetreiber wählen …", key="profile_select")
@@ -35,111 +44,43 @@ if operator is None:
     st.stop()
 st.session_state["profile_operator"] = operator
 
-row = ctx.table_all[ctx.table_all["operator"] == operator]
-gfk_op = ctx.gfk[ctx.gfk["operator"] == operator] if not ctx.gfk.empty else ctx.gfk
-mastr_op = ctx.mastr[ctx.mastr["operator"] == operator] if not ctx.mastr.empty else ctx.mastr
-
+row = assessed[assessed["operator"] == operator].iloc[0]
 a, b = st.columns([3, 1])
 a.subheader(operator)
-in_list = operator in f.watchlist
-if in_list:
+a.markdown(f'<span class="gcm-chip" style="background:{row["status_color"]};color:{"white" if row["status"] in bn.WHITE_TEXT else "#1F2933"}">'
+           f'{row["status_label"]}</span> &nbsp; {row["state"] or ""}', unsafe_allow_html=True)
+if operator in f.watchlist:
     b.button("Aus Beobachtungsliste entfernen", on_click=remove_from_watchlist, args=(operator,), width="stretch")
 else:
     b.button("Zur Beobachtungsliste hinzufügen", on_click=add_to_watchlist, args=([operator],), type="primary",
              width="stretch", disabled=len(f.watchlist) >= max_watchlist())
-if period_caption(win, ctx):
-    st.caption(period_caption(win, ctx))
 
-if row.empty:
-    empty_state("Für diesen Netzbetreiber liegen in der aktuellen Filterauswahl keine Daten vor.")
-    source_box(ctx)
-    st.stop()
-r = row.iloc[0]
-
-st.markdown(f"Vorgänge/Leistung {badge('fakt')} · Zubau im Netzgebiet {badge('proxy')} · Grid Pressure Index {badge('modell')}",
-            unsafe_allow_html=True)
+rank = int((assessed["indicator"] > row["indicator"]).sum() + 1) if pd.notna(row["indicator"]) else None
 k = st.columns(4)
-k[0].metric(ctx.count_label + ("" if ctx.snapshot else " (aktuell)"), fmt_int(r["requests_current"]),
-            delta=fmt_pct(r["change_prev"]) + " ggü. Vorperiode" if pd.notna(r["change_prev"]) else None)
-k[1].metric("Veränderung zum Vorjahr", fmt_pct(r["change_yoy"]),
-            help="'–' wenn für den Vorjahreszeitraum keine Daten vorliegen.")
-k[2].metric("Leistung der Vorgänge (aktuell)", fmt_mw(r["capacity_current_mw"]))
-k[3].metric("Grid Pressure Index", fmt_number(r["gpi"], 1) if pd.notna(r["gpi"]) else "–",
-            help=f"Kategorie: {r['gpi_category']} · Berechnung: {r['gpi_note']}")
-k[3].markdown(f'<span class="gcm-chip" style="background:{r["gpi_color"]};color:white">{r["gpi_category"]}</span>',
-              unsafe_allow_html=True)
-if pd.notna(r.get("processing_days")):
-    k = st.columns(4)
-    k[0].metric("Prüfdauer (Median)", f"{fmt_int(r['processing_days'])} Tage",
-                help="Tage von der MaStR-Registrierung bis zur abgeschlossenen Netzbetreiberprüfung (Median).")
-    k[1].metric("Spanne 25–75 %", f"{fmt_int(r['q25_days'])}–{fmt_int(r['q75_days'])} Tage")
-    k[2].metric("Ungeprüft-Anteil", fmt_pct(r.get("unchecked_share"), signed=False),
-                help="Anteil ungeprüfter Anlagen, deren Registrierung mindestens sechs Monate zurückliegt (laut Quelle).")
-    pt = ctx.table_all["processing_days"].dropna()
-    pos = int((pt < r["processing_days"]).sum()) + 1 if not pt.empty else None
-    k[3].metric("Position (kürzeste zuerst)", f"{pos} von {len(pt)}" if pos else "–",
-                help="Position unter allen Netzbetreibern der aktuellen Filterauswahl.")
-if r.get("has_mastr"):
-    k = st.columns(4)
-    k[0].metric("Neue PV-Anlagen (Zeitraum)", fmt_int(r.get("pv_n")), help=f"{fmt_mw(r.get('pv_mw'))} im zugeordneten Netzgebiet")
-    k[1].metric("Neue Windanlagen (Zeitraum)", fmt_int(r.get("wind_n")), help=f"{fmt_mw(r.get('wind_mw'))}")
-    k[2].metric("Neue Batteriespeicher (Zeitraum)", fmt_int(r.get("bess_n")), help=f"{fmt_mw(r.get('bess_mw'))}")
-    k[3].metric("Neu hinzugekommene Leistung", fmt_mw((r.get("pv_mw") or 0) + (r.get("wind_mw") or 0) + (r.get("bess_mw") or 0)),
-                help="PV + Wind + Batteriespeicher laut Register im gewählten Zeitraum.")
-st.caption(
-    f"Datenvollständigkeit: {fmt_pct(r['completeness'], 0, signed=False)} der Monate mit Vorgangsdaten · Datenqualität: {r['data_quality']} · "
-    f"Datenstand Netzanschlussdaten: {fmt_date(ctx.ds.meta.get('gfk', {}).get('data_stand'))} · "
-    f"Datenstand Register: {fmt_date(ctx.ds.meta.get('mastr', {}).get('data_stand'))}"
-)
-if not r.get("has_mastr") and ctx.ds.meta.get("mastr", {}).get("loaded"):
-    st.warning("Diesem Netzbetreiber sind keine Registerdaten sicher zugeordnet. Zubauwerte fehlen daher; "
-               "mögliche Kandidaten stehen auf der Seite 'Datenqualität' unter 'Prüfbedarf'.")
-st.info("Zubau-, Leistungs- und Indexwerte sind indirekte Indikatoren für Aktivität im Netzgebiet. "
-        "Sie belegen keine Netzengpässe und keine Bearbeitungsdauer.", icon="ℹ️")
+k[0].metric("Offene Prüfungen", fmt_int(row["open"]),
+            delta=f"{'+' if row['open_change'] > 0 else ''}{fmt_int(row['open_change'])} ggü. Vorquartal", delta_color="inverse")
+k[1].metric("Kapazität je Monat", fmt_int(row["capacity"]), help="Ø abgeschlossene Prüfungen je Monat, letzte 12 Monate.")
+k[2].metric("Zugang je Monat", fmt_int(row["inflow"]), help="Ø neu registrierte Anlagen je Monat, letzte 3 Monate.")
+k[3].metric("Auslastung", "–" if not np.isfinite(row["load"]) else f"{fmt_number(row['load'] * 100)} %",
+            help="Zugang ÷ Kapazität. Über 100 %: Es kommt mehr herein, als typischerweise bearbeitet wird.")
+k = st.columns(4)
+k[0].metric("Arbeitsvorrat", "–" if not np.isfinite(row["backlog_months"]) else f"{fmt_number(row['backlog_months'], 1)} Monate",
+            help="Offene Prüfungen ÷ Kapazität.")
+k[1].metric("davon > 60 Tage offen", fmt_int(row["open60"]))
+k[2].metric("Prüfdauer zuletzt", "–" if pd.isna(row["median_recent"]) else f"{fmt_int(row['median_recent'])} Tage",
+            help="Median der in den letzten 3 Monaten abgeschlossenen Prüfungen (Registrierung bis Prüfung).")
+k[3].metric("Rang Überlastungs-Indikator", f"{rank} von {int(assessed['indicator'].notna().sum())}" if rank else "–")
 
-left, right = st.columns(2)
-with left:
-    rng = gfk_op[(gfk_op["month"] >= win.start) & (gfk_op["month"] <= win.end)] if not gfk_op.empty else gfk_op
-    ts = metrics.aggregate_time(rng, "month", {"requests": ("requests", "sum")}, "Monat", by="technology")
-    if not rng.empty and rng["month"].nunique() <= 1 and pd.notna(r.get("processing_days")):
-        allp = ctx.table_all["processing_days"].dropna()
-        fig = charts.histogram(allp, "Einordnung der Prüfdauer (alle Netzbetreiber)", x_title="Prüfdauer (Median, Tage)", height=380)
-        fig.add_vline(x=r["processing_days"], line_color="#C0392B", line_width=3,
-                      annotation_text=operator[:30], annotation_position="top")
-        st.plotly_chart(fig, width="stretch", config=charts.plotly_config("profil_einordnung"))
-    elif ts.empty:
-        st.plotly_chart(charts.empty_figure("Keine Vorgangsdaten"), width="stretch")
-    else:
-        ts = metrics.complete_months(ts, win.start, win.end, "technology", ["requests"])
-        st.plotly_chart(charts.bar(ts, "period", "requests", color="technology", title="Verlauf der Netzanschlussvorgänge", y_title="Vorgänge"),
-                        width="stretch", config=charts.plotly_config("profil_anfragen"))
-with right:
-    mr = mastr_op[(mastr_op["ref_month"] >= win.start) & (mastr_op["ref_month"] <= win.end)] if not mastr_op.empty else mastr_op
-    zt = metrics.aggregate_time(mr, "ref_month", {"MW": ("capacity_mw", "sum")}, "Quartal", by="technology")
-    if zt.empty:
-        st.plotly_chart(charts.empty_figure("Kein zugeordneter Zubau im Register"), width="stretch")
-    else:
-        st.plotly_chart(charts.bar(zt, "period", "MW", color="technology", title="Zubau im zugeordneten Netzgebiet je Quartal (MW)", y_title="MW"),
-                        width="stretch", config=charts.plotly_config("profil_zubau"))
+months_back = st.select_slider("Zeitraum", options=[12, 18, 24, 36], value=24, format_func=lambda m: f"letzte {m} Monate",
+                               key="profile_months")
+one = raw[(raw["operator"] == operator) & (raw["month"] >= raw["month"].max() - pd.DateOffset(months=months_back - 1))]
+st.plotly_chart(bn.operator_figure(one, row), width="stretch", config=charts.plotly_config("profil_verlauf"))
+st.caption("Der laufende Monat ist unvollständig. " + bn.explain_caption(None))
 
-if not rng.empty and rng["capacity_mw"].notna().any():
-    cap = metrics.aggregate_time(rng, "month", {"MW": ("capacity_mw", "sum")}, "Monat", by="technology")
-    st.plotly_chart(charts.bar(cap, "period", "MW", color="technology", title="Leistung der Netzanschlussvorgänge (MW)", y_title="MW", height=320),
-                    width="stretch", config=charts.plotly_config("profil_leistung"))
-
-with st.expander("Komponenten des Grid Pressure Index"):
-    comp = pd.DataFrame([
-        {"Komponente": "Vorgangsvolumen", "Grundlage": fmt_int(r["requests_current"]), "Score (0–100)": r["score_requests"]},
-        {"Komponente": "Wachstum ggü. Vorperiode", "Grundlage": fmt_pct(r["request_growth"]), "Score (0–100)": r["score_growth"]},
-        {"Komponente": "BESS-Zubau (12 Monate)", "Grundlage": fmt_mw(r["bess_mw_gpi"]), "Score (0–100)": r["score_bess"]},
-        {"Komponente": "Wind + PV ab 1 MW (12 Monate)", "Grundlage": fmt_mw(r["pv_wind_mw_gpi"]), "Score (0–100)": r["score_renewables"]},
-    ])
-    st.dataframe(styled_table(comp, dec_cols=["Score (0–100)"]), hide_index=True, width="stretch")
-    st.caption(f"Index: {fmt_number(r['gpi'], 1)} · {r['gpi_note']}")
-gpi_disclaimer()
-
-download_buttons(labelled(row, ["operator", "state", "requests_range", "requests_current", "requests_previous", "requests_yoy",
-                                "change_prev", "change_yoy", "capacity_current_mw", "pv_n", "pv_mw", "wind_n", "wind_mw",
-                                "bess_n", "bess_mw", "gpi", "gpi_category", "gpi_note", "completeness", "data_quality"]),
-                 "netzbetreiber_profil", f.context_slug(), "dl_profile", label="Profil")
-source_box(ctx)
+export = one[["month", "new", "done", "open", "open60", "median_done"]].rename(columns={
+    "month": "Monat", "new": "Neu registriert", "done": "Prüfungen abgeschlossen", "open": "Offen (ungeprüft)",
+    "open60": "davon > 60 Tage", "median_done": "Prüfdauer Median abgeschlossen (Tage)"})
+download_buttons(export, "profil", operator[:40], key="dl_profile",
+                 info={"Netzbetreiber": operator, "Datenstand": fmt_date(row["stand"])})
+with st.expander("So wird bewertet"):
+    st.markdown(bn.status_rules_md() + bn.LIMITS_MD)

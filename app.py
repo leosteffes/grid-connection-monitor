@@ -26,9 +26,9 @@ inject_css()
 
 pages = {
     "Überblick": [
-        st.Page("pages/0_Engpass_Monitor.py", title="Engpass-Monitor", icon="🚦", default=True),
-        st.Page("pages/1_Executive_Overview.py", title="Executive Overview", icon="📊", url_path="overview"),
-        st.Page("pages/8_Operator_Search.py", title="Netzbetreiber-Suche & Profil", icon="🔍",
+        st.Page("pages/0_Engpass_Monitor.py", title="Überlastungs-Monitor", icon="🚦", default=True),
+        st.Page("pages/1_Executive_Overview.py", title="Übersicht", icon="📊", url_path="overview"),
+        st.Page("pages/8_Operator_Search.py", title="Netzbetreiber-Profil", icon="🔍",
                 url_path="netzbetreiber"),
         st.Page("pages/2_Network_Operator_Ranking.py", title="Netzbetreiber-Ranking", icon="🏁",
                 url_path="ranking"),
@@ -37,7 +37,6 @@ pages = {
     ],
     "Trends": [
         st.Page("pages/4_Market_Trends.py", title="Markttrends", icon="📈", url_path="markttrends"),
-        st.Page("pages/5_BESS_Monitor.py", title="BESS Monitor", icon="🔋", url_path="bess"),
     ],
     "Daten & Methodik": [
         st.Page("pages/9_Data_Import.py", title="Daten-Import", icon="📥", url_path="import"),

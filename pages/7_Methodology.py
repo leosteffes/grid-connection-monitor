@@ -92,28 +92,28 @@ Nettonennleistung (Wechselrichterleistung); bei fehlendem Wert wird die jeweils 
 **Installiert vs. geplant:** Standardmäßig werden Einheiten mit Status „In Planung“ nicht als Zubau gezählt.
 """)
 
-st.header("5. Engpass-Monitor (Startseite)")
-st.markdown(f"""
-Der Engpass-Monitor zeigt, bei welchen Netzbetreibern sich **offene Netzbetreiberprüfungen** stauen und ob der
-Rückstau wächst. Grundlage ist der MaStR-Gesamtdatenexport: Für jede Einheit (PV ab 2 kW, Wind, Batteriespeicher;
-ohne Anlagen in Planung, registriert seit 01.01.2023) sind Registrierungsdatum und – falls abgeschlossen – das Datum der
-Netzbetreiberprüfung bekannt. Daraus wird für jedes Monatsende ab Januar 2024 rekonstruiert, wie viele Einheiten
-registriert, aber noch nicht geprüft waren.
+st.header("5. Überlastungs-Monitor (Kernkennzahlen)")
+from src import bottleneck as _bn  # noqa: E402
+
+st.markdown("""
+Die Kernfrage lautet: **Welche Netzbetreiber bekommen mehr neue Anlagen zur Prüfung, als sie typischerweise bearbeiten,
+und wo liegt bereits viel offen?** Grundlage ist der MaStR-Gesamtdatenexport. Für jede Einheit (PV ab 2 kW, Wind,
+Batteriespeicher; ohne Anlagen in Planung, registriert seit 01.01.2023) sind das Registrierungsdatum und, falls abgeschlossen,
+das Datum der Netzbetreiberprüfung bekannt. Daraus entstehen je Netzbetreiber und Monat: neu registrierte Anlagen (Zugang),
+abgeschlossene Prüfungen und offene, also ungeprüfte Anlagen.
 
 | Kennzahl | Definition | Kennzeichnung |
 |---|---|---|
-| Offen > 60 Tage | registriert vor mehr als 60 Tagen, Prüfung zum Stichtag nicht abgeschlossen | Datenwert |
-| Veränderung | Offen > 60 Tage zum Datenstand ggü. dem Monatsende vor drei Monaten | Datenwert |
-| Abbauzeit | Offen > 60 Tage ÷ Ø abgeschlossene Prüfungen je Monat (letzte drei vollständige Monate) | Berechnung |
-| Prüfdauer zuletzt | Median der Prüfdauer der in den letzten drei Monaten abgeschlossenen Prüfungen (gewichtet) | Datenwert |
-| Status | regelbasiert (akut / wächst / beobachten / unauffällig / sinkt), Schwellen in `config/settings.yaml` | Modell |
-| Engpass-Indikator | Mittelwert der Perzentilränge aus Abbauzeit, Veränderung und Anteil offener Prüfungen | Modellierter Index |
-
-Rekonstruierte Vergangenheitswerte beruhen auf dem aktuellen Registerstand; später gelöschte oder geänderte Einträge
-fehlen. Offene Prüfungen belegen keinen physikalischen Netzengpass.
+| Kapazität | Ø abgeschlossene Prüfungen je Monat in den letzten 12 vollständigen Monaten | Datenwert |
+| Zugang | Ø neu registrierte Anlagen je Monat in den letzten 3 vollständigen Monaten | Datenwert |
+| Auslastung | Zugang ÷ Kapazität | Berechnung |
+| Offene Prüfungen | registriert, Netzbetreiberprüfung zum Datenstand nicht abgeschlossen | Datenwert |
+| Arbeitsvorrat | Offene Prüfungen ÷ Kapazität (Monate bei typischem Tempo) | Berechnung |
+| Prüfdauer zuletzt | Median Registrierung → Prüfung der in den letzten 3 Monaten abgeschlossenen Prüfungen | Datenwert |
 """)
+st.markdown(_bn.status_rules_md() + _bn.LIMITS_MD)
 
-st.header("6. Grid Pressure Index")
+st.header("6. Grid Pressure Index (Nebenkennzahl)")
 g = gpi_config()
 st.markdown("Der Grid Pressure Index ist ein **modellierter, neutraler Aktivitätsindikator** zwischen 0 und 100.")
 st.code(formula_text(g) + "\n\nTeil-Score = Perzentilrang des Netzbetreibers unter allen Netzbetreibern der Filterauswahl × 100", language=None)

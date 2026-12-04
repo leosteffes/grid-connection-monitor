@@ -161,6 +161,8 @@ STATE_TILES = {
 
 
 def _hover_lines(r: pd.Series) -> str:
+    if isinstance(r.get("hover"), str):
+        return r["hover"]
     parts = [f"<b>{r['state']}</b>"]
     if pd.notna(r.get("requests_current")):
         parts.append(f"Vorgänge (aktuell): {fmt_int(r.get('requests_current'))}")

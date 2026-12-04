@@ -74,14 +74,17 @@ data_quality:
   high: 0.9
   medium: 0.6
 
-# Engpass-Monitor (offene Netzbetreiberprüfungen laut MaStR, Datei data/mastr/mastr_rueckstau.csv.gz)
+# Überlastungs-Monitor (offene Netzbetreiberprüfungen laut MaStR, Datei data/mastr/mastr_rueckstau.csv.gz)
+#   Kapazität  = Ø abgeschlossene Prüfungen je Monat in den letzten 12 vollständigen Monaten
+#   Zugang     = Ø neu registrierte Einheiten je Monat in den letzten 3 vollständigen Monaten
+#   Auslastung = Zugang ÷ Kapazität      Arbeitsvorrat = offene (ungeprüfte) Fälle ÷ Kapazität, in Monaten
 bottleneck:
-  trend_months: 3            # Trend = Veränderung des Rückstaus gegenüber dem Stand vor N Monaten
+  capacity_months: 12
+  inflow_months: 3
+  trend_months: 3
   min_new_12m: 30            # Mindestzahl neu registrierter Einheiten in 12 Monaten für eine Bewertung
-  min_open: 20               # ab so vielen offenen Prüfungen (> 60 Tage) kann ein Engpass vorliegen
-  min_trend_base: 10         # Basis für prozentuale Veränderung (verhindert Sprünge bei kleinen Zahlen)
-  acute_months: 6            # akut: Abbau des Rückstaus beim aktuellen Tempo dauert mindestens N Monate
-  building_trend: 0.25       # baut sich auf: Rückstau +25 % oder mehr in trend_months
-  watch_months: 3            # beobachten: Abbauzeit ab N Monaten …
-  watch_trend: 0.10          # … oder Rückstau +10 % oder mehr
-  falling_trend: -0.25       # sinkt: Rückstau −25 % oder mehr
+  min_open: 30               # ab so vielen offenen Prüfungen kann eine Überlastung vorliegen
+  overloaded_backlog: 6      # überlastet: Arbeitsvorrat ≥ 6 Monatskapazitäten
+  rising_load: 1.2           # Überlastung droht: Zugang ≥ 120 % der Kapazität
+  tight_backlog: 3           # angespannt: Arbeitsvorrat ≥ 3 Monate …
+  tight_load: 1.0            # … oder Zugang ≥ Kapazität

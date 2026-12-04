@@ -154,18 +154,18 @@ def _month_options(ds) -> list[pd.Timestamp]:
 
 def _default_range(ds, options: list[pd.Timestamp]) -> tuple[pd.Timestamp, pd.Timestamp]:
     end = options[-1]
-    if not ds.gfk.empty:
-        start = ds.gfk["month"].min()
-        end = ds.gfk["month"].max()
-    else:
-        start = end - pd.DateOffset(months=35)
+    start = end - pd.DateOffset(months=23)  # Standard: letzte 24 Monate
     start = max(pd.Timestamp(start), options[0])
     return start, end
 
 
 def render_sidebar(ds) -> FilterState:
+    from src import bottleneck as bn
+    from src.data_loader import MODE_DEMO
+
     cfg = settings()
-    names = ds.operator_names
+    bn_ops = bn.load(st.session_state.get("data_mode") == MODE_DEMO)
+    names = sorted(set(ds.operator_names) | set(bn_ops["operator"].dropna().unique() if not bn_ops.empty else []))
     init_watchlist(names)
 
     options = _month_options(ds)
@@ -180,11 +180,12 @@ def render_sidebar(ds) -> FilterState:
 
     with st.sidebar:
         st.markdown("### Filter")
-        with st.expander("Zeitraum", expanded=True):
+        with st.expander("Zeitraum für Zubau-Auswertungen", expanded=False):
             rng = st.select_slider(
                 "Zeitraum von/bis", options=options, value=st.session_state.get("f_range", default),
                 format_func=fmt_month, key="f_range",
-                help="Alle Diagramme und Kennzahlen beziehen sich auf diesen Zeitraum.",
+                help="Gilt für Zubau- und Trendauswertungen (Markttrends). Überlastungskennzahlen beziehen sich immer auf "
+                     "den Datenstand (Kapazität: 12 Monate, Zugang: 3 Monate).",
             )
             win_opts = cfg.get("analysis", {}).get("window_options", [1, 3, 6, 12])
             window = st.selectbox(

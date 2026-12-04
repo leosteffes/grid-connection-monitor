@@ -1,8 +1,16 @@
-"""Engpass-Monitor: offene Netzbetreiberprüfungen (Rückstau) je Netzbetreiber und Monat.
+"""Überlastungs-Monitor: Kapazität, Zugang und offene Netzbetreiberprüfungen je Netzbetreiber.
 
-Grundlage ist die Datei data/mastr/mastr_rueckstau.csv.gz (erzeugt von scripts/prepare_mastr.py aus dem
-MaStR-Gesamtdatenexport). Im Demo-Modus wird data/demo/sample_rueckstau.csv (synthetisch) verwendet.
-Alle Technologien werden zusammen betrachtet.
+Grundlage ist data/mastr/mastr_rueckstau.csv.gz (erzeugt von scripts/prepare_mastr.py aus dem
+MaStR-Gesamtdatenexport): je Netzbetreiber und Monat neu registrierte Einheiten, abgeschlossene
+Netzbetreiberprüfungen und offene (ungeprüfte) Einheiten. Im Demo-Modus: data/demo/sample_rueckstau.csv.
+Alle Technologien (PV ab 2 kW, Wind, Batteriespeicher) werden zusammen betrachtet.
+
+Kennzahlen je Netzbetreiber
+  Kapazität      Ø abgeschlossene Prüfungen je Monat (letzte 12 vollständige Monate)
+  Zugang         Ø neu registrierte Einheiten je Monat (letzte 3 vollständige Monate)
+  Auslastung     Zugang ÷ Kapazität (über 100 % = es kommt mehr herein, als typischerweise bearbeitet wird)
+  Offen          ungeprüfte Einheiten zum Datenstand
+  Arbeitsvorrat  Offen ÷ Kapazität = Monate, die der Netzbetreiber bei typischem Tempo für den Bestand bräuchte
 """
 from __future__ import annotations
 
@@ -24,14 +32,21 @@ COLUMNS = {
     "Prüfdauer Median abgeschlossen (Tage)": "median_done", "Stand": "stand",
 }
 
-# Reihenfolge = Priorität in der Tabelle
+# Reihenfolge = Priorität in Tabellen
 STATUS = {
-    "acute": ("Akuter Rückstau", "#C0392B"),
-    "building": ("Rückstau wächst", "#E67E22"),
-    "watch": ("Beobachten", "#F1C40F"),
-    "normal": ("Unauffällig", "#A9C7E8"),
-    "falling": ("Rückstau sinkt", "#2E8B57"),
+    "overloaded": ("Überlastet", "#C0392B"),
+    "rising": ("Überlastung droht", "#E67E22"),
+    "tight": ("Angespannt", "#F1C40F"),
+    "ok": ("Im Rahmen", "#7DBE6E"),
     "few": ("Geringe Datenbasis", "#A0A7B0"),
+}
+WHITE_TEXT = ("overloaded", "few")
+
+LABELS = {
+    "status_label": "Status", "operator": "Netzbetreiber", "state": "Bundesland",
+    "open": "Offen (ungeprüft)", "capacity": "Kapazität/Monat", "inflow": "Zugang/Monat", "load": "Auslastung",
+    "backlog_months": "Arbeitsvorrat (Monate)", "open_change": "Offen ggü. Vorquartal", "median_recent": "Prüfdauer zuletzt (Tage)",
+    "open60": "davon > 60 Tage", "indicator": "Überlastungs-Indikator",
 }
 
 
@@ -44,10 +59,12 @@ def source_file(demo: bool) -> Path | None:
     return path if path.exists() else None
 
 
-@st.cache_data(show_spinner="Rückstau-Daten werden geladen …")
+@st.cache_data(show_spinner="Daten zur Netzbetreiberprüfung werden geladen …")
 def _read(path: str, mtime: float) -> pd.DataFrame:
     df = pd.read_csv(path, sep=";", dtype={"Netzbetreiber MaStR-Nr": str})
-    df = df.rename(columns=COLUMNS)[[c for c in COLUMNS.values() if c in df.rename(columns=COLUMNS)]]
+    df = df.rename(columns=COLUMNS)
+    df = df[[c for c in COLUMNS.values() if c in df]]
+    df["operator"] = df["operator"].astype(str).str.normalize("NFKC").str.strip()
     df["month"] = pd.PeriodIndex(df["month"].astype(str), freq="M").to_timestamp()
     df["stand"] = pd.to_datetime(df["stand"], errors="coerce")
     for c in ("new", "done", "open", "open60", "median_done"):
@@ -62,69 +79,20 @@ def load(demo: bool) -> pd.DataFrame:
     return _read(str(path), path.stat().st_mtime)
 
 
-def _pct_rank(s: pd.Series) -> pd.Series:
-    return s.rank(pct=True, method="average") * 100
-
-
-def assess(df: pd.DataFrame) -> pd.DataFrame:
-    """Bewertung je Netzbetreiber zum jüngsten Stand.
-
-    - Rückstau = offene Prüfungen, deren Registrierung > 60 Tage zurückliegt (Stand: Datenstand).
-    - Trend = Veränderung ggü. dem Monatsende vor N Monaten.
-    - Tempo = Ø abgeschlossene Prüfungen je Monat in den letzten 3 vollständigen Monaten.
-    - Abbauzeit = Rückstau / Tempo (Monate, wenn keine neuen Fälle hinzukämen).
-    """
-    if df.empty:
-        return pd.DataFrame()
+def periods(df: pd.DataFrame) -> dict:
+    """Bezugszeiträume: letzter vollständiger Monat, Kapazitäts- und Zugangsfenster."""
     c = cfg()
-    n = int(c.get("trend_months", 3))
     stand = df["stand"].max()
     last = df["month"].max()
-    # Der Monat des Datenstands ist meist unvollständig -> für Tempo/Zugänge nur vollständige Monate
     partial = pd.notna(stand) and stand < (last + pd.offsets.MonthEnd(0))
     full_end = last - pd.DateOffset(months=1) if partial else last
-    recent = df[(df["month"] > full_end - pd.DateOffset(months=3)) & (df["month"] <= full_end)]
-    year = df[(df["month"] > full_end - pd.DateOffset(months=12)) & (df["month"] <= full_end)]
-    prev_year = recent.assign(month=recent["month"] - pd.DateOffset(months=12))[["operator", "month"]].merge(
-        df, on=["operator", "month"], how="left")
-    ref_month = full_end - pd.DateOffset(months=n)
-
-    g = df.groupby("operator")
-    out = pd.DataFrame({
-        "state": g["state"].last(),
-        "operator_id": g["operator_id"].last() if "operator_id" in df else None,
-        "open60": df[df["month"] == last].set_index("operator")["open60"],
-        "open": df[df["month"] == last].set_index("operator")["open"],
-        "open60_ref": df[df["month"] == ref_month].set_index("operator")["open60"],
-        "done_m": recent.groupby("operator")["done"].mean(),
-        "new_m": recent.groupby("operator")["new"].mean(),
-        "new_12m": year.groupby("operator")["new"].sum(),
-        "median_recent": _weighted_median(recent),
-        "median_prev_year": _weighted_median(prev_year),
-    })
-    out[["open60", "open", "open60_ref", "done_m", "new_m", "new_12m"]] = out[
-        ["open60", "open", "open60_ref", "done_m", "new_m", "new_12m"]].fillna(0)
-    base = out["open60_ref"].clip(lower=float(c.get("min_trend_base", 10)))
-    out["trend_abs"] = out["open60"] - out["open60_ref"]
-    out["trend_pct"] = out["trend_abs"] / base
-    out["clear_months"] = np.where(out["done_m"] > 0, out["open60"] / out["done_m"].where(out["done_m"] > 0),
-                                   np.where(out["open60"] > 0, np.inf, 0.0))
-    out["inflow_ratio"] = out["new_m"] / out["done_m"].where(out["done_m"] > 0)
-    out["open_share"] = out["open60"] / out["new_12m"].where(out["new_12m"] > 0)
-    out["status"] = out.apply(_status, axis=1)
-    ok = out["status"] != "few"
-    clear_capped = out["clear_months"].replace(np.inf, np.nan)
-    clear_capped = clear_capped.fillna(clear_capped.max() if clear_capped.notna().any() else 0)
-    parts = pd.concat([_pct_rank(clear_capped[ok]), _pct_rank(out.loc[ok, "trend_pct"]),
-                       _pct_rank(out.loc[ok, "open_share"].fillna(0))], axis=1)
-    out["indicator"] = parts.mean(axis=1).round(1)
-    out["status_label"] = out["status"].map(lambda s: STATUS[s][0])
-    out["status_color"] = out["status"].map(lambda s: STATUS[s][1])
-    out["priority"] = out["status"].map({k: i for i, k in enumerate(STATUS)})
-    out = out.reset_index().rename(columns={"index": "operator"})
-    out["stand"] = stand
-    out["ref_month"] = ref_month
-    return out.sort_values(["priority", "indicator"], ascending=[True, False]).reset_index(drop=True)
+    cap_n, inf_n, tr_n = int(c.get("capacity_months", 12)), int(c.get("inflow_months", 3)), int(c.get("trend_months", 3))
+    return {
+        "stand": stand, "last": last, "full_end": full_end,
+        "cap_start": full_end - pd.DateOffset(months=cap_n - 1), "cap_n": cap_n,
+        "inf_start": full_end - pd.DateOffset(months=inf_n - 1), "inf_n": inf_n,
+        "ref": full_end - pd.DateOffset(months=tr_n), "trend_n": tr_n,
+    }
 
 
 def _weighted_median(df: pd.DataFrame) -> pd.Series:
@@ -137,25 +105,205 @@ def _weighted_median(df: pd.DataFrame) -> pd.Series:
     return w["x"] / w["done"]
 
 
+def assess(df: pd.DataFrame) -> pd.DataFrame:
+    """Kennzahlen und Status je Netzbetreiber zum jüngsten Datenstand."""
+    if df.empty:
+        return pd.DataFrame()
+    c = cfg()
+    p = periods(df)
+    in_cap = df[(df["month"] >= p["cap_start"]) & (df["month"] <= p["full_end"])]
+    in_inf = df[(df["month"] >= p["inf_start"]) & (df["month"] <= p["full_end"])]
+    now = df[df["month"] == p["last"]].set_index("operator")
+    ref = df[df["month"] == p["ref"]].set_index("operator")
+    g = df.groupby("operator")
+    out = pd.DataFrame({
+        "state": g["state"].last(),
+        "operator_id": g["operator_id"].last(),
+        "open": now["open"], "open60": now["open60"], "open_ref": ref["open"],
+        "capacity": in_cap.groupby("operator")["done"].sum() / p["cap_n"],
+        "inflow": in_inf.groupby("operator")["new"].sum() / p["inf_n"],
+        "inflow_12m": in_cap.groupby("operator")["new"].sum() / p["cap_n"],
+        "new_12m": in_cap.groupby("operator")["new"].sum(),
+        "median_recent": _weighted_median(in_inf),
+    })
+    num = ["open", "open60", "open_ref", "capacity", "inflow", "inflow_12m", "new_12m"]
+    out[num] = out[num].fillna(0)
+    cap = out["capacity"].where(out["capacity"] > 0)
+    out["load"] = out["inflow"] / cap
+    out["backlog_months"] = out["open"] / cap
+    no_cap = out["capacity"] <= 0
+    out.loc[no_cap & (out["open"] > 0), "backlog_months"] = np.inf
+    out.loc[no_cap & (out["inflow"] > 0), "load"] = np.inf
+    out["open_change"] = out["open"] - out["open_ref"]
+    out["status"] = out.apply(_status, axis=1)
+
+    ok = out["status"] != "few"
+    parts = []
+    for col in ("backlog_months", "load"):
+        v = out.loc[ok, col].replace(np.inf, np.nan)
+        v = v.fillna(v.max() * 1.1 if v.notna().any() else 0)
+        parts.append(v.rank(pct=True) * 100)
+    out["indicator"] = pd.concat(parts, axis=1).mean(axis=1).round(1) if parts else np.nan
+    out["status_label"] = out["status"].map(lambda s: STATUS[s][0])
+    out["status_color"] = out["status"].map(lambda s: STATUS[s][1])
+    out["priority"] = out["status"].map({k: i for i, k in enumerate(STATUS)})
+    out = out.reset_index().rename(columns={"index": "operator"})
+    for k in ("stand", "full_end", "cap_start", "inf_start", "ref"):
+        out[k] = p[k]
+    return out.sort_values(["priority", "indicator"], ascending=[True, False]).reset_index(drop=True)
+
+
 def _status(r: pd.Series) -> str:
     c = cfg()
     if r["new_12m"] < c.get("min_new_12m", 30):
         return "few"
-    big = r["open60"] >= c.get("min_open", 20)
-    if big and r["clear_months"] >= c.get("acute_months", 6):
-        return "acute"
-    if big and r["trend_pct"] >= c.get("building_trend", 0.25):
-        return "building"
-    if r["open60"] >= c.get("min_open", 20) / 2 and (
-            r["clear_months"] >= c.get("watch_months", 3) or r["trend_pct"] >= c.get("watch_trend", 0.10)):
-        return "watch"
-    if r["trend_pct"] <= c.get("falling_trend", -0.25) and r["open60_ref"] >= c.get("min_open", 20):
-        return "falling"
-    return "normal"
+    big = r["open"] >= c.get("min_open", 30)
+    backlog, load = r["backlog_months"], r["load"]
+    if big and backlog >= c.get("overloaded_backlog", 6):
+        return "overloaded"
+    if big and load >= c.get("rising_load", 1.2):
+        return "rising"
+    if r["open"] >= c.get("min_open", 30) / 2 and (backlog >= c.get("tight_backlog", 3) or load >= c.get("tight_load", 1.0)):
+        return "tight"
+    return "ok"
 
 
 def national(df: pd.DataFrame) -> pd.DataFrame:
-    """Bundesweite Summen je Monat."""
+    """Summen je Monat über alle (angezeigten) Netzbetreiber."""
     if df.empty:
         return df
     return df.groupby("month", as_index=False)[["new", "done", "open", "open60"]].sum()
+
+
+def by_state(assessed: pd.DataFrame) -> pd.DataFrame:
+    a = assessed[assessed["status"] != "few"]
+    g = a.groupby("state")
+    out = pd.DataFrame({
+        "open": g["open"].sum(), "capacity": g["capacity"].sum(), "inflow": g["inflow"].sum(),
+        "n_operators": g.size(), "n_overloaded": g["status"].apply(lambda s: (s == "overloaded").sum()),
+        "n_rising": g["status"].apply(lambda s: (s == "rising").sum()),
+    })
+    out["backlog_months"] = out["open"] / out["capacity"].where(out["capacity"] > 0)
+    out["load"] = out["inflow"] / out["capacity"].where(out["capacity"] > 0)
+    return out.reset_index()
+
+
+def filtered(ctx, demo: bool) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Rohdaten und Bewertung, eingeschränkt auf Bundesland-Filter und (falls aktiv) die Beobachtungsliste.
+
+    Die Bewertung erfolgt immer auf Basis aller Monate; die Einschränkung betrifft nur, welche Netzbetreiber gezeigt werden.
+    """
+    raw = load(demo)
+    if raw.empty:
+        return raw, pd.DataFrame()
+    f = ctx.f
+    data = raw[raw["state"].isin(f.states)] if f.states else raw
+    if f.selection_active:
+        data = data[data["operator"].isin(f.watchlist)]
+    return data, assess(data)
+
+
+def status_chips(assessed: pd.DataFrame) -> str:
+    counts = assessed["status"].value_counts()
+    return "".join(
+        f'<span class="gcm-chip" style="background:{col};color:{"white" if key in WHITE_TEXT else "#1F2933"}">'
+        f'{label}: {int(counts.get(key, 0))}</span>' for key, (label, col) in STATUS.items())
+
+
+def table(assessed: pd.DataFrame, cols: list[str] | None = None) -> pd.DataFrame:
+    """Anzeige-Tabelle mit deutschen Spaltennamen (Rohwerte, Formatierung über style_table)."""
+    cols = cols or ["status_label", "operator", "state", "open", "capacity", "inflow", "load", "backlog_months",
+                    "open_change", "median_recent", "indicator"]
+    return assessed[cols].rename(columns=LABELS)
+
+
+def style_table(show: pd.DataFrame, assessed: pd.DataFrame, extra: dict | None = None):
+    from src.utils import fmt_number
+
+    def num(d=0):
+        return lambda v: "–" if pd.isna(v) else fmt_number(v, d)
+
+    def pct(v):
+        if pd.isna(v):
+            return "–"
+        return "kein Abschluss" if np.isinf(v) else fmt_number(v * 100) + " %"
+
+    def months(v):
+        if pd.isna(v):
+            return "–"
+        return "keine Prüfungen" if np.isinf(v) else fmt_number(v, 1)
+
+    def signed(v):
+        return "–" if pd.isna(v) else ("+" if v > 0 else "") + fmt_number(v)
+
+    fmt = {LABELS["open"]: num(), LABELS["capacity"]: num(), LABELS["inflow"]: num(), LABELS["load"]: pct,
+           LABELS["backlog_months"]: months, LABELS["open_change"]: signed, LABELS["median_recent"]: num(),
+           LABELS["open60"]: num(), LABELS["indicator"]: num(1)}
+    fmt.update(extra or {})
+    styler = show.style.format({k: v for k, v in fmt.items() if k in show}, na_rep="–")
+    if LABELS["status_label"] in show:
+        status = assessed.loc[show.index, "status"]
+        styler = styler.apply(lambda col: [
+            f"background-color:{STATUS[s][1]};color:{'white' if s in WHITE_TEXT else '#1F2933'}" for s in status],
+            subset=[LABELS["status_label"]])
+    if LABELS["load"] in show:
+        styler = styler.apply(lambda col: ["color:#C0392B;font-weight:600" if pd.notna(v) and v >= 1 else "" for v in col],
+                              subset=[LABELS["load"]])
+    return styler
+
+
+def explain_caption(p_or_row) -> str:
+    c = cfg()
+    return (f"**Kapazität** = Ø abgeschlossene Netzbetreiberprüfungen je Monat in den letzten {c.get('capacity_months', 12)} "
+            f"Monaten · **Zugang** = Ø neu registrierte Anlagen je Monat in den letzten {c.get('inflow_months', 3)} Monaten · "
+            "**Auslastung** = Zugang ÷ Kapazität (über 100 %: es kommt mehr herein, als typischerweise bearbeitet wird) · "
+            "**Offen** = registriert, Prüfung noch nicht abgeschlossen · **Arbeitsvorrat** = Offen ÷ Kapazität, also Monate "
+            "für den Bestand bei typischem Tempo · **Offen ggü. Vorquartal** = Veränderung der offenen Fälle in "
+            f"{c.get('trend_months', 3)} Monaten (rekonstruiert, siehe Methodik).")
+
+
+def status_rules_md() -> str:
+    c = cfg()
+    return f"""
+| Status | Regel |
+|---|---|
+| Überlastet | mind. {c.get('min_open', 30)} offene Prüfungen und Arbeitsvorrat ≥ {c.get('overloaded_backlog', 6)} Monate |
+| Überlastung droht | mind. {c.get('min_open', 30)} offene Prüfungen und Zugang ≥ {int(c.get('rising_load', 1.2) * 100)} % der Kapazität |
+| Angespannt | mind. {int(c.get('min_open', 30) / 2)} offene Prüfungen und Arbeitsvorrat ≥ {c.get('tight_backlog', 3)} Monate oder Zugang ≥ {int(c.get('tight_load', 1) * 100)} % der Kapazität |
+| Im Rahmen | alle übrigen |
+| Geringe Datenbasis | weniger als {c.get('min_new_12m', 30)} neu registrierte Anlagen in 12 Monaten |
+
+**Überlastungs-Indikator** (0–100, modelliert): Mittelwert der Perzentilränge von Arbeitsvorrat und Auslastung unter
+allen bewerteten Netzbetreibern der Auswahl. Schwellen anpassbar in `config/settings.yaml`.
+"""
+
+
+LIMITS_MD = """
+**Grenzen:** Kapazität und Zugang stammen aus Registrierungs- und Prüfdatum im MaStR. Das Register speichert nur das
+*letzte* Prüfdatum; erneute Prüfungen nach Änderungen zählen daher als spätere Abschlüsse und können die Kapazität leicht
+überschätzen sowie den rekonstruierten Verlauf offener Fälle in der Vergangenheit erhöhen. Der Stand zum Datenstand ist davon
+nicht betroffen. Offene Prüfungen zeigen, dass Registrierungen noch nicht bestätigt sind – sie belegen keinen
+physikalischen Netzengpass und keine Verzögerung des eigentlichen Netzanschlusses. Betrachtet werden PV ab 2 kW, Wind und
+Batteriespeicher (ohne Anlagen in Planung), registriert seit 01.01.2023.
+"""
+
+
+def operator_figure(one: pd.DataFrame, row: pd.Series, height: int = 440):
+    """Zugang und abgeschlossene Prüfungen je Monat (Balken), Kapazität (Linie) und offene Fälle (rechte Achse)."""
+    import plotly.graph_objects as go
+
+    from src import charts
+    from src.utils import fmt_int
+
+    fig = go.Figure()
+    fig.add_bar(x=one["month"], y=one["new"], name="Neu registriert (Zugang)", marker_color="#8DB8E8")
+    fig.add_bar(x=one["month"], y=one["done"], name="Prüfungen abgeschlossen", marker_color="#1F5FA8")
+    fig.add_hline(y=row["capacity"], line_dash="dash", line_color="#1F2933",
+                  annotation_text=f"Kapazität Ø {fmt_int(row['capacity'])}/Monat", annotation_position="top left")
+    fig.add_scatter(x=one["month"], y=one["open"], name="Offen (ungeprüft)", mode="lines+markers",
+                    line={"color": "#C0392B", "width": 2.5}, yaxis="y2")
+    charts.style(fig, height, None, "Anlagen je Monat")
+    fig.update_layout(barmode="group", yaxis2={"overlaying": "y", "side": "right", "title": "offen", "showgrid": False,
+                                               "rangemode": "tozero", "tickformat": ",.0f"})
+    fig.update_xaxes(tickformat="%m/%Y")
+    return fig

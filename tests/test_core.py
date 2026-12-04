@@ -382,19 +382,19 @@ def test_prepare_mastr_script(tmp_path):
 
 
 def test_bottleneck_assessment():
-    """Engpass-Status: wachsender Rückstau, akuter Rückstau und unauffällig werden richtig erkannt."""
+    """Überlastung: Kapazität (Ø Prüfungen 12 Mon.) vs. Zugang (Ø 3 Mon.) und offene Prüfungen."""
     from src import bottleneck as bn
     months = pd.period_range("2025-01", "2025-12", freq="M").to_timestamp()
     rows = []
     for i, m in enumerate(months):
-        rows.append(("Netz A", m, 100, 100, 50, 0))                 # unauffällig
-        rows.append(("Netz B", m, 100, 60, 400, 100 + 40 * i))      # wächst und kommt nicht hinterher
-        rows.append(("Netz C", m, 100, 100, 50, 30 if i < 9 else 60))  # Rückstau springt, Abbau schnell
-    df = pd.DataFrame(rows, columns=["operator", "month", "new", "done", "open", "open60"])
-    df["state"], df["operator_id"], df["median_done"] = "Bayern", "x", 30.0
+        rows.append(("Netz A", m, 80, 100, 50))                       # im Rahmen
+        rows.append(("Netz B", m, 100, 60, 400))                      # Arbeitsvorrat 400/60 ≈ 6,7 Monate
+        rows.append(("Netz C", m, 150 if i >= 9 else 100, 100, 50))   # Zugang zuletzt 150 % der Kapazität
+    df = pd.DataFrame(rows, columns=["operator", "month", "new", "done", "open"])
+    df["open60"], df["state"], df["operator_id"], df["median_done"] = 0, "Bayern", "x", 30.0
     df["stand"] = pd.Timestamp("2025-12-31")
     a = bn.assess(df).set_index("operator")
-    assert a.loc["Netz A", "status"] == "normal"
-    assert a.loc["Netz B", "status"] == "acute"            # 540 offen / 60 je Monat = 9 Monate
-    assert a.loc["Netz C", "status"] == "building"         # +100 % in 3 Monaten, Abbauzeit < 6
+    assert a.loc["Netz A", "status"] == "ok"
+    assert a.loc["Netz B", "status"] == "overloaded" and round(a.loc["Netz B", "backlog_months"], 1) == 6.7
+    assert a.loc["Netz C", "status"] == "rising" and a.loc["Netz C", "load"] == 1.5
     assert a.index[0] == "Netz B"

@@ -10,7 +10,7 @@ from src.utils import TECH_BESS, TECH_PV, TECH_WIND, fmt_int, fmt_mw, fmt_number
 
 ctx = get_context()
 f, win = ctx.f, ctx.win
-page_header("Markttrends", "Historische Entwicklung von Netzanschlussvorgängen und Zubau nach Technologie", ctx)
+page_header("Markttrends", "Entwicklung der Netzbetreiberprüfung sowie des Zubaus laut Marktstammdatenregister", ctx)
 
 c1, c2, c3 = st.columns([1.3, 1.5, 1.2])
 freq = c1.radio("Aggregation", ["Monat", "Quartal", "Jahr"], horizontal=True, key="mt_freq")
@@ -56,24 +56,24 @@ rng = ctx.gfk_in_range()
 mrange = ctx.mastr_in_range()
 exports = {}
 
-st.subheader(f"{ctx.count_label} im Zeitverlauf")
-st.markdown(f"Quelle: Netzanschlussdaten {badge('fakt')}", unsafe_allow_html=True)
-if ctx.snapshot:
-    st.info("Bisher liegt nur ein Datenstand vor. Der Zeitverlauf erscheint, sobald mehrere monatliche Stände "
-            "gespeichert sind; die Werte sind Bestände zum Stichtag, keine Monatssummen.", icon="🕒")
+st.subheader("Netzbetreiberprüfung bundesweit")
+from src import bottleneck as bn  # noqa: E402
+from src.data_loader import MODE_DEMO, data_mode  # noqa: E402
+
+_bn_data, _bn_assessed = bn.filtered(ctx, data_mode() == MODE_DEMO)
+if _bn_data.empty:
+    empty_state("Die Daten zur Netzbetreiberprüfung sind noch nicht verfügbar.")
 else:
-    left, right = st.columns(2)
-    with left:
-        t = trend_block(rng, "month", "requests", "sum", ctx.count_label, ctx.count_label, "mt_requests")
-        if not t.empty:
-            exports[ctx.count_label] = t
-    with right:
-        if not rng.empty and rng["capacity_mw"].notna().any():
-            t = trend_block(rng, "month", "capacity_mw", "sum", "Angefragte Leistung", "MW", "mt_capacity")
-            if not t.empty:
-                exports["Angefragte Leistung"] = t
-        else:
-            empty_state("Die Netzanschlussdaten enthalten keine Leistungsangaben.")
+    st.markdown(f"Datenwert {badge('fakt')} · neu registrierte Anlagen, abgeschlossene Prüfungen und offene Fälle je Monat",
+                unsafe_allow_html=True)
+    _nat = bn.national(_bn_data)
+    _nat = _nat.assign(capacity=_nat["done"].rolling(12, min_periods=6).mean())
+    st.plotly_chart(bn.operator_figure(_nat[_nat["month"] >= _nat["month"].max() - pd.DateOffset(months=35)],
+                                       pd.Series({"capacity": _bn_assessed[_bn_assessed["status"] != "few"]["capacity"].sum()})),
+                    width="stretch", config=charts.plotly_config("pruefung_bund"))
+    exports["Netzbetreiberprüfung je Monat"] = _nat.rename(columns={
+        "month": "Monat", "new": "Neu registriert", "done": "Prüfungen abgeschlossen", "open": "Offen (ungeprüft)",
+        "open60": "davon > 60 Tage", "capacity": "Prüfungen gleitender 12-Monats-Schnitt"})
 
 st.subheader("Zubau laut Marktstammdatenregister")
 mastr_notice(ctx)

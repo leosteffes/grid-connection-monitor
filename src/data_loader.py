@@ -226,6 +226,7 @@ def data_mode() -> str:
 
 
 PRUEF_FILE = DATA_DIR / "mastr" / "mastr_pruefdauer.csv.gz"
+RUECK_FILE = DATA_DIR / "mastr" / "mastr_rueckstau.csv.gz"
 
 
 def _real_files(dataset: str) -> list:
@@ -236,7 +237,7 @@ def _real_files(dataset: str) -> list:
     if not folder.exists():
         return []
     files = [p for p in folder.iterdir() if p.is_file() and p.name.lower().endswith((".csv", ".csv.gz", ".xlsx", ".zip"))
-             and p != PRUEF_FILE]
+             and p not in (PRUEF_FILE, RUECK_FILE)]
     return sorted(files)
 
 
