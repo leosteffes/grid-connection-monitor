@@ -42,7 +42,7 @@ if sel.empty:
     st.stop()
 
 st.subheader("Kennzahlen")
-show = bn.table(sel, ["status_label", "operator", "state", "open", "open60", "capacity", "inflow", "load",
+show = bn.table(sel, ["status_label", "operator", "state", "open", "open60", "capacity", "inflow", "load", "load_12m",
                       "backlog_months", "open_change", "median_recent", "indicator"])
 st.dataframe(bn.style_table(show, sel), hide_index=True, width="stretch")
 st.caption(bn.explain_caption(None))
@@ -62,6 +62,11 @@ with right:
     fig = charts.line(ts, "month", "open", color="operator", title="Offene Prüfungen im Verlauf", y_title="offen",
                       height=max(360, 60 * len(sel)), markers=True)
     st.plotly_chart(fig, width="stretch", config=charts.plotly_config("vergleich_offen"))
+
+st.subheader("Nach Spannungsebene (alle ausgewählten Netzbetreiber)")
+_lv = bn.load_levels(demo)
+bn.levels_block(_lv[_lv["operator"].isin(sel["operator"]) & (_lv["month"] >= _lv["month"].max() - pd.DateOffset(months=months_back - 1))],
+                key="cmp")
 
 download_buttons(show, "vergleich_ueberlastung", f"{len(sel)}_netzbetreiber", key="dl_cmp")
 with st.expander("So wird bewertet"):

@@ -46,7 +46,8 @@ k[0].metric("Offene Prüfungen", fmt_int(open_now),
 k[1].metric("Kapazität je Monat", fmt_int(cap),
             help=f"Ø abgeschlossene Prüfungen je Monat ({fmt_month(p['cap_start'])}–{fmt_month(p['full_end'])}), Summe aller Netzbetreiber.")
 k[2].metric("Zugang je Monat", fmt_int(inflow),
-            delta=f"{fmt_number(inflow / cap * 100)} % der Kapazität" if cap else None, delta_color="off",
+            delta=(f"Auslastung {fmt_number(inflow / cap * 100)} % | 12 M: "
+                   f"{fmt_number(rated['inflow_12m'].sum() / cap * 100)} %") if cap else None, delta_color="off",
             help=f"Ø neu registrierte Anlagen je Monat ({fmt_month(p['inf_start'])}–{fmt_month(p['full_end'])}).")
 k[3].metric("Arbeitsvorrat bundesweit", f"{fmt_number(open_now / cap, 1)} Monate" if cap else "–",
             help="Offene Prüfungen ÷ Kapazität: so lange würde der Bestand bei typischem Tempo dauern.")
@@ -89,6 +90,8 @@ fig.update_xaxes(tickformat="%m/%Y")
 st.plotly_chart(fig, width="stretch", config=charts.plotly_config("zugang_pruefungen_bund"))
 st.caption("Der laufende Monat ist unvollständig. Liegen die hellen Balken (Zugang) dauerhaft über den dunklen "
            "(Prüfungen), wächst der Bestand offener Fälle.")
+_lv = bn.filtered_levels(ctx, demo)
+bn.levels_block(_lv[_lv["month"] >= nat["month"].max() - pd.DateOffset(months=23)], " (alle angezeigten Netzbetreiber)", key="ov")
 
 # Top-Listen
 left, right = st.columns(2)

@@ -71,6 +71,8 @@ else:
     st.plotly_chart(bn.operator_figure(_nat[_nat["month"] >= _nat["month"].max() - pd.DateOffset(months=35)],
                                        pd.Series({"capacity": _bn_assessed[_bn_assessed["status"] != "few"]["capacity"].sum()})),
                     width="stretch", config=charts.plotly_config("pruefung_bund"))
+    _lv = bn.filtered_levels(ctx, data_mode() == MODE_DEMO)
+    bn.levels_block(_lv[_lv["month"] >= _nat["month"].max() - pd.DateOffset(months=35)], key="trends")
     exports["Netzbetreiberprüfung je Monat"] = _nat.rename(columns={
         "month": "Monat", "new": "Neu registriert", "done": "Prüfungen abgeschlossen", "open": "Offen (ungeprüft)",
         "open60": "davon > 60 Tage", "capacity": "Prüfungen gleitender 12-Monats-Schnitt"})

@@ -31,7 +31,7 @@ assessed["median_all"] = assessed["operator"].map(med) if med is not None else n
 SORT = {
     "Status, dann Indikator": ("priority", True),
     "Überlastungs-Indikator": ("indicator", False), "Arbeitsvorrat": ("backlog_months", False),
-    "Auslastung": ("load", False), "Offene Prüfungen": ("open", False), "Kapazität/Monat": ("capacity", False),
+    "Auslastung 3 Monate": ("load", False), "Auslastung 12 Monate": ("load_12m", False), "Offene Prüfungen": ("open", False), "Kapazität/Monat": ("capacity", False),
     "Zugang/Monat": ("inflow", False), "Veränderung offen": ("open_change", False),
 }
 c1, c2, c3, c4 = st.columns([2, 1.2, 1.2, 0.8])
@@ -53,7 +53,7 @@ view.insert(0, "rank", range(1, len(view) + 1))
 
 st.markdown(f"**{len(view)} von {len(assessed)} Netzbetreibern** · Datenstand {fmt_date(assessed['stand'].iloc[0])}")
 st.markdown(f'<div class="gcm-chips">{bn.status_chips(view)}</div>', unsafe_allow_html=True)
-cols = ["rank", "status_label", "operator", "state", "open", "open60", "capacity", "inflow", "load", "backlog_months",
+cols = ["rank", "status_label", "operator", "state", "open", "open60", "capacity", "inflow", "load", "load_12m", "backlog_months",
         "open_change", "median_recent", "median_all", "indicator"]
 labels = {**bn.LABELS, "rank": "Rang", "median_all": "Prüfdauer Median seit 2024 (Tage)"}
 show = view[cols].rename(columns=labels)

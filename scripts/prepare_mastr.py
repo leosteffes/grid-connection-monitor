@@ -72,6 +72,7 @@ COLS = {
     "check_status": ["NetzbetreiberpruefungStatus", "gridOperatorCheckStatus"],
     "check_date": ["NetzbetreiberpruefungDatum", "gridOperatorCheckDate"],
     "grid_nr": ["NetzMastrNummer", "networkMastrNumber"],
+    "voltage": ["Spannungsebene", "voltageLevel"],
     "actor_nr": ["MastrNummer", "mastrNumber"],
     "company": ["Firmenname", "companyName"],
 }
@@ -115,17 +116,20 @@ def build_operator_lookup(con: sqlite3.Connection) -> str:
     gc_cols = table_columns(con, gc)
     lok = pick(gc_cols, COLS["lok"], "Spalte LokationMastrNummer in Netzanschlusspunkte")
     op = pick(gc_cols, COLS["op_nr"], "NetzbetreiberMastrNummer", required=False)
+    volt = pick(gc_cols, COLS["voltage"], "Spannungsebene", required=False)
+    volt_sql = f'MIN("{volt}")' if volt else "NULL"
     con.execute("DROP TABLE IF EXISTS lok_op_nr")
     if op:
-        con.execute(f'CREATE TEMP TABLE lok_op_nr AS SELECT "{lok}" AS lok, MIN("{op}") AS op_nr FROM "{gc}" '
-                    f'WHERE "{lok}" IS NOT NULL GROUP BY "{lok}"')
+        con.execute(f'CREATE TEMP TABLE lok_op_nr AS SELECT "{lok}" AS lok, MIN("{op}") AS op_nr, {volt_sql} AS volt '
+                    f'FROM "{gc}" WHERE "{lok}" IS NOT NULL GROUP BY "{lok}"')
     else:
         grid_nr = pick(gc_cols, COLS["grid_nr"], "NetzMastrNummer in Netzanschlusspunkte")
         grids = pick(objs, GRIDS, "Tabelle Netze")
         g_cols = table_columns(con, grids)
         g_nr = pick(g_cols, COLS["grid_nr"] + ["MastrNummer"], "Netz-Nummer in Netze")
         g_op = pick(g_cols, COLS["op_nr"], "NetzbetreiberMastrNummer in Netze")
-        con.execute(f'CREATE TEMP TABLE lok_op_nr AS SELECT c."{lok}" AS lok, MIN(g."{g_op}") AS op_nr '
+        volt_c = f'MIN(c."{volt}")' if volt else "NULL"
+        con.execute(f'CREATE TEMP TABLE lok_op_nr AS SELECT c."{lok}" AS lok, MIN(g."{g_op}") AS op_nr, {volt_c} AS volt '
                     f'FROM "{gc}" c JOIN "{grids}" g ON c."{grid_nr}" = g."{g_nr}" '
                     f'WHERE c."{lok}" IS NOT NULL GROUP BY c."{lok}"')
     actors = pick(objs, ACTORS, "Tabelle Marktakteure")
@@ -133,7 +137,7 @@ def build_operator_lookup(con: sqlite3.Connection) -> str:
     a_nr = pick(a_cols, COLS["actor_nr"], "MastrNummer in Marktakteure")
     a_name = pick(a_cols, COLS["company"], "Firmenname in Marktakteure")
     con.execute("DROP TABLE IF EXISTS lok_op")
-    con.execute(f'CREATE TEMP TABLE lok_op AS SELECT l.lok, l.op_nr, a."{a_name}" AS op_name '
+    con.execute(f'CREATE TEMP TABLE lok_op AS SELECT l.lok, l.op_nr, l.volt, a."{a_name}" AS op_name '
                 f'FROM lok_op_nr l LEFT JOIN "{actors}" a ON l.op_nr = a."{a_nr}"')
     con.execute("CREATE INDEX IF NOT EXISTS idx_lok_op ON lok_op(lok)")
     n = con.execute("SELECT COUNT(*) FROM lok_op").fetchone()[0]
@@ -212,7 +216,7 @@ def pruefdauer(con: sqlite3.Connection, tech: str, stand: date, min_checked: int
     df = df[~st_.str.contains("planung|stillgelegt")]  # nur Anlagen in Betrieb (wie GFK)
     df["reg"] = pd.to_datetime(df["reg"], errors="coerce")
     df["check_date"] = pd.to_datetime(df["check_date"], errors="coerce")
-    cs = df["check_status"].fillna("").str.lower()
+    cs = df["check_status"].astype(str).str.lower()
     df["checked"] = df["check_date"].notna() & ~cs.str.contains("ungepr|in pr")
     df["days"] = (df["check_date"] - df["reg"]).dt.days.where(df["checked"])
     df = df[df["days"].isna() | (df["days"] >= 0)]
@@ -230,11 +234,11 @@ def pruefdauer(con: sqlite3.Connection, tech: str, stand: date, min_checked: int
     return res
 
 
-def load_check_units(con: sqlite3.Connection, since: str) -> pd.DataFrame:
+def load_check_units(con: sqlite3.Connection, since: str, techs: list[str] | None = None) -> pd.DataFrame:
     """Eine Zeile je Einheit: Netzbetreiber, Bundesland, Registrierungsdatum, Datum der abgeschlossenen Prüfung (sonst leer)."""
     frames = []
     objs = objects(con)
-    for tech in TABLES:
+    for tech in techs or list(TABLES):
         table = pick(objs, TABLES[tech], f"Tabelle für {tech}")
         cols = table_columns(con, table)
         c = {k: pick(cols, v, k, required=False) for k, v in COLS.items()}
@@ -250,13 +254,15 @@ def load_check_units(con: sqlite3.Connection, since: str) -> pd.DataFrame:
         if tech == "Batteriespeicher" and c.get("battery"):
             where.append(f'u."{c["battery"]}" IS NOT NULL')
         sql = f"""
-          SELECT o.op_name AS op_name, o.op_nr AS op_nr, u."{c['state']}" AS state, u."{c['reg']}" AS reg,
-                 u."{c['check_date']}" AS check_date, {check_status} AS check_status, {status} AS status
+          SELECT o.op_name AS op_name, o.op_nr AS op_nr, o.volt AS volt, u."{c['state']}" AS state,
+                 u."{c['reg']}" AS reg, u."{c['check_date']}" AS check_date, {check_status} AS check_status, {status} AS status
           FROM "{table}" u JOIN lok_op o ON u."{c['lok']}" = o.lok
           WHERE {' AND '.join(where)}"""
         df = pd.read_sql_query(sql, con, params={"since": since})
         st_ = df["status"].fillna("").str.lower()
-        df = df[~st_.str.contains("planung|endgültig")]
+        df = df[~st_.str.contains("planung|endgültig")].drop(columns=["status"])
+        for col in ("op_name", "op_nr", "volt", "state"):
+            df[col] = df[col].astype("category")
         frames.append(df)
         log(f"Rückstau: {tech} – {len(df):,} Einheiten geladen.")
     if not frames:
@@ -264,14 +270,30 @@ def load_check_units(con: sqlite3.Connection, since: str) -> pd.DataFrame:
     df = pd.concat(frames, ignore_index=True).dropna(subset=["op_nr"])
     df["reg"] = pd.to_datetime(df["reg"], errors="coerce")
     df["check_date"] = pd.to_datetime(df["check_date"], errors="coerce")
-    cs = df["check_status"].fillna("").str.lower()
+    cs = df["check_status"].astype(str).str.lower()
     df.loc[cs.str.contains("ungepr|in pr"), "check_date"] = pd.NaT
     df = df.dropna(subset=["reg"])
     df["check_date"] = df["check_date"].where(df["check_date"].isna() | (df["check_date"] >= df["reg"]), df["reg"])
-    return df[["op_nr", "op_name", "state", "reg", "check_date"]]
+    df["level"] = df["volt"].astype(str).map(voltage_level).astype("category")
+    return df[["op_nr", "op_name", "state", "level", "reg", "check_date"]]
 
 
-def rueckstau(units: pd.DataFrame, stand: date) -> pd.DataFrame:
+def voltage_level(value) -> str:
+    """Spannungsebene laut Netzanschlusspunkt -> Niederspannung / Mittelspannung / Hoch- und Höchstspannung.
+
+    Umspannebene Mittel-/Niederspannung zählt zur Mittelspannung, Umspannebenen darüber zur Hoch-/Höchstspannung.
+    """
+    t = str(value or "").lower()
+    if "hoch" in t or "höchst" in t:
+        return "Hoch-/Höchstspannung"
+    if "mittel" in t:
+        return "Mittelspannung"
+    if "nieder" in t:
+        return "Niederspannung"
+    return "unbekannt"
+
+
+def rueckstau(units: pd.DataFrame, stand: date, min_units: int | None = None) -> pd.DataFrame:
     """Monatliche Rückstau-Zeitreihe je Netzbetreiber, rekonstruiert aus Registrierungs- und Prüfdatum.
 
     Offen am Stichtag t = registriert bis t und Prüfung nicht bis t abgeschlossen.
@@ -281,7 +303,8 @@ def rueckstau(units: pd.DataFrame, stand: date) -> pd.DataFrame:
     if units.empty:
         return pd.DataFrame()
     stand_ts = pd.Timestamp(stand)
-    codes, ops = pd.factorize(units["op_nr"])
+    units = units.assign(key=units["op_nr"].astype(str) + "\x1f" + units["level"].astype(str))
+    codes, ops = pd.factorize(units["key"])
     n_ops = len(ops)
     reg = units["reg"].to_numpy()
     chk = units["check_date"].to_numpy()
@@ -312,12 +335,40 @@ def rueckstau(units: pd.DataFrame, stand: date) -> pd.DataFrame:
     names = units.groupby("op_nr")["op_name"].agg(lambda s_: s_.dropna().iat[0] if s_.notna().any() else None)
     states = units.groupby("op_nr")["state"].agg(lambda s_: s_.mode().iat[0] if s_.notna().any() else None)
     total = units.groupby("op_nr").size()
-    res["op_nr"] = ops[res["code"]]
+    keys = pd.Series(ops[res["code"]]).str.split("\x1f", n=1, expand=True)
+    res["op_nr"], res["level"] = keys[0].to_numpy(), keys[1].to_numpy()
+    res = res[(res[["new", "done", "open"]].sum(axis=1) > 0) | (res["month"] == res["month"].max())]
     res["op_name"] = res["op_nr"].map(names)
     res["state"] = res["op_nr"].map(states)
-    res = res[res["op_nr"].map(total) >= RUECK_MIN_UNITS].dropna(subset=["op_name"])
+    res = res[res["op_nr"].map(total) >= (RUECK_MIN_UNITS if min_units is None else min_units)].dropna(subset=["op_name"])
     log(f"Rückstau-Zeitreihe: {res['op_nr'].nunique():,} Netzbetreiber × {len(months)} Monate.")
     return res
+
+
+def rueckstau_all(con: sqlite3.Connection, stand: date) -> pd.DataFrame:
+    """Rückstau je Technologie berechnen (spart Arbeitsspeicher) und anschließend zusammenführen."""
+    parts = []
+    for tech in TABLES:
+        units = load_check_units(con, RUECK_SINCE, [tech])
+        if units.empty:
+            continue
+        r = rueckstau(units, stand, min_units=0)
+        r["w"] = r["median_done"] * r["done"]
+        parts.append(r)
+        del units
+    if not parts:
+        return pd.DataFrame()
+    res = pd.concat(parts, ignore_index=True)
+    keys = ["op_nr", "level", "month"]
+    out = res.groupby(keys, as_index=False, observed=True)[["new", "done", "open", "open60", "w"]].sum()
+    out["median_done"] = out["w"] / out["done"].where(out["done"] > 0)
+    info = res.groupby("op_nr", observed=True).agg(op_name=("op_name", "first"), state=("state", "first"))
+    out = out.join(info, on="op_nr")
+    total = out.groupby("op_nr")["new"].sum() + out[out["month"] == out["month"].min()].groupby("op_nr")["open"].sum()
+    keep = total[total >= RUECK_MIN_UNITS].index
+    out = out[out["op_nr"].isin(keep)]
+    log(f"Rückstau-Zeitreihe gesamt: {out['op_nr'].nunique():,} Netzbetreiber.")
+    return out.drop(columns="w")
 
 
 def write_rueckstau(res: pd.DataFrame, out_dir: Path, stand: date) -> Path | None:
@@ -325,7 +376,7 @@ def write_rueckstau(res: pd.DataFrame, out_dir: Path, stand: date) -> Path | Non
         return None
     out = pd.DataFrame({
         "Monat": res["month"], "Netzbetreiber": res["op_name"], "Netzbetreiber MaStR-Nr": res["op_nr"],
-        "Bundesland": res["state"], "Neu registriert": res["new"], "Prüfungen abgeschlossen": res["done"],
+        "Bundesland": res["state"], "Spannungsebene": res["level"], "Neu registriert": res["new"], "Prüfungen abgeschlossen": res["done"],
         "Offen gesamt": res["open"], f"Offen > {RUECK_AGE_DAYS} Tage": res["open60"],
         "Prüfdauer Median abgeschlossen (Tage)": res["median_done"].round(1), "Stand": stand.isoformat(),
     })
@@ -457,7 +508,7 @@ def run(db_path: Path, since: str, out: Path, min_checked: int = 150, stand: dat
     stand = stand or date.today()
     out.parent.mkdir(parents=True, exist_ok=True)
     write_pruefdauer([pruefdauer(con, tech, stand, min_checked) for tech in TABLES], out.parent, stand)
-    write_rueckstau(rueckstau(load_check_units(con, RUECK_SINCE), stand), out.parent, stand)
+    write_rueckstau(rueckstau_all(con, stand), out.parent, stand)
     frames = [aggregate(con, tech, since) for tech in TABLES]
     df = pd.concat(frames, ignore_index=True)
     df["size_class"] = df["size_class"].str[3:]
@@ -491,6 +542,7 @@ def main() -> None:
     ap.add_argument("--since", default="2023-01-01")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--min-checked", type=int, default=150, help="Mindestzahl geprüfter Anlagen je Netzbetreiber")
+    ap.add_argument("--nur-rueckstau", action="store_true", help="nur mastr_rueckstau.csv.gz neu berechnen (schnell)")
     args = ap.parse_args()
     if args.download:
         from open_mastr import Mastr  # erst hier importieren: nur für den Download nötig
@@ -506,6 +558,12 @@ def main() -> None:
         return
     if not db_path.exists():
         sys.exit(f"FEHLER: Datenbank {db_path} nicht gefunden.")
+    if args.nur_rueckstau:
+        con = sqlite3.connect(str(db_path))
+        build_operator_lookup(con)
+        args.out.parent.mkdir(parents=True, exist_ok=True)
+        write_rueckstau(rueckstau_all(con, date.today()), args.out.parent, date.today())
+        return
     run(db_path, args.since, args.out, args.min_checked)
 
 

@@ -61,8 +61,10 @@ k[0].metric("Offene Prüfungen", fmt_int(row["open"]),
             delta=f"{'+' if row['open_change'] > 0 else ''}{fmt_int(row['open_change'])} ggü. Vorquartal", delta_color="inverse")
 k[1].metric("Kapazität je Monat", fmt_int(row["capacity"]), help="Ø abgeschlossene Prüfungen je Monat, letzte 12 Monate.")
 k[2].metric("Zugang je Monat", fmt_int(row["inflow"]), help="Ø neu registrierte Anlagen je Monat, letzte 3 Monate.")
-k[3].metric("Auslastung", "–" if not np.isfinite(row["load"]) else f"{fmt_number(row['load'] * 100)} %",
-            help="Zugang ÷ Kapazität. Über 100 %: Es kommt mehr herein, als typischerweise bearbeitet wird.")
+k[3].metric("Auslastung 3 Mon. / 12 Mon.",
+            " / ".join("–" if not np.isfinite(row[c]) else f"{fmt_number(row[c] * 100)} %" for c in ("load", "load_12m")),
+            help="Zugang ÷ Kapazität, einmal mit dem Zugang der letzten 3 Monate, einmal mit dem Ø der letzten 12 Monate. "
+                 "Über 100 %: Es kommt mehr herein, als typischerweise bearbeitet wird.")
 k = st.columns(4)
 k[0].metric("Arbeitsvorrat", "–" if not np.isfinite(row["backlog_months"]) else f"{fmt_number(row['backlog_months'], 1)} Monate",
             help="Offene Prüfungen ÷ Kapazität.")
@@ -76,6 +78,9 @@ months_back = st.select_slider("Zeitraum", options=[12, 18, 24, 36], value=24, f
 one = raw[(raw["operator"] == operator) & (raw["month"] >= raw["month"].max() - pd.DateOffset(months=months_back - 1))]
 st.plotly_chart(bn.operator_figure(one, row), width="stretch", config=charts.plotly_config("profil_verlauf"))
 st.caption("Der laufende Monat ist unvollständig. " + bn.explain_caption(None))
+_lv = bn.load_levels(demo)
+bn.levels_block(_lv[(_lv["operator"] == operator) & (_lv["month"] >= one["month"].min())] if not one.empty else _lv.iloc[0:0],
+                key="profile")
 
 export = one[["month", "new", "done", "open", "open60", "median_done"]].rename(columns={
     "month": "Monat", "new": "Neu registriert", "done": "Prüfungen abgeschlossen", "open": "Offen (ungeprüft)",

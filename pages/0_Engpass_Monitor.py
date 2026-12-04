@@ -60,7 +60,8 @@ k = st.columns(4)
 k[0].metric("Offene Prüfungen", fmt_int(open_total),
             help="Registrierte Anlagen, deren Netzbetreiberprüfung zum Datenstand noch nicht abgeschlossen ist "
                  "(Summe über die angezeigten Netzbetreiber).")
-k[1].metric("Zugang vs. Kapazität", f"{fmt_number(inflow_total / cap_total * 100)} %" if cap_total else "–",
+k[1].metric("Auslastung (3 Mon. / 12 Mon.)",
+            f"{fmt_number(inflow_total / cap_total * 100)} % / {fmt_number(rated['inflow_12m'].sum() / cap_total * 100)} %" if cap_total else "–",
             help=f"Neu registrierte Anlagen je Monat (Ø {c.get('inflow_months', 3)} Monate) im Verhältnis zu den typischerweise "
                  f"abgeschlossenen Prüfungen je Monat (Ø {c.get('capacity_months', 12)} Monate), über alle angezeigten Netzbetreiber.")
 k[2].metric("Überlastet", f"{fmt_int(counts.get('overloaded', 0))} Netzbetreiber",
@@ -146,6 +147,8 @@ else:
     fig = bn.operator_figure(one, row)
     fig.update_layout(title={"text": f"{focus}: {row['status_label']}"})
     st.plotly_chart(fig, width="stretch", config=charts.plotly_config("zugang_pruefungen"))
+    lv = bn.load_levels(demo)
+    bn.levels_block(lv[(lv["operator"] == focus) & (lv["month"] >= start)], f": {focus}", key="start")
     st.caption(f"Kapazität {fmt_int(row['capacity'])}/Monat · Zugang {fmt_int(row['inflow'])}/Monat · "
                f"offen {fmt_int(row['open'])} · Arbeitsvorrat "
                + ("–" if not np.isfinite(row["backlog_months"]) else f"{fmt_number(row['backlog_months'], 1)} Monate"))

@@ -28,6 +28,7 @@ DEMO_FILE = ROOT / "data" / "demo" / "sample_rueckstau.csv"
 
 COLUMNS = {
     "Monat": "month", "Netzbetreiber": "operator", "Netzbetreiber MaStR-Nr": "operator_id", "Bundesland": "state",
+    "Spannungsebene": "level",
     "Neu registriert": "new", "Prüfungen abgeschlossen": "done", "Offen gesamt": "open", "Offen > 60 Tage": "open60",
     "Prüfdauer Median abgeschlossen (Tage)": "median_done", "Stand": "stand",
 }
@@ -44,7 +45,8 @@ WHITE_TEXT = ("overloaded", "few")
 
 LABELS = {
     "status_label": "Status", "operator": "Netzbetreiber", "state": "Bundesland",
-    "open": "Offen (ungeprüft)", "capacity": "Kapazität/Monat", "inflow": "Zugang/Monat", "load": "Auslastung",
+    "open": "Offen (ungeprüft)", "capacity": "Kapazität/Monat", "inflow": "Zugang/Monat", "load": "Auslastung 3 Mon.",
+    "load_12m": "Auslastung 12 Mon.", "inflow_12m": "Zugang/Monat (12 Mon.)",
     "backlog_months": "Arbeitsvorrat (Monate)", "open_change": "Offen ggü. Vorquartal", "median_recent": "Prüfdauer zuletzt (Tage)",
     "open60": "davon > 60 Tage", "indicator": "Überlastungs-Indikator",
 }
@@ -59,8 +61,13 @@ def source_file(demo: bool) -> Path | None:
     return path if path.exists() else None
 
 
+LEVELS = ["Niederspannung", "Mittelspannung", "Hoch-/Höchstspannung"]
+LEVEL_COLORS = {"Niederspannung": "#8DB8E8", "Mittelspannung": "#1F5FA8", "Hoch-/Höchstspannung": "#0B2E59", "unbekannt": "#A0A7B0"}
+
+
 @st.cache_data(show_spinner="Daten zur Netzbetreiberprüfung werden geladen …")
-def _read(path: str, mtime: float) -> pd.DataFrame:
+def _read_levels(path: str, mtime: float) -> pd.DataFrame:
+    """Rohdaten je Netzbetreiber × Spannungsebene × Monat (falls die Datei die Spannungsebene enthält)."""
     df = pd.read_csv(path, sep=";", dtype={"Netzbetreiber MaStR-Nr": str})
     df = df.rename(columns=COLUMNS)
     df = df[[c for c in COLUMNS.values() if c in df]]
@@ -69,14 +76,40 @@ def _read(path: str, mtime: float) -> pd.DataFrame:
     df["stand"] = pd.to_datetime(df["stand"], errors="coerce")
     for c in ("new", "done", "open", "open60", "median_done"):
         df[c] = pd.to_numeric(df[c], errors="coerce")
+    if "level" not in df:
+        df["level"] = "unbekannt"
+    df["level"] = df["level"].fillna("unbekannt")
     return df
+
+
+@st.cache_data(show_spinner=False)
+def _read(path: str, mtime: float) -> pd.DataFrame:
+    """Summe über alle Spannungsebenen je Netzbetreiber und Monat."""
+    df = _read_levels(path, mtime)
+    keys = ["month", "operator", "operator_id", "state", "stand"]
+    df = df.assign(_w=df["median_done"] * df["done"])
+    g = df.groupby(keys, dropna=False, as_index=False)[["new", "done", "open", "open60", "_w"]].sum()
+    g["median_done"] = g["_w"] / g["done"].where(g["done"] > 0)
+    return g.drop(columns="_w")
 
 
 def load(demo: bool) -> pd.DataFrame:
     path = source_file(demo)
     if path is None:
-        return pd.DataFrame(columns=list(COLUMNS.values()))
+        return pd.DataFrame(columns=[c for c in COLUMNS.values() if c != "level"])
     return _read(str(path), path.stat().st_mtime)
+
+
+def load_levels(demo: bool) -> pd.DataFrame:
+    path = source_file(demo)
+    if path is None:
+        return pd.DataFrame(columns=list(COLUMNS.values()))
+    return _read_levels(str(path), path.stat().st_mtime)
+
+
+def has_levels(demo: bool) -> bool:
+    lv = load_levels(demo)
+    return not lv.empty and lv["level"].isin(LEVELS).any()
 
 
 def periods(df: pd.DataFrame) -> dict:
@@ -130,10 +163,12 @@ def assess(df: pd.DataFrame) -> pd.DataFrame:
     out[num] = out[num].fillna(0)
     cap = out["capacity"].where(out["capacity"] > 0)
     out["load"] = out["inflow"] / cap
+    out["load_12m"] = out["inflow_12m"] / cap
     out["backlog_months"] = out["open"] / cap
     no_cap = out["capacity"] <= 0
     out.loc[no_cap & (out["open"] > 0), "backlog_months"] = np.inf
     out.loc[no_cap & (out["inflow"] > 0), "load"] = np.inf
+    out.loc[no_cap & (out["inflow_12m"] > 0), "load_12m"] = np.inf
     out["open_change"] = out["open"] - out["open_ref"]
     out["status"] = out.apply(_status, axis=1)
 
@@ -203,6 +238,18 @@ def filtered(ctx, demo: bool) -> tuple[pd.DataFrame, pd.DataFrame]:
     return data, assess(data)
 
 
+def filtered_levels(ctx, demo: bool) -> pd.DataFrame:
+    lv = load_levels(demo)
+    if lv.empty:
+        return lv
+    f = ctx.f
+    if f.states:
+        lv = lv[lv["state"].isin(f.states)]
+    if f.selection_active:
+        lv = lv[lv["operator"].isin(f.watchlist)]
+    return lv
+
+
 def status_chips(assessed: pd.DataFrame) -> str:
     counts = assessed["status"].value_counts()
     return "".join(
@@ -212,8 +259,8 @@ def status_chips(assessed: pd.DataFrame) -> str:
 
 def table(assessed: pd.DataFrame, cols: list[str] | None = None) -> pd.DataFrame:
     """Anzeige-Tabelle mit deutschen Spaltennamen (Rohwerte, Formatierung über style_table)."""
-    cols = cols or ["status_label", "operator", "state", "open", "capacity", "inflow", "load", "backlog_months",
-                    "open_change", "median_recent", "indicator"]
+    cols = cols or ["status_label", "operator", "state", "open", "capacity", "inflow", "load", "load_12m",
+                    "backlog_months", "open_change", "median_recent", "indicator"]
     return assessed[cols].rename(columns=LABELS)
 
 
@@ -237,6 +284,7 @@ def style_table(show: pd.DataFrame, assessed: pd.DataFrame, extra: dict | None =
         return "–" if pd.isna(v) else ("+" if v > 0 else "") + fmt_number(v)
 
     fmt = {LABELS["open"]: num(), LABELS["capacity"]: num(), LABELS["inflow"]: num(), LABELS["load"]: pct,
+           LABELS["load_12m"]: pct, LABELS["inflow_12m"]: num(),
            LABELS["backlog_months"]: months, LABELS["open_change"]: signed, LABELS["median_recent"]: num(),
            LABELS["open60"]: num(), LABELS["indicator"]: num(1)}
     fmt.update(extra or {})
@@ -246,9 +294,10 @@ def style_table(show: pd.DataFrame, assessed: pd.DataFrame, extra: dict | None =
         styler = styler.apply(lambda col: [
             f"background-color:{STATUS[s][1]};color:{'white' if s in WHITE_TEXT else '#1F2933'}" for s in status],
             subset=[LABELS["status_label"]])
-    if LABELS["load"] in show:
-        styler = styler.apply(lambda col: ["color:#C0392B;font-weight:600" if pd.notna(v) and v >= 1 else "" for v in col],
-                              subset=[LABELS["load"]])
+    for key in ("load", "load_12m"):
+        if LABELS[key] in show:
+            styler = styler.apply(lambda col: ["color:#C0392B;font-weight:600" if pd.notna(v) and v >= 1 else "" for v in col],
+                                  subset=[LABELS[key]])
     return styler
 
 
@@ -256,7 +305,9 @@ def explain_caption(p_or_row) -> str:
     c = cfg()
     return (f"**Kapazität** = Ø abgeschlossene Netzbetreiberprüfungen je Monat in den letzten {c.get('capacity_months', 12)} "
             f"Monaten · **Zugang** = Ø neu registrierte Anlagen je Monat in den letzten {c.get('inflow_months', 3)} Monaten · "
-            "**Auslastung** = Zugang ÷ Kapazität (über 100 %: es kommt mehr herein, als typischerweise bearbeitet wird) · "
+            "**Auslastung 3 Mon.** = Zugang der letzten 3 Monate ÷ Kapazität (aktuelle Lage) · **Auslastung 12 Mon.** = "
+            "Ø Zugang der letzten 12 Monate ÷ Kapazität (Jahresbild, gleicht Saisoneffekte aus) – über 100 %: es kommt mehr "
+            "herein, als typischerweise bearbeitet wird · "
             "**Offen** = registriert, Prüfung noch nicht abgeschlossen · **Arbeitsvorrat** = Offen ÷ Kapazität, also Monate "
             "für den Bestand bei typischem Tempo · **Offen ggü. Vorquartal** = Veränderung der offenen Fälle in "
             f"{c.get('trend_months', 3)} Monaten (rekonstruiert, siehe Methodik).")
@@ -307,3 +358,88 @@ def operator_figure(one: pd.DataFrame, row: pd.Series, height: int = 440):
                                                "rangemode": "tozero", "tickformat": ",.0f"})
     fig.update_xaxes(tickformat="%m/%Y")
     return fig
+
+
+def levels_figure(lv: pd.DataFrame, height: int = 420):
+    """Zugang und Prüfungen je Monat nach Spannungsebene (gestapelte Balken) und offene Fälle je Ebene (Linien)."""
+    import plotly.graph_objects as go
+
+    from src import charts
+
+    g = lv.groupby(["month", "level"], as_index=False)[["new", "done", "open"]].sum()
+    fig = go.Figure()
+    order = [lvl for lvl in LEVELS + ["unbekannt"] if lvl in set(g["level"])]
+    for lvl in order:
+        d = g[g["level"] == lvl]
+        col = LEVEL_COLORS.get(lvl, "#A0A7B0")
+        fig.add_bar(x=d["month"], y=d["new"], name=f"Zugang {lvl}", marker_color=col, opacity=.45,
+                    offsetgroup="new", legendgroup=lvl)
+        fig.add_bar(x=d["month"], y=d["done"], name=f"Prüfungen {lvl}", marker_color=col,
+                    offsetgroup="done", legendgroup=lvl)
+    reds = {"Niederspannung": "#F1948A", "Mittelspannung": "#C0392B", "Hoch-/Höchstspannung": "#641E16", "unbekannt": "#BBBBBB"}
+    for lvl in order:
+        d = g[g["level"] == lvl]
+        fig.add_scatter(x=d["month"], y=d["open"], name=f"Offen {lvl}", mode="lines+markers", yaxis="y2",
+                        line={"color": reds.get(lvl, "#C0392B"), "width": 2.2}, legendgroup=lvl)
+    charts.style(fig, height, None, "Anlagen je Monat (hell: Zugang, kräftig: Prüfungen)")
+    fig.update_layout(barmode="relative", yaxis2={"overlaying": "y", "side": "right", "title": "offen", "showgrid": False,
+                                                  "rangemode": "tozero", "tickformat": ",.0f"})
+    fig.update_xaxes(tickformat="%m/%Y")
+    return fig
+
+
+def levels_table(lv: pd.DataFrame, assessed_row_months: dict | None = None) -> pd.DataFrame:
+    """Kennzahlen je Spannungsebene zum Datenstand (offen, Kapazität, Zugang, Auslastung, Arbeitsvorrat)."""
+    if lv.empty:
+        return pd.DataFrame()
+    tmp = lv.groupby(["month", "level"], as_index=False)[["new", "done", "open"]].sum()
+    tmp["operator"], tmp["operator_id"], tmp["state"], tmp["open60"], tmp["median_done"] = tmp["level"], "", "", 0, np.nan
+    tmp["stand"] = lv["stand"].max()
+    a = assess(tmp)
+    out = a[["operator", "open", "capacity", "inflow", "load", "load_12m", "backlog_months"]].rename(
+        columns={"operator": "Spannungsebene"})
+    out["_o"] = out["Spannungsebene"].map({k: i for i, k in enumerate(LEVELS + ["unbekannt"])})
+    return out.sort_values("_o").drop(columns="_o").reset_index(drop=True)
+
+
+def style_levels(t: pd.DataFrame):
+    from src.utils import fmt_number
+    show = t.rename(columns={k: LABELS.get(k, k) for k in t.columns})
+
+    def pct(v):
+        return "–" if pd.isna(v) else ("–" if np.isinf(v) else fmt_number(v * 100) + " %")
+
+    def months(v):
+        return "–" if pd.isna(v) or np.isinf(v) else fmt_number(v, 1)
+    fmt = {LABELS["open"]: lambda v: fmt_number(v), LABELS["capacity"]: lambda v: fmt_number(v),
+           LABELS["inflow"]: lambda v: fmt_number(v), LABELS["load"]: pct, LABELS["load_12m"]: pct,
+           LABELS["backlog_months"]: months}
+    return show.style.format({k: v for k, v in fmt.items() if k in show})
+
+
+def levels_block(lv: pd.DataFrame, title_suffix: str = "", key: str = "lv") -> None:
+    """Diagramm + Tabelle nach Spannungsebene (Nieder-, Mittel-, Hoch-/Höchstspannung)."""
+    from src import charts
+
+    if lv.empty or not lv["level"].isin(LEVELS).any():
+        st.caption("Aufteilung nach Spannungsebene erscheint nach der nächsten Datenaktualisierung.")
+        return
+    st.markdown(f"**Nach Spannungsebene{title_suffix}**")
+    t = levels_table(lv)
+    present = [lvl for lvl in LEVELS if lvl in set(lv["level"])]
+    cols = st.columns(len(present))
+    for col, lvl in zip(cols, present):
+        d = lv[lv["level"] == lvl].groupby("month", as_index=False)[["new", "done", "open"]].sum()
+        row = t[t["Spannungsebene"] == lvl]
+        cap = float(row["capacity"].iloc[0]) if not row.empty else float("nan")
+        fig = operator_figure(d, pd.Series({"capacity": cap}), height=380)
+        fig.update_layout(title={"text": f"{lvl} · offen: {int(d['open'].iloc[-1]):,}".replace(",", ".") if not d.empty else lvl,
+                                 "font": {"size": 14}}, legend={"font": {"size": 10}}, margin={"l": 10, "r": 10})
+        fig.update_yaxes(title_text=None)
+        fig.update_layout(yaxis2={"title": None})
+        col.plotly_chart(fig, width="stretch", config=charts.plotly_config(f"spannungsebene_{key}_{lvl[:4]}"),
+                         key=f"fig_{key}_{lvl}")
+    st.dataframe(style_levels(t), hide_index=True, width="stretch")
+    st.caption("Spannungsebene laut Netzanschlusspunkt im MaStR. Umspannebene Mittel-/Niederspannung zählt zur Mittelspannung, "
+               "Umspannebenen darüber zur Hoch-/Höchstspannung. Die Tabelle zeigt offene Prüfungen, Kapazität, Zugang, "
+               "Auslastung und Arbeitsvorrat je Ebene.")
