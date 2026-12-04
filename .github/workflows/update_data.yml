@@ -24,9 +24,9 @@ jobs:
           df -h /
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.11"
+          python-version: "3.12"
       - name: Pakete installieren
-        run: pip install -r requirements.txt open-mastr
+        run: pip install -r requirements.txt "open-mastr>=1.1,<2"
       - name: Marktstammdatenregister laden und auswerten
         run: python scripts/prepare_mastr.py --download --since 2023-01-01
       - name: Änderungen committen
