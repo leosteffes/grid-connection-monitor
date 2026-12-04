@@ -1,0 +1,41 @@
+# Zuordnung von Rohwerten zu den Standardtechnologien.
+# Vergleich erfolgt normalisiert (Kleinbuchstaben, Umlaute aufgelöst).
+# Nicht aufgeführte Werte werden als "Sonstige" geführt und auf der Seite Datenqualität ausgewiesen.
+
+technologies:
+  Photovoltaik: [photovoltaik, pv, solar, solare strahlungsenergie, solarenergie, freiflaechen pv,
+                 freiflaechenanlage, pv freiflaeche, pv dach, solaranlage]
+  Windenergie: [wind, windenergie, wind an land, wind onshore, onshore, windkraft, windenergie an land,
+                wind auf see, wind offshore, offshore, windenergie auf see]
+  Batteriespeicher: [batteriespeicher, bess, speicher, stromspeicher, battery, battery storage,
+                     batterie, energiespeicher, grossbatteriespeicher]
+  Sonstige: [biomasse, wasser, geothermie, erdgas, sonstige, kwk, wasserstoff, other, mixed, gemischt]
+
+# MaStR: Energieträger "Speicher" umfasst auch Pumpspeicher u. a.
+# Als Batteriespeicher gilt eine Einheit, wenn die Speichertechnologie einen dieser Begriffe enthält
+# oder keine Speichertechnologie angegeben ist (wird dann als Annahme gekennzeichnet).
+battery_keywords: [batterie, lithium, blei, redox, natrium, battery, hochtemperatur]
+non_battery_storage_keywords: [pumpspeicher, druckluft, schwungrad, wasserstoff, kondensator]
+
+# Untertypen
+pv_subtypes:
+  Freiflächenanlage: [freiflaeche, freiflaechenanlage, freiflaechen, ground mounted]
+  Gebäudeanlage: [gebaeude, dach, gebaeudesolaranlage, fassade, rooftop]
+  Steckerfertig: [steckerfertig, balkon, stecker]
+  Sonstige Solaranlage: [sonstige, schwimmend, agri, parkplatz, gewaesser]
+
+wind_subtypes:
+  Wind an Land: [land, onshore, windkraft an land, an land]
+  Wind auf See: [see, offshore, windkraft auf see, auf see]
+
+# Verwendete Leistungsspalte je Technologie (MaStR). Fallback auf die jeweils andere Spalte.
+# gross = Bruttoleistung (bei PV: installierte Modulleistung, DC)
+# net   = Nettonennleistung (bei Speichern: Wechselrichterleistung, AC)
+power_column:
+  Photovoltaik: gross
+  Windenergie: gross
+  Batteriespeicher: net
+  Sonstige: net
+
+# Betriebsstatus, die als "geplant" gelten (nicht als installierter Zubau gezählt)
+planned_status_keywords: [planung, geplant, planned]

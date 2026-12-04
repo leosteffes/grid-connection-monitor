@@ -1,0 +1,113 @@
+# Flexible Spaltenzuordnung.
+# Für jedes Standardfeld sind mögliche Spaltenbezeichnungen der Quelldateien hinterlegt.
+# Vergleich erfolgt normalisiert: Kleinbuchstaben, Umlaute aufgelöst, Sonderzeichen entfernt.
+# Weitere Bezeichnungen können einfach ergänzt werden.
+
+gfk:
+  required: [operator, date]
+  # "requests" ist empfohlen. Fehlt die Spalte, kann jede Zeile als eine Anfrage gezählt werden.
+  recommended: [requests]
+  labels:
+    operator: "Netzbetreiber"
+    operator_id: "Netzbetreiber-ID"
+    date: "Datum / Berichtszeitraum"
+    requests: "Anzahl Netzanschlussanfragen"
+    open_requests: "Offene Anfragen"
+    closed_requests: "Abgeschlossene Anfragen"
+    processing_days: "Prüfdauer/Bearbeitungszeit Median (Tage)"
+    q25_days: "Prüfdauer 25-%-Quartil (Tage)"
+    q75_days: "Prüfdauer 75-%-Quartil (Tage)"
+    unchecked_share: "Ungeprüft-Anteil"
+    capacity_mw: "Leistung (MW)"
+    capacity_kw: "Leistung (kW)"
+    technology: "Technologie"
+    state: "Bundesland"
+    region: "Region"
+    voltage_level: "Netzebene"
+    status: "Status"
+    source: "Quelle"
+    published_at: "Veröffentlichungsdatum"
+  fields:
+    operator: [Netzbetreiber, Network Operator, DSO, VNB, Operator, Verteilnetzbetreiber,
+               Anschlussnetzbetreiber, Netzbetreibername, Name Netzbetreiber, Grid Operator]
+    operator_id: [Netzbetreiber-ID, Netzbetreiber ID, Netzbetreiber MaStR-Nr, MaStR-Nr. des Netzbetreibers,
+                  Operator ID, BDEW-Code, BDEW Codenummer]
+    date: [Datum, Berichtszeitraum, Berichtsmonat, Monat, Zeitraum, Stichtag, Stand, Date, Period, Month,
+           Reporting Period, Quartal]
+    requests: [Anfragen, Anzahl Anfragen, Netzanschlussanfragen, Anzahl Netzanschlussanfragen,
+               Connection Requests, Requests, Anzahl, Anzahl Anlagen, Geprüfte Anlagen,
+               Anzahl geprüfter Anlagen, Anzahl Netzanschlussbegehren, Netzanschlussbegehren, Anlagen]
+    q25_days: [Prüfdauer Q25 (Tage), Q25 (Tage), 25-%-Quartil, Quartil 25]
+    q75_days: [Prüfdauer Q75 (Tage), Q75 (Tage), 75-%-Quartil, Quartil 75]
+    unchecked_share: [Ungeprüft-Anteil (%), Ungeprüft-Anteil, Ungeprüft, Anteil ungeprüft]
+    open_requests: [offene Anfragen, Offen, Open Requests, In Bearbeitung, Anfragen offen]
+    closed_requests: [abgeschlossene Anfragen, Abgeschlossen, Closed Requests, Erledigt, Anfragen abgeschlossen]
+    processing_days: [Prüfdauer Median (Tage), Prüfdauer (Median), Median Prüfdauer (Tage), Bearbeitungszeit, Bearbeitungszeit Tage, Bearbeitungszeit (Tage), Ø Bearbeitungszeit (Tage),
+                      Durchschnittliche Bearbeitungszeit, Median Bearbeitungszeit, Median Prüfdauer,
+                      Prüfdauer, Prüfdauer Tage, Processing Time, Processing Days, Dauer Tage]
+    capacity_mw: [Leistung, Leistung MW, Leistung (MW), Kapazität, Kapazität MW, Capacity, Capacity MW,
+                  Angefragte Leistung, Angefragte Leistung MW, Requested Capacity MW]
+    capacity_kw: [Leistung kW, Leistung (kW), Kapazität kW, Capacity kW]
+    technology: [Technologie, Technology, Energieträger, Anlagentyp, Anlagenart, Typ, Erzeugungsart]
+    state: [Bundesland, State, Land, Federal State]
+    region: [Region, Netzgebiet, Gebiet, Landkreis, Kreis, Area]
+    voltage_level: [Netzebene, Spannungsebene, Voltage Level, Grid Level]
+    status: [Status, Bearbeitungsstatus, Anfragestatus, Request Status]
+    source: [Quelle, Source, Datenquelle]
+    published_at: [Veröffentlichungsdatum, Veröffentlicht, Publication Date, Published, Datenstand]
+    source_rank: [Rang, Rank]
+
+mastr:
+  required: [energy_carrier, date_any, power_any]
+  labels:
+    unit_id: "MaStR-Nummer der Einheit"
+    energy_carrier: "Energieträger"
+    plant_type: "Anlagenart"
+    storage_tech: "Speicher-/Batterietechnologie"
+    pv_type: "Art der Solaranlage"
+    wind_location: "Lage der Windeinheit"
+    gross_kw: "Bruttoleistung (kW)"
+    net_kw: "Nettonennleistung (kW)"
+    gross_mw: "Bruttoleistung (MW)"
+    net_mw: "Nettonennleistung (MW)"
+    commissioning_date: "Inbetriebnahmedatum"
+    registration_date: "Registrierungsdatum"
+    operating_status: "Betriebsstatus"
+    state: "Bundesland"
+    district: "Landkreis"
+    municipality: "Gemeinde"
+    postcode: "Postleitzahl"
+    operator: "Anschlussnetzbetreiber"
+    operator_id: "MaStR-Nr. des Anschlussnetzbetreibers"
+    unit_count: "Anzahl Einheiten (verdichtete Daten)"
+    size_class: "Größenklasse (verdichtete Daten)"
+    subtype: "Untertyp"
+  fields:
+    unit_id: [MaStR-Nr. der Einheit, MaStR-Nummer der Einheit, EinheitMastrNummer, MaStR-Nr, MaStR-Nummer,
+              Einheit MaStR-Nr, Anlagen-ID, Unit ID]
+    energy_carrier: [Energieträger, Energietraeger, Technologie, Technology, Energy Carrier, Hauptbrennstoff]
+    plant_type: [Anlagenart, Art der Einheit, Einheitentyp, Anlagentyp]
+    storage_tech: [Batterietechnologie, Speichertechnologie, Technologie der Stromspeicherung, Speicherart]
+    pv_type: [Art der Solaranlage, Solaranlagenart, Lage der Solaranlage, Art der Solar-Einheit]
+    wind_location: [Lage der Einheit, Lage der Windeinheit, Windanlage Lage, Lage]
+    gross_kw: [Bruttoleistung der Einheit, Bruttoleistung, Bruttoleistung kW, Bruttoleistung (kW)]
+    net_kw: [Nettonennleistung der Einheit, Nettonennleistung, Nettonennleistung kW, Nettonennleistung (kW),
+             Nettonennleistung der Einheit (kW)]
+    gross_mw: [Bruttoleistung MW, Bruttoleistung (MW)]
+    net_mw: [Nettonennleistung MW, Nettonennleistung (MW), Leistung MW, Capacity MW]
+    commissioning_date: [Inbetriebnahmedatum der Einheit, Inbetriebnahmedatum, Datum der Inbetriebnahme,
+                         Commissioning Date, Inbetriebnahmemonat]
+    registration_date: [Registrierungsdatum der Einheit, Registrierungsdatum, Datum der Registrierung,
+                        Registration Date, Registrierungsmonat]
+    operating_status: [Betriebs-Status, Betriebsstatus, EinheitBetriebsstatus, Status, Operating Status]
+    state: [Bundesland, State]
+    district: [Landkreis, Kreis, District]
+    municipality: [Gemeinde, Ort, Municipality]
+    postcode: [Postleitzahl, PLZ, Postcode]
+    operator: [Name des Anschluss-Netzbetreibers, Anschluss-Netzbetreiber, Anschlussnetzbetreiber,
+               Netzbetreiber, Name des Netzbetreibers, Network Operator]
+    operator_id: [MaStR-Nr. des Anschluss-Netzbetreibers, MaStR-Nr. des Netzbetreibers, Netzbetreiber MaStR-Nr,
+                  Netzbetreiber-ID, Operator ID]
+    unit_count: [Anzahl Einheiten, Einheiten, n_units]
+    size_class: [Größenklasse, Groessenklasse]
+    subtype: [Untertyp]

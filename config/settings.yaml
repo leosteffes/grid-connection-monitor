@@ -1,0 +1,75 @@
+# Zentrale Einstellungen des Grid Connection Monitor Germany.
+# Alle Werte können ohne Codeänderung angepasst werden.
+
+app:
+  title: "Grid Connection Monitor Germany"
+  subtitle: "Öffentliche Analyse von Netzanschlussaktivität, Netzbetreiberbelastung und Erneuerbare-Energien-Trends in Deutschland"
+  feedback_hint: "Hinweise und Korrekturen bitte über die Issue-Funktion des öffentlichen GitHub-Repositorys melden."
+
+# Aggregation der Netzanschlussdaten über mehrere Monate:
+#   sum      = Monatswerte addieren (z. B. Anfragen je Monat)
+#   latest   = jeweils jüngsten Stand verwenden (Stichtags-Bestände, z. B. GFK-Monitor: geprüfte Anlagen seit 2024)
+#   auto     = latest, wenn Prüfdauer-Quartile vorhanden sind, sonst sum
+gfk_aggregation: auto
+
+# Caching-Dauer für Datei- und Download-Verarbeitung (Sekunden)
+cache_ttl_seconds: 21600          # 6 Stunden
+download_cache_ttl_seconds: 86400 # 24 Stunden
+
+# Standardwerte für Vergleichsfenster
+analysis:
+  default_window_months: 3      # "aktueller Zeitraum" = letzte N Monate des gewählten Zeitraums
+  window_options: [1, 3, 6, 12]
+  zubau_window_months: 12       # Zeitraum für PV-/Wind-/BESS-Zubau im Grid Pressure Index
+  min_base_requests_for_growth: 10  # Wachstumsraten erst ab dieser Basis (Vorperiode) berechnen
+  min_requests_for_growth_ranking: 20
+
+# Grid Pressure Index
+grid_pressure_index:
+  weights:
+    requests: 0.45        # aktuelles Anschlussanfragevolumen
+    growth: 0.25          # Wachstum der Anschlussanfragen ggü. Vorperiode
+    bess: 0.20            # BESS-Zubau (MW) im zugeordneten Gebiet
+    renewables: 0.10      # PV- und Wind-Zubau (MW) im zugeordneten Gebiet
+    processing: 0.25      # Prüf-/Bearbeitungsdauer (Median, Tage) - nur wenn in den Daten vorhanden
+  min_components: 2       # Index nur ab dieser Anzahl verfügbarer Komponenten
+  min_operators: 5        # Perzentilränge erst ab dieser Anzahl vergleichbarer Netzbetreiber
+  categories:             # Untergrenze, Bezeichnung, Farbe
+    - [80, "sehr hohe Aktivität", "#C0392B"]
+    - [60, "hohe Aktivität", "#E67E22"]
+    - [40, "mittlere Aktivität", "#F1C40F"]
+    - [20, "geringe Aktivität", "#7DBE6E"]
+    - [0, "sehr geringe Aktivität", "#2E8B57"]
+  insufficient_label: "unzureichende Datengrundlage"
+  insufficient_color: "#A0A7B0"
+
+# Namenszuordnung (RapidFuzz token_sort_ratio, 0-100)
+name_matching:
+  auto_threshold: 95
+  review_threshold: 85
+  search_threshold: 80
+
+# Beobachtungsliste
+watchlist:
+  max_operators: 20
+  chart_line_limit: 10    # ab mehr Betreibern Heatmap/Tabelle statt Liniendiagramm
+
+# Leistungsklassen (MW), Untergrenze inklusive
+capacity_classes:
+  - [0, 1, "unter 1 MW"]
+  - [1, 10, "1 bis unter 10 MW"]
+  - [10, 50, "10 bis unter 50 MW"]
+  - [50, 100, "50 bis unter 100 MW"]
+  - [100, null, "ab 100 MW"]
+
+# Analytische BESS-Größenklassen (kW) - keine amtliche Definition
+bess_size_classes:
+  - [0, 30, "Heimspeicher (unter 30 kW)"]
+  - [30, 1000, "Gewerbespeicher (30 kW bis unter 1 MW)"]
+  - [1000, 10000, "Großspeicher (1 bis unter 10 MW)"]
+  - [10000, null, "Großspeicher (ab 10 MW)"]
+
+# Datenqualitäts-Stufen (Anteil Monate mit Daten im gewählten Zeitraum)
+data_quality:
+  high: 0.9
+  medium: 0.6

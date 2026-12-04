@@ -1,0 +1,40 @@
+# Beschreibung der Datenquellen. Wird auf der Methodik-Seite und in den Quellenhinweisen angezeigt.
+
+gfk:
+  name: "Netzanschluss-Monitor (GFK Solar)"
+  short: "GFK-Netzanschluss-Monitor"
+  info_url: "https://www.gfk-solar.de/netzanschluss-monitor/"
+  description: >
+    Ranking der Verteilnetzbetreiber nach Dauer der Netzbetreiberprüfung neuer PV-Anlagen (2–100 kWp,
+    registriert seit 01.01.2024): Median und 25-/75-%-Quartil der Tage zwischen MaStR-Registrierung und
+    abgeschlossener Netzbetreiberprüfung, Anteil ungeprüfter Anlagen und Zahl der geprüften Anlagen je
+    Netzbetreiber (mind. 150 geprüfte Anlagen). Eigene Auswertung von GFK Solar auf Basis des
+    MaStR-Gesamtdatenexports. Kein API-Endpunkt; Abruf über scripts/scrape_gfk.py bzw. manuell.
+  count_definition: "Geprüfte PV-Anlagen (2–100 kWp, registriert seit 01.01.2024, Netzbetreiberprüfung abgeschlossen)"
+  license: "Zur Veröffentlichung freigegeben. Quellenangabe: „GFK Solar, Auswertung des Marktstammdatenregisters“ mit Link auf https://www.gfk-solar.de/netzanschluss-monitor/"
+  publishable: true
+  import_paths: [datei, upload]
+  update_rhythm: "mit jedem neuen Datenstand des Monitors (Abruf über GitHub Action oder manuell)"
+  download_url: ""
+
+gfk_demo:
+  name: "Synthetische Beispieldaten (Netzanschluss)"
+  short: "Demo-Netzanschlussdaten"
+  count_definition: "Synthetische, fiktive Anschlussanfragen"
+  license: "Fiktive Testdaten"
+  publishable: true
+
+mastr:
+  name: "Marktstammdatenregister (Bundesnetzagentur)"
+  short: "MaStR"
+  info_url: "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+  description: >
+    Öffentliches Register aller Stromerzeugungsanlagen und Speicher. Der Gesamtdatenexport (ZIP mit XML,
+    mehrere GB) wird mit scripts/prepare_mastr.py (open-mastr) geladen und auf eine kleine Datei
+    data/mastr/mastr_aggregiert.csv.gz verdichtet (Netzbetreiber × Region × Monat × Technologie × Größenklasse).
+    Die Zuordnung zum Netzbetreiber erfolgt über den Netzanschlusspunkt der Einheit.
+  license: "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); Quelle: Marktstammdatenregister, © Bundesnetzagentur. Eigene Berechnung/Verdichtung."
+  publishable: true
+  import_paths: [datei, upload, download]
+  update_rhythm: "wöchentlich per GitHub Action (scripts/prepare_mastr.py), alternativ manuell"
+  download_url: ""
