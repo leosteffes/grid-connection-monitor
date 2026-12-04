@@ -208,11 +208,18 @@ def data_mode() -> str:
     return st.session_state.get("data_mode", MODE_REAL)
 
 
+PRUEF_FILE = DATA_DIR / "mastr" / "mastr_pruefdauer.csv.gz"
+
+
 def _real_files(dataset: str) -> list:
+    """Netzanschlussdaten: bevorzugt die eigene MaStR-Prüfdauer-Auswertung; GFK-Dateien nur als Rückfall."""
+    if dataset == "gfk" and PRUEF_FILE.exists():
+        return [PRUEF_FILE]
     folder = DATA_DIR / REAL_DIRS[dataset]
     if not folder.exists():
         return []
-    files = [p for p in folder.iterdir() if p.is_file() and p.name.lower().endswith((".csv", ".csv.gz", ".xlsx", ".zip"))]
+    files = [p for p in folder.iterdir() if p.is_file() and p.name.lower().endswith((".csv", ".csv.gz", ".xlsx", ".zip"))
+             and p != PRUEF_FILE]
     return sorted(files)
 
 
@@ -418,6 +425,8 @@ def _build(gfk_token: str, mastr_token: str, _gfk: SourceSpec | None, _mastr: So
     meta = {}
     for key, spec, df, cols in (("gfk", _gfk, gfk, ["month"]), ("mastr", _mastr, mastr, ["registration_date", "commissioning_date"])):
         src_key = "gfk_demo" if key == "gfk" and spec is not None and spec.synthetic else key
+        if key == "gfk" and spec is not None and spec.filename == PRUEF_FILE.name:
+            src_key = "mastr_pruefdauer"
         info = {**srcs.get(key, {}), **srcs.get(src_key, {})}
         if key == "gfk" and spec is not None and spec.import_path == "Manueller Upload":
             info["count_definition"] = "Vorgänge laut hochgeladener Datei (Spalte für die Anzahl)"

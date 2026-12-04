@@ -25,12 +25,13 @@ for key, src in load_yaml("sources.yaml").items():
         + (f"\n- Weitere Informationen: {src.get('info_url')}" if src.get("info_url") else "")
     )
 st.markdown(
-    "**Importwege:** Die Daten liegen als Dateien im Repository (`data/gfk/`, `data/mastr/`). Eine GitHub Action "
-    "(`.github/workflows/update_data.yml`) aktualisiert sie wöchentlich: Sie liest das GFK-Ranking aus "
-    "(`scripts/scrape_gfk.py`, nur bei bestandener Prüfsumme) und lädt den MaStR-Gesamtdatenexport, der mit "
-    "`scripts/prepare_mastr.py` auf eine kleine Datei verdichtet wird. Zusätzlich ist ein manueller Upload möglich. "
-    "Eine direkte API-Anbindung gibt es nicht: Der GFK-Monitor hat keine Schnittstelle, die MaStR-Webdienste "
-    "erfordern Registrierung und API-Schlüssel."
+    "**Importwege:** Einzige Primärquelle ist der MaStR-Gesamtdatenexport der Bundesnetzagentur. Eine GitHub Action "
+    "(`.github/workflows/update_data.yml`) lädt ihn wöchentlich; `scripts/prepare_mastr.py` berechnet daraus zwei "
+    "kleine Dateien in `data/mastr/`: die Prüfdauer der Netzbetreiber (`mastr_pruefdauer.csv.gz`) und den Zubau "
+    "(`mastr_aggregiert.csv.gz`). Solange noch keine eigene Prüfdauer-Datei vorliegt, wird ersatzweise der zur "
+    "Veröffentlichung freigegebene Stand des GFK-Netzanschluss-Monitors (`data/gfk/`) angezeigt – er beruht auf "
+    "denselben Registerdaten. Zusätzlich ist ein manueller Upload möglich. Eine API-Anbindung gibt es nicht: Die "
+    "MaStR-Webdienste erfordern Registrierung und API-Schlüssel."
 )
 
 st.header("2. Importverfahren und Datenbereinigung")
@@ -71,10 +72,10 @@ a = cfg.get("analysis", {})
 st.markdown(f"""
 | Kennzahl | Berechnung | Art |
 |---|---|---|
-| Vorgänge aktuell | Summe der Vorgänge in den letzten N Monaten des gewählten Zeitraums; bei Stichtagsdaten (GFK) der jüngste Stand | Datenwert |
-| Prüfdauer (Median) | Tage von der MaStR-Registrierung bis zur abgeschlossenen Netzbetreiberprüfung, Median je Netzbetreiber (Quelle: GFK) | Datenwert |
-| Spanne 25–75 % | 25-%- und 75-%-Quartil der Prüfdauer je Netzbetreiber (Quelle: GFK) | Datenwert |
-| Ungeprüft-Anteil | Anteil ungeprüfter Anlagen mit Registrierung vor mind. sechs Monaten (Quelle: GFK) | Datenwert |
+| Vorgänge aktuell | Summe der Vorgänge in den letzten N Monaten des gewählten Zeitraums; bei Stichtagsdaten (Prüfdauer-Auswertung) der jüngste Stand | Datenwert |
+| Prüfdauer (Median) | Tage von der MaStR-Registrierung bis zur abgeschlossenen Netzbetreiberprüfung, Median je Netzbetreiber (Quelle: MaStR, eigene Berechnung) | Datenwert |
+| Spanne 25–75 % | 25-%- und 75-%-Quartil der Prüfdauer je Netzbetreiber (Quelle: MaStR, eigene Berechnung) | Datenwert |
+| Ungeprüft-Anteil | Anteil ungeprüfter Anlagen mit Registrierung vor mind. sechs Monaten (Quelle: MaStR, eigene Berechnung) | Datenwert |
 | Prüfdauer (Median der Netzbetreiber) | Median über die Netzbetreiber-Mediane der Auswahl – ungewichtet, daher nicht identisch mit dem anlagengewichteten Bundeswert der Quelle | Proxy |
 | Veränderung Vorperiode | (aktuell − gleich lange Periode davor) / Periode davor | Datenwert |
 | Veränderung Vorjahr | (aktuell − gleicher Zeitraum 12 Monate früher) / Vorjahreszeitraum; „–“ wenn keine Vorjahresdaten | Datenwert |
@@ -102,12 +103,14 @@ st.markdown(f"""
 | Vorgangsvolumen | {fmt_number(w.get('requests', 0) * 100)} % | Vorgänge im aktuellen Zeitraum |
 | Wachstum | {fmt_number(w.get('growth', 0) * 100)} % | Veränderung ggü. Vorperiode (nur ab {a.get('min_base_requests_for_growth', 10)} Vorgängen in der Vorperiode) |
 | BESS-Zubau | {fmt_number(w.get('bess', 0) * 100)} % | Batteriespeicher-Zubau (MW) im zugeordneten Gebiet, letzte {a.get('zubau_window_months', 12)} Monate |
-| PV- und Wind-Zubau | {fmt_number(w.get('renewables', 0) * 100)} % | PV- und Wind-Zubau (MW) im zugeordneten Gebiet, letzte {a.get('zubau_window_months', 12)} Monate |
+| Wind- und PV-Großanlagen | {fmt_number(w.get('renewables', 0) * 100)} % | Zubau Wind und PV ab 1 MW je Einheit (MW) im zugeordneten Gebiet, letzte {a.get('zubau_window_months', 12)} Monate |
 | Prüfdauer | {fmt_number(w.get('processing', 0) * 100)} % | Median der Prüfdauer (Tage); längere Prüfdauer = höherer Score |
 
-Die Prüfdauer-Komponente ergänzt die vorgegebenen vier Komponenten, weil der GFK-Monitor Bearbeitungsdauern statt
-Anfragezahlen liefert. Alle Gewichte werden durch die Summe der Gewichte der verfügbaren Komponenten geteilt, der Index
-bleibt also zwischen 0 und 100. Mit nur einem GFK-Datenstand und ohne Registerdaten stützt sich der Index auf
+Die Prüfdauer-Komponente ergänzt die vorgegebenen vier Komponenten, weil öffentliche Daten Bearbeitungsdauern statt
+Anfragezahlen liefern. **Keine Doppelzählung:** Alle Komponenten stammen aus dem Marktstammdatenregister. Kleine
+PV-Anlagen (2–100 kWp) gehen nur über das Vorgangsvolumen ein; die Komponente „Wind- und PV-Großanlagen“ zählt deshalb
+nur PV-Einheiten ab 1 MW. Alle Gewichte werden durch die Summe der Gewichte der verfügbaren Komponenten geteilt, der Index
+bleibt also zwischen 0 und 100. Mit nur einem Prüfdauer-Stand und ohne Zubaudaten stützt sich der Index auf
 Vorgangsvolumen und Prüfdauer und wird als „unvollständig“ gekennzeichnet.
 
 - Perzentilränge sind robust gegenüber Extremwerten: Nur die Rangfolge zählt, nicht der Abstand.
@@ -125,10 +128,12 @@ st.markdown("""
   führen nie zu einer Anlage. Registrierung im MaStR und tatsächliche Inbetriebnahme sind spätere, unterschiedliche Zeitpunkte.
 - **Hohe Anschlussaktivität ≠ physikalischer Netzengpass.** Viele Vorgänge können auch auf ein großes Netzgebiet, gute
   Standortbedingungen oder effiziente Bearbeitung hindeuten. Netzauslastung und Kapazitäten sind nicht Teil der Daten.
-- Die GFK-Daten zählen **geprüfte PV-Anlagen (2–100 kWp, registriert seit 01.01.2024)**, keine Netzanschlussbegehren.
+- Die Prüfdauer-Daten zählen **geprüfte Anlagen (registriert seit 01.01.2024; PV nur 2–100 kWp)**, keine Netzanschlussbegehren.
+  Die Methodik folgt dem GFK-Netzanschluss-Monitor; Abweichungen zu dessen Werten sind durch Datenstand und
+  Detailregeln möglich.
   Die Prüfdauer misst die Registerprüfung, nicht die Gesamtdauer bis zum Zählertausch. Bei erneuter Prüfung (z. B. nach
   Datenänderung) wird das Prüfdatum überschrieben. Netzbetreiber mit weniger als 150 geprüften Anlagen fehlen im Ranking.
-- Die GFK-Werte sind Stichtagsbestände. Über mehrere Stände wird je Netzbetreiber der jüngste Stand verwendet, nicht summiert;
+- Die Prüfdauer-Werte sind Stichtagsbestände (ein Stand je Monat). Über mehrere Stände wird je Netzbetreiber der jüngste Stand verwendet, nicht summiert;
   Veränderungen zwischen Ständen zeigen den Zuwachs geprüfter Anlagen.
 - Nachmeldungen im Register: Die jüngsten Monate sind häufig noch unvollständig und werden nachträglich ergänzt.
 - Die Zuordnung zu Netzbetreibern hängt von der Namensqualität ab; unsichere Zuordnungen werden nicht verwendet.
@@ -137,9 +142,9 @@ st.markdown("""
 
 st.header("7. Aktualisierung")
 st.markdown(f"""
-- GFK-Netzanschluss-Monitor: wöchentliche Prüfung per GitHub Action; ein neuer Stand wird als weitere Datei gespeichert,
-  wodurch eine Zeitreihe entsteht. Alternativ manueller Upload.
-- Marktstammdatenregister: wöchentlich per GitHub Action (Gesamtdatenexport → `data/mastr/mastr_aggregiert.csv.gz`).
+- Marktstammdatenregister: wöchentlich per GitHub Action (Gesamtdatenexport → `data/mastr/mastr_pruefdauer.csv.gz`
+  und `data/mastr/mastr_aggregiert.csv.gz`). Je Monat bleibt ein Prüfdauer-Stand erhalten, so entsteht eine Zeitreihe.
+- GFK-Netzanschluss-Monitor (Stand 01.10.2026): nur Ersatzanzeige, bis die erste eigene Auswertung vorliegt.
   Optional ein öffentlicher Download-Link (Secrets), der nach {fmt_number(cfg.get('download_cache_ttl_seconds', 86400) / 3600)} Stunden neu abgerufen wird.
 - Verarbeitete Daten werden {fmt_number(cfg.get('cache_ttl_seconds', 21600) / 3600)} Stunden zwischengespeichert.
 """)

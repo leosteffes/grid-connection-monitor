@@ -1,6 +1,9 @@
 """Lädt den MaStR-Gesamtdatenexport und verdichtet ihn auf eine kleine Datei für das Dashboard.
 
-Ergebnis: data/mastr/mastr_aggregiert.csv.gz  (typisch wenige MB statt mehrerer GB)
+Ergebnisse (typisch wenige MB statt mehrerer GB):
+  data/mastr/mastr_aggregiert.csv.gz  – Zubau (siehe unten)
+  data/mastr/mastr_pruefdauer.csv.gz  – Dauer der Netzbetreiberprüfung je Netzbetreiber und Technologie
+                                        (Methodik wie GFK-Netzanschluss-Monitor; je Monat ein Stand, Historie bleibt)
 Eine Zeile = Netzbetreiber × Bundesland × Landkreis × Inbetriebnahmemonat × Registrierungsmonat
              × Technologie × Untertyp × Größenklasse × Status, mit Anzahl Einheiten und Leistung (MW).
 
@@ -27,6 +30,12 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "data" / "mastr" / "mastr_aggregiert.csv.gz"
+PRUEF_FILE = "mastr_pruefdauer.csv.gz"
+# Methodik wie GFK-Netzanschluss-Monitor: PV 2–100 kWp, registriert seit 01.01.2024, in Betrieb;
+# Wind und Speicher zusätzlich (alle Größen). Netzbetreiber erst ab MIN_CHECKED geprüften Anlagen.
+PRUEF_SINCE = "2024-01-01"
+PV_KW_RANGE = (2, 100)
+UNCHECKED_MIN_AGE_DAYS = 182
 
 # Tabellennamen: Original (deutsch), Sicht-Name von open-mastr, englische Übersetzung
 TABLES = {
@@ -52,6 +61,8 @@ COLS = {
     "wind_pos": ["Lage", "position"],
     "battery": ["Batterietechnologie", "batteryTechnology"],
     "op_nr": ["NetzbetreiberMastrNummer", "gridOperatorMastrNumber"],
+    "check_status": ["NetzbetreiberpruefungStatus", "gridOperatorCheckStatus"],
+    "check_date": ["NetzbetreiberpruefungDatum", "gridOperatorCheckDate"],
     "grid_nr": ["NetzMastrNummer", "networkMastrNumber"],
     "actor_nr": ["MastrNummer", "mastrNumber"],
     "company": ["Firmenname", "companyName"],
@@ -164,9 +175,150 @@ def aggregate(con: sqlite3.Connection, tech: str, since: str) -> pd.DataFrame:
     return df
 
 
-def run(db_path: Path, since: str, out: Path) -> None:
+def pruefdauer(con: sqlite3.Connection, tech: str, stand: date, min_checked: int) -> pd.DataFrame:
+    """Dauer Registrierung -> abgeschlossene Netzbetreiberprüfung je Netzbetreiber (Median, Quartile, Ungeprüft-Anteil)."""
+    objs = objects(con)
+    table = pick(objs, TABLES[tech], f"Tabelle für {tech}")
+    cols = table_columns(con, table)
+    c = {k: pick(cols, v, k, required=False) for k, v in COLS.items()}
+    if not c.get("check_date") or not c.get("reg"):
+        log(f"{tech}: keine Spalte NetzbetreiberpruefungDatum – Prüfdauer wird übersprungen.")
+        return pd.DataFrame()
+    power = c[POWER[tech]] or c["gross"] or c["net"]
+    status = f'u."{c["status"]}"' if c.get("status") else "NULL"
+    check_status = f'u."{c["check_status"]}"' if c.get("check_status") else "NULL"
+    where = [f'u."{c["reg"]}" >= :since']
+    if tech == "Photovoltaik":
+        where.append(f'u."{power}" >= {PV_KW_RANGE[0]} AND u."{power}" <= {PV_KW_RANGE[1]}')
+    if tech == "Batteriespeicher" and c.get("battery"):
+        where.append(f'u."{c["battery"]}" IS NOT NULL')
+    sql = f"""
+      SELECT o.op_name AS op_name, o.op_nr AS op_nr, u."{c['state']}" AS state, u."{c['reg']}" AS reg,
+             u."{c['check_date']}" AS check_date, {check_status} AS check_status, {status} AS status
+      FROM "{table}" u JOIN lok_op o ON u."{c['lok']}" = o.lok
+      WHERE {' AND '.join(where)}"""
+    df = pd.read_sql_query(sql, con, params={"since": PRUEF_SINCE})
+    if df.empty:
+        return df
+    st_ = df["status"].fillna("").str.lower()
+    df = df[~st_.str.contains("planung|stillgelegt")]  # nur Anlagen in Betrieb (wie GFK)
+    df["reg"] = pd.to_datetime(df["reg"], errors="coerce")
+    df["check_date"] = pd.to_datetime(df["check_date"], errors="coerce")
+    cs = df["check_status"].fillna("").str.lower()
+    df["checked"] = df["check_date"].notna() & ~cs.str.contains("ungepr|in pr")
+    df["days"] = (df["check_date"] - df["reg"]).dt.days.where(df["checked"])
+    df = df[df["days"].isna() | (df["days"] >= 0)]
+    cutoff = pd.Timestamp(stand) - pd.Timedelta(days=UNCHECKED_MIN_AGE_DAYS)
+    old = df[df["reg"] <= cutoff]
+    g = df[df["checked"]].groupby(["op_nr", "op_name"])["days"]
+    res = pd.DataFrame({
+        "median": g.median(), "q25": g.quantile(0.25), "q75": g.quantile(0.75), "n": g.size(),
+    })
+    res["unchecked"] = (1 - old.groupby(["op_nr", "op_name"])["checked"].mean()) * 100
+    res["state"] = df.groupby(["op_nr", "op_name"])["state"].agg(lambda s_: s_.mode().iat[0] if s_.notna().any() else None)
+    res = res[res["n"] >= min_checked].reset_index()
+    res["technology"] = tech
+    log(f"{tech}: Prüfdauer für {len(res):,} Netzbetreiber (≥ {min_checked} geprüfte Anlagen).")
+    return res
+
+
+def write_pruefdauer(frames: list[pd.DataFrame], out_dir: Path, stand: date) -> Path | None:
+    df = pd.concat([f for f in frames if not f.empty], ignore_index=True) if any(not f.empty for f in frames) else pd.DataFrame()
+    if df.empty:
+        return None
+    df = df.dropna(subset=["op_name"])
+    df["rank"] = df.groupby("technology")["median"].rank(method="first").astype(int)
+    out = pd.DataFrame({
+        "Rang": df["rank"], "Netzbetreiber": df["op_name"], "Netzbetreiber MaStR-Nr": df["op_nr"],
+        "Bundesland": df["state"], "Stand": stand.isoformat(), "Technologie": df["technology"],
+        "Prüfdauer Median (Tage)": df["median"].round(1), "Prüfdauer Q25 (Tage)": df["q25"].round(1),
+        "Prüfdauer Q75 (Tage)": df["q75"].round(1), "Ungeprüft-Anteil (%)": df["unchecked"].round(1),
+        "Geprüfte Anlagen": df["n"].astype(int),
+        "Quelle": "Eigene Auswertung des Marktstammdatenregisters (© Bundesnetzagentur, dl-de/by-2-0)",
+    })
+    path = out_dir / PRUEF_FILE
+    if path.exists():  # Historie behalten: frühere Stände bleiben, pro Monat nur der jüngste Stand
+        old = pd.read_csv(path, sep=";", dtype=str)
+        old = old[pd.to_datetime(old["Stand"]).dt.to_period("M") != pd.Timestamp(stand).to_period("M")]
+        out = pd.concat([old, out.astype(str)], ignore_index=True)
+    out.to_csv(path, sep=";", index=False, encoding="utf-8", compression="gzip")
+    log(f"Prüfdauer gespeichert: {path} ({len(out):,} Zeilen inkl. Historie).")
+    return path
+
+
+BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) "
+              "Chrome/124.0 Safari/537.36")
+
+
+def predownload_export(output_dir: str, attempts: int = 6) -> Path:
+    """Lädt den Gesamtdatenexport robust herunter (Wiederholungen, Fortsetzen, Vortags-Dateien).
+
+    Die Datei wird dort abgelegt, wo open-mastr sie erwartet; open-mastr lädt dann nicht erneut.
+    """
+    import time
+    import zipfile
+    from datetime import datetime, timedelta
+
+    import requests
+    from open_mastr.xml_download.utils_download_bulk import gen_xml_download_url
+
+    today = datetime.now()
+    target = Path(output_dir) / "data" / "xml_download" / f"Gesamtdatenexport_{today:%Y%m%d}.zip"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    if target.exists() and zipfile.is_zipfile(target):
+        log(f"Export bereits vorhanden: {target}")
+        return target
+
+    urls = []
+    for days_back in (0, 1, 2):
+        when = (today - timedelta(days=days_back)).timetuple()
+        for version in ("current", "before"):
+            url = gen_xml_download_url(when, use_version=version)
+            if url not in urls:
+                urls.append(url)
+
+    part = target.with_suffix(".part")
+    last_error = "unbekannt"
+    for url in urls:
+        for attempt in range(1, attempts + 1):
+            headers = {"User-Agent": BROWSER_UA, "Accept": "*/*"}
+            done = part.stat().st_size if part.exists() else 0
+            if done:
+                headers["Range"] = f"bytes={done}-"
+            try:
+                log(f"Download {url} (Versuch {attempt}/{attempts}, bereits {done / 1e6:.0f} MB)")
+                with requests.get(url, headers=headers, stream=True, timeout=(30, 300)) as r:
+                    if r.status_code == 404:
+                        last_error = "404"
+                        break  # nächste URL
+                    if r.status_code == 200 and done:
+                        part.unlink()  # Server ignoriert Range -> neu beginnen
+                    r.raise_for_status()
+                    with part.open("ab") as fh:
+                        for chunk in r.iter_content(chunk_size=8 << 20):
+                            fh.write(chunk)
+                if zipfile.is_zipfile(part):
+                    part.rename(target)
+                    log(f"Download abgeschlossen: {target.stat().st_size / 1e9:.2f} GB")
+                    return target
+                last_error = "Datei unvollständig"
+            except requests.RequestException as exc:
+                last_error = f"{exc.__class__.__name__}: {exc}"
+                log(f"Fehler: {last_error}")
+            time.sleep(min(30 * 2 ** (attempt - 1), 600))
+    raise SystemExit(
+        "FEHLER: Der MaStR-Gesamtdatenexport konnte nicht geladen werden "
+        f"(letzter Fehler: {last_error}). Möglicherweise lässt der Server Verbindungen aus diesem Netz nicht zu. "
+        "Alternative: das Skript lokal ausführen: python scripts/prepare_mastr.py --download"
+    )
+
+
+def run(db_path: Path, since: str, out: Path, min_checked: int = 150, stand: date | None = None) -> None:
     con = sqlite3.connect(str(db_path))
     build_operator_lookup(con)
+    stand = stand or date.today()
+    out.parent.mkdir(parents=True, exist_ok=True)
+    write_pruefdauer([pruefdauer(con, tech, stand, min_checked) for tech in TABLES], out.parent, stand)
     frames = [aggregate(con, tech, since) for tech in TABLES]
     df = pd.concat(frames, ignore_index=True)
     df["size_class"] = df["size_class"].str[3:]
@@ -196,11 +348,13 @@ def main() -> None:
     ap.add_argument("--db", type=Path, help="Pfad zu einer vorhandenen open-mastr SQLite-Datenbank")
     ap.add_argument("--since", default="2023-01-01")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--min-checked", type=int, default=150, help="Mindestzahl geprüfter Anlagen je Netzbetreiber")
     args = ap.parse_args()
     if args.download:
         from open_mastr import Mastr  # erst hier importieren: nur für den Download nötig
 
         db = Mastr()
+        predownload_export(db.output_dir)
         db.download(data=["storage", "solar", "wind", "grid", "market"], bulk_cleansing=True)
         db_path = Path(str(db.engine.url).replace("sqlite:///", ""))
     elif args.db:
@@ -210,7 +364,7 @@ def main() -> None:
         return
     if not db_path.exists():
         sys.exit(f"FEHLER: Datenbank {db_path} nicht gefunden.")
-    run(db_path, args.since, args.out)
+    run(db_path, args.since, args.out, args.min_checked)
 
 
 if __name__ == "__main__":

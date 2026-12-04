@@ -10,12 +10,29 @@ gfk:
     abgeschlossener Netzbetreiberprüfung, Anteil ungeprüfter Anlagen und Zahl der geprüften Anlagen je
     Netzbetreiber (mind. 150 geprüfte Anlagen). Eigene Auswertung von GFK Solar auf Basis des
     MaStR-Gesamtdatenexports. Kein API-Endpunkt; Abruf über scripts/scrape_gfk.py bzw. manuell.
+  # Rückfall-Quelle: wird nur genutzt, solange data/mastr/mastr_pruefdauer.csv.gz noch nicht existiert.
   count_definition: "Geprüfte PV-Anlagen (2–100 kWp, registriert seit 01.01.2024, Netzbetreiberprüfung abgeschlossen)"
   license: "Zur Veröffentlichung freigegeben. Quellenangabe: „GFK Solar, Auswertung des Marktstammdatenregisters“ mit Link auf https://www.gfk-solar.de/netzanschluss-monitor/"
   publishable: true
   import_paths: [datei, upload]
   update_rhythm: "mit jedem neuen Datenstand des Monitors (Abruf über GitHub Action oder manuell)"
   download_url: ""
+
+mastr_pruefdauer:
+  name: "Netzbetreiberprüfung – eigene Auswertung des Marktstammdatenregisters"
+  short: "MaStR-Prüfdauer"
+  info_url: "https://www.marktstammdatenregister.de/MaStR/Datendownload"
+  description: >
+    Dauer zwischen MaStR-Registrierung und abgeschlossener Netzbetreiberprüfung (Felder Registrierungsdatum,
+    NetzbetreiberpruefungDatum/-Status) je Netzbetreiber, berechnet von scripts/prepare_mastr.py aus dem
+    Gesamtdatenexport. Methodik angelehnt an den GFK-Netzanschluss-Monitor: PV 2–100 kWp, registriert seit
+    01.01.2024, in Betrieb, Zuordnung über den Netzanschlusspunkt, mind. 150 geprüfte Anlagen je
+    Netzbetreiber; zusätzlich Wind und Batteriespeicher (alle Größen). Ungeprüft-Anteil nur für Anlagen,
+    die mindestens 6 Monate vor dem Stand registriert wurden. Je Monat wird ein Stand gespeichert.
+  count_definition: "Geprüfte Anlagen (Netzbetreiberprüfung abgeschlossen, registriert seit 01.01.2024; PV 2–100 kWp)"
+  license: "Datenlizenz Deutschland – Namensnennung – Version 2.0 (dl-de/by-2-0); Quelle: Marktstammdatenregister, © Bundesnetzagentur. Eigene Berechnung."
+  publishable: true
+  update_rhythm: "wöchentlich per GitHub Action (scripts/prepare_mastr.py), alternativ manuell"
 
 gfk_demo:
   name: "Synthetische Beispieldaten (Netzanschluss)"

@@ -148,10 +148,15 @@ def operator_request_table(gfk: pd.DataFrame, win: Windows) -> pd.DataFrame:
     table["completeness"] = (table["months_with_data"] / expected).clip(upper=1)
     table["avg_monthly_change"] = (monthly.groupby(level=0).apply(_avg_monthly_growth)
                                    if not monthly.empty and mode == "sum" else np.nan)
-    # Prüfdauer & Co.: jüngster Stand im Zeitraum (bei Monatswerten: Mittelwert)
-    latest = reduce_period(rng_all, "latest").groupby("operator")
+    # Prüfdauer & Co.: jüngster Stand im Zeitraum (bei Monatswerten: Mittelwert).
+    # Liegen mehrere Technologien vor, gilt PV (2–100 kWp) als Referenz – Mediane verschiedener
+    # Technologien werden nicht gemittelt.
+    proc = rng_all
+    if "technology" in proc and proc["technology"].nunique() > 1 and (proc["technology"] == TECH_PV).any():
+        proc = proc[proc["technology"] == TECH_PV]
+    latest = reduce_period(proc, "latest").groupby("operator")
     for col in ("processing_days", "q25_days", "q75_days", "unchecked_share", "source_rank"):
-        table[col] = latest[col].mean() if mode == "latest" else rng_all.groupby("operator")[col].mean()
+        table[col] = latest[col].mean() if mode == "latest" else proc.groupby("operator")[col].mean()
     table["open_current"] = cur.groupby("operator")["open_requests"].sum(min_count=1)
     return table.reset_index().rename(columns={"index": "operator"})[cols]
 
@@ -193,14 +198,28 @@ def operator_zubau_table(mastr_m: pd.DataFrame, start: pd.Timestamp, end: pd.Tim
     sub = mastr_m[(mastr_m["ref_month"] >= start) & (mastr_m["ref_month"] <= end) & mastr_m["operator"].notna()] if not mastr_m.empty else mastr_m
     names = {TECH_PV: "pv", TECH_WIND: "wind", TECH_BESS: "bess"}
     if sub is None or sub.empty:
-        return pd.DataFrame(columns=["operator"] + [f"{k}_{m}{suffix}" for k in names.values() for m in ("mw", "n")])
+        return pd.DataFrame(columns=["operator"] + [f"{k}_{m}{suffix}" for k in names.values() for m in ("mw", "n")]
+                            + [f"pvlarge_mw{suffix}"])
     pivot_mw = sub.pivot_table(index="operator", columns="technology", values="capacity_mw", aggfunc="sum", fill_value=0)
     pivot_n = sub.pivot_table(index="operator", columns="technology", values="n_units", aggfunc="sum", fill_value=0)
     out = pd.DataFrame(index=pivot_mw.index)
     for tech, key in names.items():
         out[f"{key}_mw{suffix}"] = pivot_mw[tech] if tech in pivot_mw else 0.0
         out[f"{key}_n{suffix}"] = pivot_n[tech] if tech in pivot_n else 0
+    # PV-Großanlagen (ab 1 MW je Einheit) – für den GPI, damit kleine PV nicht doppelt zählt
+    pv = sub[sub["technology"] == TECH_PV]
+    out[f"pvlarge_mw{suffix}"] = pv[_is_large_pv(pv)].groupby("operator")["capacity_mw"].sum() if not pv.empty else 0.0
+    out[f"pvlarge_mw{suffix}"] = out[f"pvlarge_mw{suffix}"].fillna(0.0)
     return out.reset_index()
+
+
+def _is_large_pv(pv: pd.DataFrame) -> pd.Series:
+    per_unit = pv["capacity_mw"] / pv["n_units"].where(pv["n_units"] > 0) if "n_units" in pv else pv["capacity_mw"]
+    large = per_unit >= 1
+    if "size_class_given" in pv:
+        given = pv["size_class_given"].map(FINE_TO_CAPACITY)
+        large = large.where(given.isna(), given != "unter 1 MW")
+    return large.fillna(False).astype(bool)
 
 
 # ---------------------------------------------------------------------------
@@ -217,7 +236,7 @@ def build_operator_table(gfk: pd.DataFrame, mastr_m: pd.DataFrame, operators: pd
     if table.empty:
         return table
     table = table.merge(operators[["operator", "state"]], on="operator", how="left")
-    for col in [c for c in table.columns if c.startswith(("pv_", "wind_", "bess_"))]:
+    for col in [c for c in table.columns if c.startswith(("pv_", "pvlarge_", "wind_", "bess_"))]:
         table[col] = table[col].fillna(0)
     # Zubau-Komponenten nur, wenn der Betreiber überhaupt Registerdaten zugeordnet hat
     has_mastr = table["operator"].isin(set(mastr_m["operator"].dropna())) if not mastr_m.empty else pd.Series(False, index=table.index)
@@ -225,7 +244,8 @@ def build_operator_table(gfk: pd.DataFrame, mastr_m: pd.DataFrame, operators: pd
     for col in [c for c in table.columns if c.startswith(("pv_", "wind_", "bess_")) and c.endswith(("_mw", "_n"))]:
         table[col] = table[col].where(has_mastr)  # ohne Registerzuordnung: unbekannt statt 0
     table["bess_mw_gpi"] = table["bess_mw_gpi"].where(has_mastr)
-    table["pv_wind_mw_gpi"] = (table["pv_mw_gpi"] + table["wind_mw_gpi"]).where(has_mastr)
+    # Nur Wind + PV ab 1 MW: kleine PV-Anlagen stecken bereits im Vorgangsvolumen (keine Doppelzählung)
+    table["pv_wind_mw_gpi"] = (table["pvlarge_mw_gpi"] + table["wind_mw_gpi"]).where(has_mastr)
     table["has_requests"] = table["requests_range"].notna()
     table = scoring.compute_gpi(table)
     table["data_quality"] = table.apply(_quality_label, axis=1)

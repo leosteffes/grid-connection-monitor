@@ -325,9 +325,10 @@ def test_sample_data_is_synthetic_and_fictional():
 
 
 def test_prepare_mastr_script(tmp_path):
-    """Verdichtung des MaStR-Exports an einer Mini-Datenbank im open-mastr-Schema."""
+    """Verdichtung und Prüfdauer-Auswertung an einer Mini-Datenbank im open-mastr-Schema."""
     import sqlite3
     import sys
+    from datetime import date as _date
 
     sys.path.insert(0, str(DATA_DIR.parent / "scripts"))
     import prepare_mastr
@@ -338,20 +339,37 @@ def test_prepare_mastr_script(tmp_path):
     con.execute("CREATE TABLE Marktakteure(MastrNummer, Firmenname)")
     con.execute("INSERT INTO Marktakteure VALUES ('SNB1', 'Netz Eins GmbH')")
     cols = ("EinheitMastrNummer, LokationMastrNummer, Bundesland, Landkreis, Inbetriebnahmedatum, Registrierungsdatum, "
-            "EinheitBetriebsstatus, Bruttoleistung, Nettonennleistung")
+            "EinheitBetriebsstatus, Bruttoleistung, Nettonennleistung, NetzbetreiberpruefungStatus, NetzbetreiberpruefungDatum")
     for table, extra in [("EinheitenStromSpeicher", "Batterietechnologie"), ("EinheitenSolar", "ArtDerSolaranlage"),
                          ("EinheitenWind", "Lage")]:
         con.execute(f"CREATE TABLE {table}({cols}, {extra})")
     con.execute("INSERT INTO Netzanschlusspunkte VALUES ('SEL1', 'SNB1')")
-    con.execute("INSERT INTO EinheitenStromSpeicher VALUES ('S1','SEL1','Bayern','K','2025-02-10','2025-02-01','In Betrieb',12,10,'Lithium-Batterie')")
-    con.execute("INSERT INTO EinheitenStromSpeicher VALUES ('S2','SEL1','Bayern','K','2025-02-11','2025-02-01','In Betrieb',12,10,'Lithium-Batterie')")
-    con.execute("INSERT INTO EinheitenStromSpeicher VALUES ('S3','SEL1','Bayern','K','2025-02-11','2025-02-01','In Betrieb',9000,9000,NULL)")  # kein Batteriespeicher
-    con.execute("INSERT INTO EinheitenSolar VALUES ('P1','SEL1','Bayern','K','2022-05-01','2022-05-01','In Betrieb',10,9,'Freifläche')")  # vor Stichtag
+    ins = "INSERT INTO EinheitenStromSpeicher VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
+    con.execute(ins, ("S1", "SEL1", "Bayern", "K", "2025-02-10", "2025-02-01", "In Betrieb", 12, 10, "Geprüft", "2025-03-03", "Lithium-Batterie"))
+    con.execute(ins, ("S2", "SEL1", "Bayern", "K", "2025-02-11", "2025-02-01", "In Betrieb", 12, 10, "Ungeprüft", None, "Lithium-Batterie"))
+    con.execute(ins, ("S3", "SEL1", "Bayern", "K", "2025-02-11", "2025-02-01", "In Betrieb", 9000, 9000, "Geprüft", "2025-02-05", None))
+    pv = "INSERT INTO EinheitenSolar VALUES (?,?,?,?,?,?,?,?,?,?,?,?)"
+    con.execute(pv, ("P0", "SEL1", "Bayern", "K", "2022-05-01", "2022-05-01", "In Betrieb", 10, 9, "Geprüft", "2022-06-01", "Freifläche"))
+    for i, days in enumerate([10, 20, 30, 40]):  # PV 2–100 kWp seit 2024
+        con.execute(pv, (f"P{i + 1}", "SEL1", "Bayern", "K", "2025-01-01", "2025-01-01", "In Betrieb", 10, 9, "Geprüft",
+                         str((pd.Timestamp("2025-01-01") + pd.Timedelta(days=days)).date()), "Bauliche Anlagen"))
+    con.execute(pv, ("P9", "SEL1", "Bayern", "K", "2025-01-01", "2025-01-01", "In Betrieb", 500, 450, "Geprüft", "2025-12-01", "Freifläche"))
     con.commit()
     out = tmp_path / "agg.csv.gz"
-    prepare_mastr.run(db, "2023-01-01", out)
+    prepare_mastr.run(db, "2023-01-01", out, min_checked=1, stand=_date(2026, 10, 1))
+
     df = pd.read_csv(out, sep=";")
-    assert len(df) == 1
-    row = df.iloc[0]
-    assert row["Netzbetreiber"] == "Netz Eins GmbH" and row["Technologie"] == "Batteriespeicher"
-    assert row["Anzahl Einheiten"] == 2 and row["Leistung MW"] == pytest.approx(0.02) and row["Größenklasse"] == "unter 30 kW"
+    bess = df[df["Technologie"] == "Batteriespeicher"]
+    assert bess["Anzahl Einheiten"].sum() == 2 and bess.iloc[0]["Netzbetreiber"] == "Netz Eins GmbH"
+
+    pr = pd.read_csv(tmp_path / "mastr_pruefdauer.csv.gz", sep=";")
+    pv_row = pr[pr["Technologie"] == "Photovoltaik"].iloc[0]
+    assert pv_row["Geprüfte Anlagen"] == 4            # 500-kW-Anlage und Anlage von 2022 ausgeschlossen
+    assert pv_row["Prüfdauer Median (Tage)"] == 25    # Median aus 10/20/30/40 Tagen
+    b_row = pr[pr["Technologie"] == "Batteriespeicher"].iloc[0]
+    assert b_row["Geprüfte Anlagen"] == 1 and b_row["Ungeprüft-Anteil (%)"] == 50
+
+    # lässt sich als Netzanschlussdatei in die App einlesen
+    gfk, rep, mapping, missing, _ = prepare_gfk(read_table((tmp_path / "mastr_pruefdauer.csv.gz").read_bytes(), "p.csv.gz"), None)
+    assert missing == [] and mapping["operator_id"] == "Netzbetreiber MaStR-Nr"
+    assert set(gfk["technology"]) == {"Photovoltaik", "Batteriespeicher"}

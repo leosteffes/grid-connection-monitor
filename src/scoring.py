@@ -18,7 +18,7 @@ COMPONENTS = {
     "requests": ("requests_current", "Vorgangsvolumen (aktueller Zeitraum)"),
     "growth": ("request_growth", "Wachstum der Vorgänge ggü. Vorperiode"),
     "bess": ("bess_mw_gpi", "BESS-Zubau (MW) im zugeordneten Gebiet"),
-    "renewables": ("pv_wind_mw_gpi", "PV- und Wind-Zubau (MW) im zugeordneten Gebiet"),
+    "renewables": ("pv_wind_mw_gpi", "Wind- und PV-Großanlagen-Zubau (ab 1 MW) im zugeordneten Gebiet"),
     "processing": ("processing_days", "Prüf-/Bearbeitungsdauer (Median, Tage)"),
 }
 

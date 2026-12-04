@@ -128,7 +128,7 @@ with st.expander("Komponenten des Grid Pressure Index"):
         {"Komponente": "Vorgangsvolumen", "Grundlage": fmt_int(r["requests_current"]), "Score (0–100)": r["score_requests"]},
         {"Komponente": "Wachstum ggü. Vorperiode", "Grundlage": fmt_pct(r["request_growth"]), "Score (0–100)": r["score_growth"]},
         {"Komponente": "BESS-Zubau (12 Monate)", "Grundlage": fmt_mw(r["bess_mw_gpi"]), "Score (0–100)": r["score_bess"]},
-        {"Komponente": "PV- und Wind-Zubau (12 Monate)", "Grundlage": fmt_mw(r["pv_wind_mw_gpi"]), "Score (0–100)": r["score_renewables"]},
+        {"Komponente": "Wind + PV ab 1 MW (12 Monate)", "Grundlage": fmt_mw(r["pv_wind_mw_gpi"]), "Score (0–100)": r["score_renewables"]},
     ])
     st.dataframe(styled_table(comp, dec_cols=["Score (0–100)"]), hide_index=True, width="stretch")
     st.caption(f"Index: {fmt_number(r['gpi'], 1)} · {r['gpi_note']}")

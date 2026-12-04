@@ -2,12 +2,13 @@
 
 **Öffentliche Analyse von Netzanschlussaktivität, Netzbetreiberbelastung und Erneuerbare-Energien-Trends in Deutschland**
 
-Ein neutrales Marktbeobachtungsinstrument auf Basis von Streamlit. Es verbindet die Prüfdauern des
-**GFK-Netzanschluss-Monitors** (609 Verteilnetzbetreiber, Stand 01.10.2026, enthalten) mit verdichteten Daten aus dem
-**Marktstammdatenregister** (MaStR), berechnet transparente Kennzahlen und einen modellierten **Grid Pressure Index**
+Ein neutrales Marktbeobachtungsinstrument auf Basis von Streamlit. Einzige Primärquelle ist der
+**Gesamtdatenexport des Marktstammdatenregisters** (MaStR): Daraus werden die Prüfdauer der Netzbetreiber
+(Registrierung → abgeschlossene Netzbetreiberprüfung) und der Zubau von PV, Wind und Batteriespeichern berechnet. Die App
+berechnet transparente Kennzahlen und einen modellierten **Grid Pressure Index**
 und erlaubt die gezielte Beobachtung ausgewählter Netzbetreiber.
 
-> **Datenbasis:** In der Seitenleiste umschaltbar zwischen **„Echte Daten“** (GFK-Monitor; MaStR, sobald aufbereitet)
+> **Datenbasis:** In der Seitenleiste umschaltbar zwischen **„Echte Daten“** (MaStR; bis zum ersten Lauf ersatzweise der freigegebene GFK-Stand)
 > und **„Demo“** (vollständig synthetische Testdaten, mit denen sich alle Funktionen inkl. Zeitreihen ausprobieren lassen).
 
 ---
@@ -32,7 +33,14 @@ und erlaubt die gezielte Beobachtung ausgewählter Netzbetreiber.
 
 ## 1. Annahmen
 
-- **GFK-Netzanschluss-Monitor** (<https://www.gfk-solar.de/netzanschluss-monitor/>): Die Seite bietet keine API und keinen
+- **Nur eine Primärquelle:** Der GFK-Netzanschluss-Monitor wertet selbst das MaStR aus. Um Doppelungen zu vermeiden,
+  berechnet `scripts/prepare_mastr.py` die Prüfdauer selbst aus den MaStR-Feldern `Registrierungsdatum`,
+  `NetzbetreiberpruefungDatum` und `NetzbetreiberpruefungStatus` (Methodik wie GFK: PV 2–100 kWp, registriert seit
+  01.01.2024, in Betrieb, Zuordnung über den Netzanschlusspunkt, mind. 150 geprüfte Anlagen, Q25/Q75, Ungeprüft-Anteil nur
+  für Anlagen mit Registrierung ≥ 6 Monate vor Stand; zusätzlich Wind und Batteriespeicher). Ergebnis:
+  `data/mastr/mastr_pruefdauer.csv.gz`, je Monat ein Stand.
+- **GFK-Stand als Rückfall** (<https://www.gfk-solar.de/netzanschluss-monitor/>): Solange noch keine eigene Auswertung
+  vorliegt, zeigt die App den freigegebenen GFK-Stand. Die Seite bietet keine API und keinen
   Download. Die vollständige Tabelle (609 Netzbetreiber) wurde ausgelesen und als `data/gfk/gfk_netzanschluss_monitor_2026-10-01.csv`
   gespeichert. Prüfsumme: Summe der geprüften Anlagen = 1.186.869 wie auf der Seite angegeben. Die Daten zählen **geprüfte
   PV-Anlagen (2–100 kWp, registriert seit 01.01.2024)** und deren **Prüfdauer** (Median, 25-/75-%-Quartil), nicht
@@ -257,10 +265,10 @@ freigegeben; die Quelle verlangt die Angabe „GFK Solar, Auswertung des Marktst
 | Weg | Beschreibung | Status |
 |---|---|---|
 | A – Manueller Upload | CSV/XLSX/ZIP/GZ auf der Seite *Daten-Import*; nur für die laufende Sitzung | umgesetzt |
-| B – Öffentlicher Download | GitHub Action: GFK-Ranking (`scrape_gfk.py`) und MaStR-Gesamtdatenexport (`prepare_mastr.py`) wöchentlich, Ergebnis als Datei im Repository; zusätzlich optionaler Download-Link über Secrets (Timeout, Retry, Rate-Limit, Cache 24 h) | umgesetzt |
+| B – Öffentlicher Download | GitHub Action: MaStR-Gesamtdatenexport (`prepare_mastr.py`) wöchentlich, Ergebnis als Datei im Repository; zusätzlich optionaler Download-Link über Secrets (Timeout, Retry, Rate-Limit, Cache 24 h) | umgesetzt |
 | C – Offizielle API | nicht umgesetzt (GFK ohne API; MaStR-Webdienste nur mit Registrierung und Schlüssel); keine Endpunkte erfunden | spätere Erweiterung |
 
-**GFK-Datei (`data/gfk/*.csv`):** Rang; Netzbetreiber; Bundesland; Stand; Prüfdauer Median/Q25/Q75 (Tage);
+**Prüfdauer-Datei (`data/mastr/mastr_pruefdauer.csv.gz`, Rückfall `data/gfk/*.csv`):** Rang; Netzbetreiber MaStR-Nr; Netzbetreiber; Bundesland; Stand; Prüfdauer Median/Q25/Q75 (Tage);
 Ungeprüft-Anteil (%); Geprüfte Anlagen; Technologie; Quelle.
 **MaStR-Datei (`data/mastr/mastr_aggregiert.csv.gz`):** Netzbetreiber; Netzbetreiber MaStR-Nr; Bundesland; Landkreis;
 Inbetriebnahmemonat; Registrierungsmonat; Technologie; Untertyp; Status; Größenklasse; Anzahl Einheiten; Leistung MW.
@@ -312,14 +320,16 @@ Teil-Score          = Perzentilrang unter allen Netzbetreibern der Filterauswahl
 Grid Pressure Index = ( 0,45 × Vorgangsvolumen-Score
                       + 0,25 × Wachstums-Score     (nur bei ≥ 10 Vorgängen in der Vorperiode)
                       + 0,20 × BESS-Score          (BESS-Zubau MW, letzte 12 Monate)
-                      + 0,10 × PV/Wind-Score       (PV- + Wind-Zubau MW, letzte 12 Monate)
+                      + 0,10 × Wind/PV-Groß-Score  (Wind + PV ab 1 MW, MW, letzte 12 Monate)
                       + 0,25 × Prüfdauer-Score     (Median der Prüfdauer; länger = höher) )
                       / Summe der Gewichte der verfügbaren Komponenten
 ```
 
-- Die Prüfdauer-Komponente ist eine Ergänzung zu den vorgegebenen vier Komponenten, weil die GFK-Daten Bearbeitungsdauern
-  liefern. Gewicht 0 in `config/settings.yaml` schaltet sie ab.
-- Mit einem GFK-Stand und ohne Registerdaten basiert der Index auf Vorgangsvolumen und Prüfdauer und ist als „unvollständig“
+- Die Prüfdauer-Komponente ist eine Ergänzung zu den vorgegebenen vier Komponenten, weil die öffentlichen Daten
+  Bearbeitungsdauern liefern.
+- **Keine Doppelzählung:** Kleine PV-Anlagen gehen nur über das Vorgangsvolumen ein; die Komponente „Wind- und
+  PV-Großanlagen“ zählt nur PV-Einheiten ab 1 MW. Gewicht 0 in `config/settings.yaml` schaltet sie ab.
+- Mit einem Prüfdauer-Stand und ohne Zubaudaten basiert der Index auf Vorgangsvolumen und Prüfdauer und ist als „unvollständig“
   gekennzeichnet; mit mehreren Ständen und MaStR-Daten kommen Wachstum und Zubau hinzu.
 - Weniger als 2 Komponenten oder weniger als 5 vergleichbare Netzbetreiber → kein Index (grau).
 - Kategorien: 80–100 sehr hohe, 60–<80 hohe, 40–<60 mittlere, 20–<40 geringe, 0–<20 sehr geringe Aktivität.
@@ -354,7 +364,7 @@ Vor Auslieferung geprüft (automatisiert mit `pytest` und Streamlit `AppTest` so
 | Keine realen Unternehmensnamen mit erfundenen Zahlen in Beispieldaten | ✔ |
 | GFK-Daten vollständig: 609 Netzbetreiber, Summe 1.186.869 Anlagen = Wert der Quelle (Test) | ✔ |
 | MaStR-Verdichtung an Mini-Datenbank im open-mastr-Schema (Test); Lauf gegen den echten Export | ⚠ noch offen (erster Action-Lauf) |
-| GFK-Abruf: Parser und Prüfsummen getestet; Lauf gegen die Live-Seite im Browser | ⚠ noch offen (erster Action-Lauf) |
+| Prüfdauer aus MaStR (Filter 2–100 kWp, seit 2024, Median/Quartile, Ungeprüft-Anteil) an Mini-Datenbank getestet; Abgleich mit GFK-Werten nach erstem Lauf | ⚠ noch offen (erster Action-Lauf) |
 | CSV- und Excel-Exporte erzeugen gültige Dateien mit Datum und Filterkontext im Namen | ✔ |
 
 ## 13. Spätere Erweiterung
