@@ -467,6 +467,9 @@ def run(db_path: Path, since: str, out: Path, min_checked: int = 150, stand: dat
         "subtype": "Untertyp", "status": "Status", "size_class": "Größenklasse", "n_units": "Anzahl Einheiten",
         "mw": "Leistung MW",
     })
+    # Ohne Landkreis verdichten: halbiert die Datei und den Arbeitsspeicherbedarf der App (Streamlit Cloud: max. 2,7 GB)
+    keys = [c for c in df.columns if c not in ("Anzahl Einheiten", "Leistung MW", "Landkreis")]
+    df = df.groupby(keys, dropna=False, as_index=False, sort=False)[["Anzahl Einheiten", "Leistung MW"]].sum()
     df["Leistung MW"] = df["Leistung MW"].round(4)
     out.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(out, sep=";", index=False, encoding="utf-8", compression="gzip")

@@ -58,7 +58,7 @@ class Context:
         return df[(df["ref_month"] >= self.win.start) & (df["ref_month"] <= self.win.end)] if not df.empty else df
 
 
-@st.cache_data(max_entries=32, show_spinner="Kennzahlen werden berechnet …")
+@st.cache_resource(max_entries=4, show_spinner="Kennzahlen werden berechnet …")
 def _compute(ds_token: str, filter_key: str, _ds: Datasets, _f: FilterState):
     op_states = _ds.operators.set_index("operator")["state"] if not _ds.operators.empty else None
     gfk = filter_gfk(_ds.gfk, _f, op_states)

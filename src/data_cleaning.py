@@ -518,7 +518,13 @@ def clean_mastr(raw: pd.DataFrame, mapping: dict[str, str]) -> tuple[pd.DataFram
     valid_issues = [i for i in issues if not i.empty]
     if valid_issues:
         report.issues = pd.concat(valid_issues, ignore_index=True)
-    return out[MASTR_COLUMNS].reset_index(drop=True), report
+    out = out[MASTR_COLUMNS].reset_index(drop=True)
+    if len(out) > 50_000:  # große (verdichtete) Registerdaten: Speicher sparen
+        for col in ("technology", "subtype", "size_class_given", "power_source", "operating_status", "state", "district",
+                    "energy_carrier_raw"):
+            if col in out and out[col].dtype != bool:
+                out[col] = out[col].astype("category")
+    return out, report
 
 
 # ---------------------------------------------------------------------------

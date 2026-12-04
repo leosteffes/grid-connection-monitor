@@ -49,8 +49,22 @@ def _decode(data: bytes) -> str:
     raise DataSourceError("Die Datei konnte nicht gelesen werden (unbekannte Zeichenkodierung).")
 
 
+def _decodes(data: bytes, enc: str) -> bool:
+    """Prüft die Kodierung blockweise, ohne die ganze Datei als Text zu kopieren."""
+    import codecs
+
+    dec = codecs.getincrementaldecoder(enc)()
+    try:
+        for i in range(0, len(data), 1 << 22):
+            dec.decode(data[i:i + (1 << 22)])
+        dec.decode(b"", final=True)
+        return True
+    except UnicodeDecodeError:
+        return False
+
+
 def _sniff_separator(text: str) -> str:
-    sample = "\n".join(text.splitlines()[:50])
+    sample = "\n".join(text[:20000].splitlines()[:50])
     try:
         return csv.Sniffer().sniff(sample, delimiters=";,\t|").delimiter
     except csv.Error:
@@ -100,11 +114,14 @@ def read_table(data: bytes, filename: str, sheet: str | None = None) -> pd.DataF
             raise DataSourceError("Die gz-Datei ist beschädigt.") from exc
     try:
         if name.endswith((".csv", ".txt")):
-            text = _decode(data)
-            if not text.strip():
+            head = _decode(data[:20000]) if len(data) > 20000 else _decode(data)
+            if not data.strip():
                 raise DataSourceError("Die Datei ist leer.")
-            sep = _sniff_separator(text)
-            df = pd.read_csv(io.StringIO(text), sep=sep, dtype=str, keep_default_na=False, na_values=[""], low_memory=False)
+            sep = _sniff_separator(head)
+            # direkt aus den Bytes lesen (spart bei großen Dateien mehrere Kopien im Speicher)
+            enc = next((e for e in ("utf-8-sig", "cp1252", "latin-1") if _decodes(data, e)), "latin-1")
+            df = pd.read_csv(io.BytesIO(data), sep=sep, dtype=str, keep_default_na=False, na_values=[""],
+                             low_memory=False, encoding=enc)
         elif name.endswith((".xlsx", ".xlsm")):
             sheets = list_sheets(data, filename)
             target = sheet if sheet in sheets else (sheets[0] if sheets else 0)
@@ -404,7 +421,9 @@ def _next_update(spec: SourceSpec) -> str:
     return "– (synthetische Beispieldaten, keine Aktualisierung)"
 
 
-@st.cache_data(ttl=settings().get("cache_ttl_seconds", 21600), show_spinner="Daten werden aufbereitet …", max_entries=20)
+# cache_resource: ein gemeinsames Objekt statt einer Kopie je Seitenaufruf (wichtig für den Arbeitsspeicher).
+# Die Datenrahmen werden in der App nicht verändert (pandas Copy-on-Write).
+@st.cache_resource(ttl=settings().get("cache_ttl_seconds", 21600), show_spinner="Daten werden aufbereitet …", max_entries=4)
 def _build(gfk_token: str, mastr_token: str, _gfk: SourceSpec | None, _mastr: SourceSpec | None) -> Datasets:
     errors: dict[str, str] = {}
     raw = {"gfk": None, "mastr": None}
