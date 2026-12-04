@@ -68,12 +68,18 @@ def page_header(title: str, description: str | None = None, ctx: Any = None) -> 
             )
         gfk_meta = ctx.ds.meta.get("gfk", {})
         if gfk_meta.get("loaded"):
-            st.caption(f"„Vorgänge“ bedeutet in den geladenen Netzanschlussdaten: **{gfk_meta.get('count_definition')}**.")
-        filter_bar(ctx.f)
+            st.caption(f"„{ctx.count_label}“ bedeutet hier: **{gfk_meta.get('count_definition')}**.")
+        filter_bar(ctx.f, ctx)
 
 
-def filter_bar(f) -> None:
-    chips = "".join(f'<span class="gcm-chip">{item}</span>' for item in describe_filters(f))
+def filter_bar(f, ctx: Any = None) -> None:
+    items = describe_filters(f)
+    if ctx is not None and ctx.snapshot:
+        # Stichtagsdaten: Zeitfenster sind bedeutungslos -> Datenstand anzeigen
+        items = [f"Datenstand: {fmt_date(ctx.stand)}" if ctx.stand is not None else "Datenstand: –"] + items[2:]
+        if not ctx.has_mastr:
+            items = [i for i in items if not i.startswith("Register-Bezug")]
+    chips = "".join(f'<span class="gcm-chip">{item}</span>' for item in items)
     st.markdown(f'<div class="gcm-chips">{chips}</div>', unsafe_allow_html=True)
 
 
@@ -104,10 +110,9 @@ def mastr_notice(ctx) -> bool:
     if ctx.ds.meta.get("mastr", {}).get("loaded"):
         return True
     st.info(
-        "Registerdaten (Marktstammdatenregister) sind noch nicht geladen. Sie entstehen über "
-        "`scripts/prepare_mastr.py` bzw. die mitgelieferte GitHub Action (verdichtete Datei "
-        "`data/mastr/mastr_aggregiert.csv.gz`) oder per Upload auf der Seite „Daten-Import“. "
-        "Zum Ausprobieren: Datenbasis „Demo“ in der Seitenleiste wählen.",
+        "Die Zubaudaten aus dem Marktstammdatenregister werden gerade aufbereitet und erscheinen hier nach der "
+        "nächsten wöchentlichen Aktualisierung. Zum Ausprobieren der Auswertungen: in der Seitenleiste die "
+        "Datenbasis „Demo“ wählen.",
         icon="🗂️",
     )
     return False
@@ -190,7 +195,9 @@ def gpi_legend() -> None:
     st.markdown(f'<div class="gcm-chips">{"".join(items)}</div>', unsafe_allow_html=True)
 
 
-def period_caption(win) -> str:
+def period_caption(win, ctx: Any = None) -> str:
+    if ctx is not None and ctx.snapshot:
+        return ""
     return (f"Aktuell: {win.label_current()} · Vorperiode: {win.label_previous()} · "
             f"Vorjahreszeitraum: {win.label_yoy()}")
 

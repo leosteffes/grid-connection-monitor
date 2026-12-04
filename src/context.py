@@ -31,6 +31,24 @@ class Context:
     def has_mastr(self) -> bool:
         return not self.ds.mastr.empty
 
+    @property
+    def snapshot(self) -> bool:
+        """True, wenn die Netzanschlussdaten im Zeitraum nur aus einem Stichtagsstand bestehen."""
+        if not self.has_gfk or metrics.gfk_mode(self.ds.gfk) != "latest":
+            return False
+        rng = self.gfk_in_range(view=False)
+        return rng.empty or rng["month"].nunique() <= 1
+
+    @property
+    def stand(self):
+        rng = self.gfk_in_range(view=False)
+        return rng["month"].max() if not rng.empty else None
+
+    @property
+    def count_label(self) -> str:
+        """Bezeichnung der Zählgröße, z. B. „Geprüfte Anlagen“ oder „Vorgänge“."""
+        return self.ds.meta.get("gfk", {}).get("count_label") or "Vorgänge"
+
     def gfk_in_range(self, view: bool = True) -> pd.DataFrame:
         df = self.gfk_view if view else self.gfk
         return df[(df["month"] >= self.win.start) & (df["month"] <= self.win.end)] if not df.empty else df

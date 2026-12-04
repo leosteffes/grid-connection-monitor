@@ -56,24 +56,28 @@ rng = ctx.gfk_in_range()
 mrange = ctx.mastr_in_range()
 exports = {}
 
-st.subheader("Netzanschlussvorgänge")
+st.subheader(f"{ctx.count_label} im Zeitverlauf")
 st.markdown(f"Quelle: Netzanschlussdaten {badge('fakt')}", unsafe_allow_html=True)
-left, right = st.columns(2)
-with left:
-    t = trend_block(rng, "month", "requests", "sum", "Netzanschlussvorgänge", "Vorgänge", "mt_requests")
-    if not t.empty:
-        exports["Vorgänge"] = t
-with right:
-    if not rng.empty and rng["capacity_mw"].notna().any():
-        t = trend_block(rng, "month", "capacity_mw", "sum", "Angefragte Leistung", "MW", "mt_capacity")
+if ctx.snapshot:
+    st.info("Bisher liegt nur ein Datenstand vor. Der Zeitverlauf erscheint, sobald mehrere monatliche Stände "
+            "gespeichert sind; die Werte sind Bestände zum Stichtag, keine Monatssummen.", icon="🕒")
+else:
+    left, right = st.columns(2)
+    with left:
+        t = trend_block(rng, "month", "requests", "sum", ctx.count_label, ctx.count_label, "mt_requests")
         if not t.empty:
-            exports["Angefragte Leistung"] = t
-    else:
-        empty_state("Die Netzanschlussdaten enthalten keine Leistungsangaben.")
+            exports[ctx.count_label] = t
+    with right:
+        if not rng.empty and rng["capacity_mw"].notna().any():
+            t = trend_block(rng, "month", "capacity_mw", "sum", "Angefragte Leistung", "MW", "mt_capacity")
+            if not t.empty:
+                exports["Angefragte Leistung"] = t
+        else:
+            empty_state("Die Netzanschlussdaten enthalten keine Leistungsangaben.")
 
 st.subheader("Zubau laut Marktstammdatenregister")
 mastr_notice(ctx)
-st.markdown(f"Quelle: MaStR {badge('fakt')} · Zuordnung zum Zeitraum über das {f.mastr_basis}sdatum", unsafe_allow_html=True)
+st.markdown(f"Quelle: MaStR {badge('fakt')} · Zuordnung zum Zeitraum über das Datum der {f.mastr_basis}", unsafe_allow_html=True)
 left, right = st.columns(2)
 with left:
     t = trend_block(mrange, "ref_month", "n_units", "sum", "Anzahl neuer Einheiten", "Einheiten", "mt_units")

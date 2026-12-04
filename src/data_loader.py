@@ -437,6 +437,7 @@ def _build(gfk_token: str, mastr_token: str, _gfk: SourceSpec | None, _mastr: So
             "publishable": info.get("publishable", False),
             "info_url": info.get("info_url", ""),
             "count_definition": info.get("count_definition", "Vorgänge"),
+            "count_label": info.get("count_label", "Vorgänge"),
             "import_path": spec.import_path if spec else "nicht geladen",
             "origin": spec.origin if spec else "keine Datei vorhanden",
             "filename": spec.filename if spec else "–",

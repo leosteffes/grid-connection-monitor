@@ -11,7 +11,8 @@ from src.ui import badge, empty_state, gpi_disclaimer, gpi_legend, page_header, 
 ctx = get_context()
 f, win = ctx.f, ctx.win
 page_header("Netzbetreiber-Ranking", "Rangliste der erfassten Netzanschlussaktivität je Netzbetreiber", ctx)
-st.caption(period_caption(win))
+if period_caption(win, ctx):
+    st.caption(period_caption(win, ctx))
 gpi_disclaimer()
 
 table = ctx.table_view.copy()
@@ -21,9 +22,10 @@ if table.empty:
     st.stop()
 
 has_proc = table["processing_days"].notna().any()
+label = ctx.count_label
 SORT_OPTIONS = {
-    "Vorgänge aktuell": "requests_current",
     **({"Prüfdauer (Median)": "processing_days", "Ungeprüft-Anteil": "unchecked_share"} if has_proc else {}),
+    label: "requests_current",
     "Grid Pressure Index": "gpi",
     "Veränderung Vorperiode": "change_prev",
     "Veränderung Vorjahr": "change_yoy",
@@ -51,8 +53,10 @@ st.markdown(
 )
 gpi_legend()
 
-display_cols = ["rank", "operator", "state", "requests_current", "change_prev", "change_yoy", "capacity_current_mw",
-                "processing_days", "q25_days", "q75_days", "unchecked_share", "gpi", "gpi_category", "data_quality"]
+display_cols = (["rank", "operator", "state", "processing_days", "q25_days", "q75_days", "unchecked_share", "requests_current",
+                 "change_prev", "change_yoy", "capacity_current_mw", "gpi", "gpi_category", "data_quality"] if has_proc else
+                ["rank", "operator", "state", "requests_current", "change_prev", "change_yoy", "capacity_current_mw",
+                 "processing_days", "q25_days", "q75_days", "unchecked_share", "gpi", "gpi_category", "data_quality"])
 show = table[display_cols].copy()
 show["span"] = [f"{q1:.0f}–{q3:.0f} T." if pd.notna(q1) and pd.notna(q3) else "–" for q1, q3 in zip(show["q25_days"], show["q75_days"])]
 show = show.drop(columns=["q25_days", "q75_days"])
@@ -62,13 +66,13 @@ show = show.loc[:, [c for c in show.columns if c in ("rank", "operator", "gpi", 
 show = show.rename(columns={
     "state": "Bundesland", "processing_days": "Prüfdauer Median (Tage)", "span": "Spanne 25–75 %",
     "unchecked_share": "Ungeprüft-Anteil",
-    "rank": "Rang", "operator": "Netzbetreiber", "requests_current": "Vorgänge aktuell",
+    "rank": "Rang", "operator": "Netzbetreiber", "requests_current": label,
     "change_prev": "Veränderung Vorperiode", "change_yoy": "Veränderung Vorjahr",
     "capacity_current_mw": "Leistung MW", "gpi": "Grid Pressure Index", "gpi_category": "Aktivität",
     "data_quality": "Datenqualität",
 })
 styler = styled_table(
-    show, int_cols=["Rang", "Vorgänge aktuell", "Prüfdauer Median (Tage)"], mw_cols=["Leistung MW"],
+    show, int_cols=["Rang", label, "Prüfdauer Median (Tage)"], mw_cols=["Leistung MW"],
     pct_cols=["Veränderung Vorperiode", "Veränderung Vorjahr"], share_cols=["Ungeprüft-Anteil"], gpi_col="Grid Pressure Index",
     colors=table["gpi_color"],
 )

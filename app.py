@@ -26,7 +26,8 @@ inject_css()
 
 pages = {
     "Überblick": [
-        st.Page("pages/1_Executive_Overview.py", title="Executive Overview", icon="📊", default=True),
+        st.Page("pages/0_Engpass_Monitor.py", title="Engpass-Monitor", icon="🚦", default=True),
+        st.Page("pages/1_Executive_Overview.py", title="Executive Overview", icon="📊", url_path="overview"),
         st.Page("pages/8_Operator_Search.py", title="Netzbetreiber-Suche & Profil", icon="🔍",
                 url_path="netzbetreiber"),
         st.Page("pages/2_Network_Operator_Ranking.py", title="Netzbetreiber-Ranking", icon="🏁",

@@ -356,7 +356,13 @@ def test_prepare_mastr_script(tmp_path):
     con.execute(pv, ("P9", "SEL1", "Bayern", "K", "2025-01-01", "2025-01-01", "In Betrieb", 500, 450, "Geprüft", "2025-12-01", "Freifläche"))
     con.commit()
     out = tmp_path / "agg.csv.gz"
+    prepare_mastr.RUECK_MIN_UNITS = 1
     prepare_mastr.run(db, "2023-01-01", out, min_checked=1, stand=_date(2026, 10, 1))
+
+    rs = pd.read_csv(tmp_path / "mastr_rueckstau.csv.gz", sep=";").set_index("Monat")
+    assert rs.loc["2025-01", "Neu registriert"] == 5 and rs.loc["2025-01", "Offen gesamt"] == 2   # P4 und 500-kW-Anlage
+    assert rs.loc["2025-03", "Offen > 60 Tage"] == 1 and rs.loc["2025-04", "Offen > 60 Tage"] == 2  # + ungeprüfter Speicher
+    assert rs.loc["2025-01", "Prüfungen abgeschlossen"] == 3 and rs.loc["2025-01", "Prüfdauer Median abgeschlossen (Tage)"] == 20
 
     df = pd.read_csv(out, sep=";")
     bess = df[df["Technologie"] == "Batteriespeicher"]
@@ -373,3 +379,22 @@ def test_prepare_mastr_script(tmp_path):
     gfk, rep, mapping, missing, _ = prepare_gfk(read_table((tmp_path / "mastr_pruefdauer.csv.gz").read_bytes(), "p.csv.gz"), None)
     assert missing == [] and mapping["operator_id"] == "Netzbetreiber MaStR-Nr"
     assert set(gfk["technology"]) == {"Photovoltaik", "Batteriespeicher"}
+
+
+def test_bottleneck_assessment():
+    """Engpass-Status: wachsender Rückstau, akuter Rückstau und unauffällig werden richtig erkannt."""
+    from src import bottleneck as bn
+    months = pd.period_range("2025-01", "2025-12", freq="M").to_timestamp()
+    rows = []
+    for i, m in enumerate(months):
+        rows.append(("Netz A", m, 100, 100, 50, 0))                 # unauffällig
+        rows.append(("Netz B", m, 100, 60, 400, 100 + 40 * i))      # wächst und kommt nicht hinterher
+        rows.append(("Netz C", m, 100, 100, 50, 30 if i < 9 else 60))  # Rückstau springt, Abbau schnell
+    df = pd.DataFrame(rows, columns=["operator", "month", "new", "done", "open", "open60"])
+    df["state"], df["operator_id"], df["median_done"] = "Bayern", "x", 30.0
+    df["stand"] = pd.Timestamp("2025-12-31")
+    a = bn.assess(df).set_index("operator")
+    assert a.loc["Netz A", "status"] == "normal"
+    assert a.loc["Netz B", "status"] == "acute"            # 540 offen / 60 je Monat = 9 Monate
+    assert a.loc["Netz C", "status"] == "building"         # +100 % in 3 Monaten, Abbauzeit < 6
+    assert a.index[0] == "Netz B"

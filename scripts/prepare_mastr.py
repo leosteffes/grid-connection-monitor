@@ -2,6 +2,7 @@
 
 Ergebnisse (typisch wenige MB statt mehrerer GB):
   data/mastr/mastr_aggregiert.csv.gz  – Zubau (siehe unten)
+  data/mastr/mastr_rueckstau.csv.gz   – offene Netzbetreiberprüfungen je Netzbetreiber und Monat (Engpass-Monitor)
   data/mastr/mastr_pruefdauer.csv.gz  – Dauer der Netzbetreiberprüfung je Netzbetreiber und Technologie
                                         (Methodik wie GFK-Netzanschluss-Monitor; je Monat ein Stand, Historie bleibt)
 Eine Zeile = Netzbetreiber × Bundesland × Landkreis × Inbetriebnahmemonat × Registrierungsmonat
@@ -31,6 +32,13 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_OUT = ROOT / "data" / "mastr" / "mastr_aggregiert.csv.gz"
 PRUEF_FILE = "mastr_pruefdauer.csv.gz"
+RUECK_FILE = "mastr_rueckstau.csv.gz"
+# Rückstau-Zeitreihe: alle Technologien zusammen (PV ab 2 kW, Wind, Batteriespeicher), Monatswerte ab RUECK_FROM.
+# Einheiten werden ab RUECK_SINCE geladen, damit offene Altfälle zu Beginn der Zeitreihe mitzählen.
+RUECK_SINCE = "2023-01-01"
+RUECK_FROM = "2024-01"
+RUECK_AGE_DAYS = 60
+RUECK_MIN_UNITS = 10
 # Methodik wie GFK-Netzanschluss-Monitor: PV 2–100 kWp, registriert seit 01.01.2024, in Betrieb;
 # Wind und Speicher zusätzlich (alle Größen). Netzbetreiber erst ab MIN_CHECKED geprüften Anlagen.
 PRUEF_SINCE = "2024-01-01"
@@ -222,6 +230,111 @@ def pruefdauer(con: sqlite3.Connection, tech: str, stand: date, min_checked: int
     return res
 
 
+def load_check_units(con: sqlite3.Connection, since: str) -> pd.DataFrame:
+    """Eine Zeile je Einheit: Netzbetreiber, Bundesland, Registrierungsdatum, Datum der abgeschlossenen Prüfung (sonst leer)."""
+    frames = []
+    objs = objects(con)
+    for tech in TABLES:
+        table = pick(objs, TABLES[tech], f"Tabelle für {tech}")
+        cols = table_columns(con, table)
+        c = {k: pick(cols, v, k, required=False) for k, v in COLS.items()}
+        if not c.get("check_date") or not c.get("reg"):
+            log(f"{tech}: keine Prüfspalten – für den Rückstau übersprungen.")
+            continue
+        power = c[POWER[tech]] or c["gross"] or c["net"]
+        status = f'u."{c["status"]}"' if c.get("status") else "NULL"
+        check_status = f'u."{c["check_status"]}"' if c.get("check_status") else "NULL"
+        where = [f'u."{c["reg"]}" >= :since']
+        if tech == "Photovoltaik" and power:
+            where.append(f'u."{power}" >= {PV_KW_RANGE[0]}')  # ohne Steckersolargeräte
+        if tech == "Batteriespeicher" and c.get("battery"):
+            where.append(f'u."{c["battery"]}" IS NOT NULL')
+        sql = f"""
+          SELECT o.op_name AS op_name, o.op_nr AS op_nr, u."{c['state']}" AS state, u."{c['reg']}" AS reg,
+                 u."{c['check_date']}" AS check_date, {check_status} AS check_status, {status} AS status
+          FROM "{table}" u JOIN lok_op o ON u."{c['lok']}" = o.lok
+          WHERE {' AND '.join(where)}"""
+        df = pd.read_sql_query(sql, con, params={"since": since})
+        st_ = df["status"].fillna("").str.lower()
+        df = df[~st_.str.contains("planung|endgültig")]
+        frames.append(df)
+        log(f"Rückstau: {tech} – {len(df):,} Einheiten geladen.")
+    if not frames:
+        return pd.DataFrame()
+    df = pd.concat(frames, ignore_index=True).dropna(subset=["op_nr"])
+    df["reg"] = pd.to_datetime(df["reg"], errors="coerce")
+    df["check_date"] = pd.to_datetime(df["check_date"], errors="coerce")
+    cs = df["check_status"].fillna("").str.lower()
+    df.loc[cs.str.contains("ungepr|in pr"), "check_date"] = pd.NaT
+    df = df.dropna(subset=["reg"])
+    df["check_date"] = df["check_date"].where(df["check_date"].isna() | (df["check_date"] >= df["reg"]), df["reg"])
+    return df[["op_nr", "op_name", "state", "reg", "check_date"]]
+
+
+def rueckstau(units: pd.DataFrame, stand: date) -> pd.DataFrame:
+    """Monatliche Rückstau-Zeitreihe je Netzbetreiber, rekonstruiert aus Registrierungs- und Prüfdatum.
+
+    Offen am Stichtag t = registriert bis t und Prüfung nicht bis t abgeschlossen.
+    """
+    import numpy as np
+
+    if units.empty:
+        return pd.DataFrame()
+    stand_ts = pd.Timestamp(stand)
+    codes, ops = pd.factorize(units["op_nr"])
+    n_ops = len(ops)
+    reg = units["reg"].to_numpy()
+    chk = units["check_date"].to_numpy()
+    chk_filled = np.where(pd.isna(chk), np.datetime64("2262-01-01"), chk).astype("datetime64[ns]")
+    reg_m = units["reg"].dt.to_period("M")
+    chk_m = units["check_date"].dt.to_period("M")
+    days = (units["check_date"] - units["reg"]).dt.days
+    months = pd.period_range(RUECK_FROM, stand_ts.to_period("M"), freq="M")
+    rows = []
+    for m in months:
+        t = min(m.to_timestamp(how="end").normalize(), stand_ts)
+        t64 = np.datetime64(t)
+        open_mask = (reg <= t64) & (chk_filled > t64)
+        aged_mask = open_mask & (reg <= np.datetime64(t - pd.Timedelta(days=RUECK_AGE_DAYS)))
+        new_mask = (reg_m == m).to_numpy()
+        done_mask = (chk_m == m).to_numpy()
+        med = days[done_mask].groupby(codes[done_mask]).median()
+        frame = pd.DataFrame({
+            "code": np.arange(n_ops), "month": str(m),
+            "new": np.bincount(codes[new_mask], minlength=n_ops),
+            "done": np.bincount(codes[done_mask], minlength=n_ops),
+            "open": np.bincount(codes[open_mask], minlength=n_ops),
+            "open60": np.bincount(codes[aged_mask], minlength=n_ops),
+        })
+        frame["median_done"] = frame["code"].map(med)
+        rows.append(frame)
+    res = pd.concat(rows, ignore_index=True)
+    names = units.groupby("op_nr")["op_name"].agg(lambda s_: s_.dropna().iat[0] if s_.notna().any() else None)
+    states = units.groupby("op_nr")["state"].agg(lambda s_: s_.mode().iat[0] if s_.notna().any() else None)
+    total = units.groupby("op_nr").size()
+    res["op_nr"] = ops[res["code"]]
+    res["op_name"] = res["op_nr"].map(names)
+    res["state"] = res["op_nr"].map(states)
+    res = res[res["op_nr"].map(total) >= RUECK_MIN_UNITS].dropna(subset=["op_name"])
+    log(f"Rückstau-Zeitreihe: {res['op_nr'].nunique():,} Netzbetreiber × {len(months)} Monate.")
+    return res
+
+
+def write_rueckstau(res: pd.DataFrame, out_dir: Path, stand: date) -> Path | None:
+    if res.empty:
+        return None
+    out = pd.DataFrame({
+        "Monat": res["month"], "Netzbetreiber": res["op_name"], "Netzbetreiber MaStR-Nr": res["op_nr"],
+        "Bundesland": res["state"], "Neu registriert": res["new"], "Prüfungen abgeschlossen": res["done"],
+        "Offen gesamt": res["open"], f"Offen > {RUECK_AGE_DAYS} Tage": res["open60"],
+        "Prüfdauer Median abgeschlossen (Tage)": res["median_done"].round(1), "Stand": stand.isoformat(),
+    })
+    path = out_dir / RUECK_FILE
+    out.to_csv(path, sep=";", index=False, encoding="utf-8", compression="gzip")
+    log(f"Rückstau gespeichert: {path} ({len(out):,} Zeilen).")
+    return path
+
+
 def write_pruefdauer(frames: list[pd.DataFrame], out_dir: Path, stand: date) -> Path | None:
     df = pd.concat([f for f in frames if not f.empty], ignore_index=True) if any(not f.empty for f in frames) else pd.DataFrame()
     if df.empty:
@@ -311,9 +424,17 @@ def predownload_export(output_dir: str, attempts: int = 6) -> Path:
                     if r.status_code == 200 and done:
                         part.unlink()  # Server ignoriert Range -> neu beginnen
                     r.raise_for_status()
+                    total = done + int(r.headers.get("Content-Length", 0) or 0)
+                    start, got, next_log = time.monotonic(), 0, 0.0
                     with part.open("ab") as fh:
                         for chunk in r.iter_content(chunk_size=8 << 20):
                             fh.write(chunk)
+                            got += len(chunk)
+                            if time.monotonic() >= next_log:  # Fortschritt etwa jede Minute ins Protokoll
+                                speed = got / max(time.monotonic() - start, 1) / 1e6
+                                of = f" von {total / 1e9:.2f} GB" if total > done else ""
+                                log(f"  {(done + got) / 1e9:.2f} GB{of} geladen ({speed:.1f} MB/s)")
+                                next_log = time.monotonic() + 60
                 if zipfile.is_zipfile(part):
                     part.rename(target)
                     log(f"Download abgeschlossen: {target.stat().st_size / 1e9:.2f} GB")
@@ -336,6 +457,7 @@ def run(db_path: Path, since: str, out: Path, min_checked: int = 150, stand: dat
     stand = stand or date.today()
     out.parent.mkdir(parents=True, exist_ok=True)
     write_pruefdauer([pruefdauer(con, tech, stand, min_checked) for tech in TABLES], out.parent, stand)
+    write_rueckstau(rueckstau(load_check_units(con, RUECK_SINCE), stand), out.parent, stand)
     frames = [aggregate(con, tech, since) for tech in TABLES]
     df = pd.concat(frames, ignore_index=True)
     df["size_class"] = df["size_class"].str[3:]

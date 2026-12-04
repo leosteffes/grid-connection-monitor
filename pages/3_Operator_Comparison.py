@@ -12,7 +12,8 @@ from src.utils import fmt_month as ui_month, settings
 ctx = get_context()
 f, win = ctx.f, ctx.win
 page_header("Netzbetreiber-Vergleich", "Gezielter Vergleich und Beobachtung ausgewählter Netzbetreiber", ctx)
-st.caption(period_caption(win) + " · Der Zeitraum gilt synchron für alle ausgewählten Netzbetreiber.")
+if period_caption(win, ctx):
+    st.caption(period_caption(win, ctx) + " · Der Zeitraum gilt synchron für alle ausgewählten Netzbetreiber.")
 
 selected = list(f.watchlist)
 if not selected:

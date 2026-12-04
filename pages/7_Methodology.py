@@ -92,7 +92,28 @@ Nettonennleistung (Wechselrichterleistung); bei fehlendem Wert wird die jeweils 
 **Installiert vs. geplant:** Standardmäßig werden Einheiten mit Status „In Planung“ nicht als Zubau gezählt.
 """)
 
-st.header("5. Grid Pressure Index")
+st.header("5. Engpass-Monitor (Startseite)")
+st.markdown(f"""
+Der Engpass-Monitor zeigt, bei welchen Netzbetreibern sich **offene Netzbetreiberprüfungen** stauen und ob der
+Rückstau wächst. Grundlage ist der MaStR-Gesamtdatenexport: Für jede Einheit (PV ab 2 kW, Wind, Batteriespeicher;
+ohne Anlagen in Planung, registriert seit 01.01.2023) sind Registrierungsdatum und – falls abgeschlossen – das Datum der
+Netzbetreiberprüfung bekannt. Daraus wird für jedes Monatsende ab Januar 2024 rekonstruiert, wie viele Einheiten
+registriert, aber noch nicht geprüft waren.
+
+| Kennzahl | Definition | Kennzeichnung |
+|---|---|---|
+| Offen > 60 Tage | registriert vor mehr als 60 Tagen, Prüfung zum Stichtag nicht abgeschlossen | Datenwert |
+| Veränderung | Offen > 60 Tage zum Datenstand ggü. dem Monatsende vor drei Monaten | Datenwert |
+| Abbauzeit | Offen > 60 Tage ÷ Ø abgeschlossene Prüfungen je Monat (letzte drei vollständige Monate) | Berechnung |
+| Prüfdauer zuletzt | Median der Prüfdauer der in den letzten drei Monaten abgeschlossenen Prüfungen (gewichtet) | Datenwert |
+| Status | regelbasiert (akut / wächst / beobachten / unauffällig / sinkt), Schwellen in `config/settings.yaml` | Modell |
+| Engpass-Indikator | Mittelwert der Perzentilränge aus Abbauzeit, Veränderung und Anteil offener Prüfungen | Modellierter Index |
+
+Rekonstruierte Vergangenheitswerte beruhen auf dem aktuellen Registerstand; später gelöschte oder geänderte Einträge
+fehlen. Offene Prüfungen belegen keinen physikalischen Netzengpass.
+""")
+
+st.header("6. Grid Pressure Index")
 g = gpi_config()
 st.markdown("Der Grid Pressure Index ist ein **modellierter, neutraler Aktivitätsindikator** zwischen 0 und 100.")
 st.code(formula_text(g) + "\n\nTeil-Score = Perzentilrang des Netzbetreibers unter allen Netzbetreibern der Filterauswahl × 100", language=None)
@@ -122,7 +143,7 @@ Vorgangsvolumen und Prüfdauer und wird als „unvollständig“ gekennzeichnet.
 st.dataframe(pd.DataFrame([{"Bereich": f"ab {lo}", "Kategorie": lbl} for lo, lbl, _ in g["categories"]]), hide_index=True)
 st.warning(GPI_DISCLAIMER)
 
-st.header("6. Grenzen der Aussagekraft und bekannte Datenlücken")
+st.header("7. Grenzen der Aussagekraft und bekannte Datenlücken")
 st.markdown("""
 - **Anschlussanfrage ≠ registrierte Anlage ≠ Inbetriebnahme.** Eine Anschlussanfrage ist ein früher Prozessschritt; viele Vorgänge
   führen nie zu einer Anlage. Registrierung im MaStR und tatsächliche Inbetriebnahme sind spätere, unterschiedliche Zeitpunkte.
@@ -140,7 +161,7 @@ st.markdown("""
 - Die Bundesland-Karte zeigt ungefähre Landesmittelpunkte, keine Netzgebiete. Netzgebietsgrenzen werden nicht erfunden.
 """)
 
-st.header("7. Aktualisierung")
+st.header("8. Aktualisierung")
 st.markdown(f"""
 - Marktstammdatenregister: wöchentlich per GitHub Action (Gesamtdatenexport → `data/mastr/mastr_pruefdauer.csv.gz`
   und `data/mastr/mastr_aggregiert.csv.gz`). Je Monat bleibt ein Prüfdauer-Stand erhalten, so entsteht eine Zeitreihe.
@@ -149,7 +170,7 @@ st.markdown(f"""
 - Verarbeitete Daten werden {fmt_number(cfg.get('cache_ttl_seconds', 21600) / 3600)} Stunden zwischengespeichert.
 """)
 
-st.header("8. Datenschutz und Feedback")
+st.header("9. Datenschutz und Feedback")
 st.markdown(f"""
 - Ausgewählte Netzbetreiber (Beobachtungsliste) werden nur in der laufenden Sitzung gehalten und optional im Link übertragen.
   Es werden keine Auswahllisten, Gründe oder Nutzerdaten gespeichert.

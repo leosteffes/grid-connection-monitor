@@ -151,6 +151,11 @@ Netzanschlussdaten (Datei)          Marktstammdatenregister (Datei)
 
 ## 4. Funktionen je Seite
 
+- **Engpass-Monitor (Startseite):** Welche Netzbetreiber kommen mit der Netzbetreiberprüfung neu registrierter Anlagen
+  nicht hinterher, und wo wächst der Rückstau? Status je Netzbetreiber (akuter Rückstau / Rückstau wächst / beobachten /
+  unauffällig / sinkt), offene Prüfungen > 60 Tage, Veränderung in 3 Monaten, Abbauzeit, Zu- und Abgänge je Monat,
+  Verlauf für ausgewählte Netzbetreiber, Lagebild (Abbauzeit vs. Trend). Alle Technologien zusammen. Datei:
+  `data/mastr/mastr_rueckstau.csv.gz` (aus `scripts/prepare_mastr.py`), Demo: `data/demo/sample_rueckstau.csv`.
 - **Executive Overview:** KPI-Karten, 3–5 automatisch erzeugte Kernaussagen (nur aus vorhandenen Daten), Top-10,
   Zeitverlauf, Technologieaufteilung, Beobachtungsliste, schematische Bundesland-Kachelkarte mit Rangliste.
 - **Netzbetreiber-Suche & Profil:** Suche nach Namensbestandteilen mit Tippfehler-Toleranz („Bayren“ findet „Bayern“),

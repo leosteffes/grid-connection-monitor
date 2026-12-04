@@ -13,7 +13,8 @@ f, win = ctx.f, ctx.win
 page_header("Executive Overview",
             "Öffentliche Analyse von Netzanschlussaktivität, Netzbetreiberbelastung und Erneuerbare-Energien-Trends in Deutschland",
             ctx)
-st.caption(period_caption(win))
+if period_caption(win, ctx):
+    st.caption(period_caption(win, ctx))
 
 table = ctx.table_view
 kpis = metrics.overview_kpis(ctx.gfk_view, ctx.mastr_view, table, win)
@@ -21,10 +22,15 @@ kpis = metrics.overview_kpis(ctx.gfk_view, ctx.mastr_view, table, win)
 # ---------------------------------------------------------------------------
 # KPI-Karten
 # ---------------------------------------------------------------------------
+label = ctx.count_label
 c = st.columns(4)
-c[0].metric("Erfasste Netzanschlussvorgänge (aktuell)", fmt_int(kpis["requests_current"]),
-            delta=fmt_pct(kpis["change_prev"]) + " ggü. Vorperiode" if pd.notna(kpis["change_prev"]) else None,
-            help="Summe der Vorgänge im aktuellen Vergleichszeitraum. Quelle: Netzanschlussdaten.")
+if ctx.snapshot:
+    c[0].metric(f"{label} (Datenstand)", fmt_int(kpis["requests_current"]),
+                help=f"{ctx.ds.meta.get('gfk', {}).get('count_definition')} – Bestand zum Datenstand, keine Monatswerte.")
+else:
+    c[0].metric(f"{label} (aktuell)", fmt_int(kpis["requests_current"]),
+                delta=fmt_pct(kpis["change_prev"]) + " ggü. Vorperiode" if pd.notna(kpis["change_prev"]) else None,
+                help=f"Summe im aktuellen Vergleichszeitraum ({label}).")
 if kpis.get("has_processing"):
     c[1].metric("Prüfdauer (Median der Netzbetreiber)", f"{fmt_int(kpis['processing_median_ops'])} Tage",
                 help="Median über die Prüfdauer-Mediane aller Netzbetreiber in der Auswahl (Registrierung bis abgeschlossene "
@@ -33,12 +39,16 @@ else:
     c[1].metric("Angefragte Leistung im Zeitraum", fmt_mw(kpis["capacity_range"]),
                 help="Summe der angegebenen Leistung, sofern in den Netzanschlussdaten vorhanden.")
 c[2].metric("Erfasste Netzbetreiber", fmt_int(kpis["n_operators"]))
-c[3].metric("Veränderung zum Vorjahr", fmt_pct(kpis["change_yoy"]),
-            help=f"Aktueller Zeitraum vs. {win.label_yoy()}. Fehlt der Vorjahreszeitraum, wird '–' angezeigt.")
+if pd.isna(kpis["change_yoy"]) and kpis.get("has_processing"):
+    c[3].metric("Netzbetreiber mit Prüfdauer > 180 Tage", fmt_int(kpis["n_over_180"]),
+                help="Anzahl Netzbetreiber, deren Median der Prüfdauer über einem halben Jahr liegt.")
+else:
+    c[3].metric("Veränderung zum Vorjahr", fmt_pct(kpis["change_yoy"]),
+                help=f"Aktueller Zeitraum vs. {win.label_yoy()}. Fehlt der Vorjahreszeitraum, wird '–' angezeigt.")
 
 c = st.columns(4)
-text_card(c[0], "Netzbetreiber mit höchster Aktivität", kpis["top_operator"],
-          help_text="Höchste Zahl erfasster Vorgänge im aktuellen Zeitraum.")
+text_card(c[0], f"Meiste {label.lower() if label != 'Vorgänge' else 'Vorgänge'}" if ctx.snapshot else "Netzbetreiber mit höchster Aktivität",
+          kpis["top_operator"], help_text=f"Höchste Zahl ({label}) im betrachteten Zeitraum bzw. zum Datenstand.")
 growth_base = settings().get("analysis", {}).get("min_requests_for_growth_ranking", 20)
 if kpis.get("fastest_operator") is None and kpis.get("has_processing"):
     text_card(c[1], "Längste Prüfdauer (Median)", kpis["slowest"][0],
@@ -51,12 +61,17 @@ zt = kpis["zubau_by_tech"]
 def _z(tech):
     return fmt_mw(zt.loc[tech, "sum"]) if isinstance(zt, pd.DataFrame) and tech in zt.index else "–"
 zt_total = zt["sum"].reindex([TECH_PV, TECH_WIND, TECH_BESS]).sum() if isinstance(zt, pd.DataFrame) and not zt.empty else float("nan")
-c[2].metric("Installierter Zubau PV + Wind + BESS", fmt_mw(zt_total),
-            help="Neu installierte Leistung im Zeitraum laut Marktstammdatenregister (ohne geplante Einheiten). Aufteilung siehe darunter.")
+if ctx.has_mastr or not kpis.get("has_processing"):
+    c[2].metric("Installierter Zubau PV + Wind + BESS", fmt_mw(zt_total),
+                help="Neu installierte Leistung im Zeitraum laut Marktstammdatenregister (ohne geplante Einheiten). Aufteilung siehe darunter.")
+else:
+    text_card(c[2], "Kürzeste Prüfdauer (Median)", kpis["fastest"][0], sub=f"{fmt_int(kpis['fastest'][1])} Tage",
+              help_text="Netzbetreiber mit dem niedrigsten Median der Prüfdauer.")
 stand = [m.get("data_stand") for m in ctx.ds.meta.values() if m.get("data_stand") is not None]
 c[3].metric("Aktueller Datenstand", fmt_date(max(stand)) if stand else "–",
             help="Jüngster Wert in den geladenen Daten (Details unten unter 'Datenquellen').")
-st.caption(f"Zubau im Zeitraum laut Register – Photovoltaik: {_z(TECH_PV)} · Windenergie: {_z(TECH_WIND)} · Batteriespeicher: {_z(TECH_BESS)}")
+if ctx.has_mastr:
+    st.caption(f"Zubau im Zeitraum laut Register – Photovoltaik: {_z(TECH_PV)} · Windenergie: {_z(TECH_WIND)} · Batteriespeicher: {_z(TECH_BESS)}")
 
 # ---------------------------------------------------------------------------
 # Kernaussagen
@@ -84,8 +99,8 @@ with left:
         st.plotly_chart(charts.empty_figure(), width="stretch")
     else:
         fig = charts.bar(top, x="requests_current", y="operator", orientation="h",
-                         title="Top-10-Netzbetreiber nach Vorgängen (aktueller Zeitraum)", x_title="Vorgänge",
-                         height=420)
+                         title=f"Top-10-Netzbetreiber nach {label}" + ("" if ctx.snapshot else " (aktueller Zeitraum)"),
+                         x_title=label, height=420)
         st.plotly_chart(fig, width="stretch", config=charts.plotly_config("top10_netzbetreiber"))
 with right:
     rng = ctx.gfk_in_range()
@@ -95,7 +110,8 @@ with right:
         st.plotly_chart(charts.histogram(table["processing_days"].dropna(), "Verteilung der Prüfdauer über alle Netzbetreiber",
                                          x_title="Prüfdauer (Median je Netzbetreiber, Tage)", height=420),
                         width="stretch", config=charts.plotly_config("pruefdauer_verteilung"))
-        st.caption("Zeitverläufe erscheinen, sobald mehrere Datenstände vorliegen (weitere Dateien in data/gfk/).")
+        st.caption("Zeitverläufe erscheinen, sobald mehrere Datenstände vorliegen. Die wöchentliche Aktualisierung "
+                   "speichert je Monat einen Stand.")
     elif ts.empty:
         st.plotly_chart(charts.empty_figure(), width="stretch")
     else:
@@ -108,8 +124,8 @@ left, right = st.columns([1, 1])
 with left:
     split = rng.groupby("technology", as_index=False)["requests"].sum() if not rng.empty else pd.DataFrame()
     if not split.empty and len(split) == 1:
-        st.markdown("**Technologie**")
-        st.info(f"Die geladenen Netzanschlussdaten enthalten nur eine Technologie: {split['technology'].iloc[0]}.", icon="ℹ️")
+        st.markdown(f"**{label} nach Technologie**")
+        st.caption(f"Derzeit nur {split['technology'].iloc[0]} – Wind und Batteriespeicher folgen mit der MaStR-Auswertung.")
     elif split.empty or split["requests"].sum() == 0:
         st.plotly_chart(charts.empty_figure(), width="stretch")
     else:

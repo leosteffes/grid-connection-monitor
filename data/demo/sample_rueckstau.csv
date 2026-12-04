@@ -1,0 +1,666 @@
+Monat;Netzbetreiber;Netzbetreiber MaStR-Nr;Bundesland;Neu registriert;Prüfungen abgeschlossen;Offen gesamt;Offen > 60 Tage;Prüfdauer Median abgeschlossen (Tage);Stand;Quelle
+2024-01;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;297;373;236;9;34.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;311;329;218;8;40.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;377;331;264;10;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;453;399;318;12;37.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;479;461;336;13;34.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;480;480;336;13;33.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;425;463;298;11;32.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;456;434;320;12;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;320;416;224;8;33.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;354;330;248;9;37.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;284;333;199;7;38.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;276;281;194;7;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;298;283;209;8;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;356;315;250;10;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;448;384;314;12;43.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;462;452;324;12;43.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;521;480;365;14;39.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;530;524;371;14;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;498;520;349;13;41.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;442;481;310;12;34.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;417;435;292;11;35.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;356;398;250;10;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;284;335;199;7;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;250;274;175;7;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;366;284;257;10;41.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;355;363;249;9;41.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;407;371;285;11;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;470;426;329;13;36.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;514;483;360;14;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;550;525;385;15;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;506;536;355;14;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;497;504;348;13;38.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;374;459;263;10;33.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;347;367;243;9;43.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Nord A GmbH;SYN00000;Schleswig-Holstein;310;336;217;8;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;183;233;141;5;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;190;198;133;5;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;220;199;154;6;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;289;240;203;8;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;282;287;198;7;31.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;281;282;197;7;31.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;312;290;219;8;41.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;258;296;181;7;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;215;245;151;6;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;213;215;149;5;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;174;201;122;4;33.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;184;177;129;5;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;169;179;119;4;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;235;189;165;6;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;242;237;170;6;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;273;252;191;7;34.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;289;277;203;8;36.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;293;291;205;8;41.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;278;288;195;7;35.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;250;270;175;7;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;254;251;178;7;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;212;241;149;5;32.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;176;202;123;4;33.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;197;182;138;5;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;191;195;134;5;36.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;221;200;155;6;42.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;270;236;189;7;38.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;264;268;185;7;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;312;278;219;8;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;340;226;333;13;55.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;345;195;483;19;84.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;303;204;582;138;97.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;290;158;714;279;127.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;245;138;821;441;168.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber West B AG;SYN00001;Nordrhein-Westfalen;222;115;928;572;215.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Süd C GmbH;SYN00002;Bayern;371;429;331;13;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Süd C GmbH;SYN00002;Bayern;367;441;257;10;31.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Süd C GmbH;SYN00002;Bayern;425;384;298;11;39.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Süd C GmbH;SYN00002;Bayern;567;468;397;15;39.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Süd C GmbH;SYN00002;Bayern;559;564;392;15;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Süd C GmbH;SYN00002;Bayern;586;567;411;16;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Süd C GmbH;SYN00002;Bayern;681;615;477;19;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Süd C GmbH;SYN00002;Bayern;555;615;417;16;32.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Süd C GmbH;SYN00002;Bayern;480;561;336;13;34.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Süd C GmbH;SYN00002;Bayern;440;468;308;12;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Süd C GmbH;SYN00002;Bayern;391;375;324;12;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Süd C GmbH;SYN00002;Bayern;300;331;293;11;40.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Süd C GmbH;SYN00002;Bayern;446;426;313;12;34.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Süd C GmbH;SYN00002;Bayern;405;434;284;11;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Süd C GmbH;SYN00002;Bayern;508;338;454;18;53.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Süd C GmbH;SYN00002;Bayern;603;395;662;26;62.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Süd C GmbH;SYN00002;Bayern;579;425;816;32;66.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Süd C GmbH;SYN00002;Bayern;681;393;1104;118;89.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Süd C GmbH;SYN00002;Bayern;623;380;1347;425;113.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Süd C GmbH;SYN00002;Bayern;635;370;1612;658;131.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Süd C GmbH;SYN00002;Bayern;530;275;1867;1039;190.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Süd C GmbH;SYN00002;Bayern;450;299;2018;1289;185.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Süd C GmbH;SYN00002;Bayern;395;261;2152;1489;229.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Süd C GmbH;SYN00002;Bayern;402;254;2300;1619;251.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Süd C GmbH;SYN00002;Bayern;386;256;2430;1763;251.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Süd C GmbH;SYN00002;Bayern;518;320;2628;1771;228.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Süd C GmbH;SYN00002;Bayern;550;342;2836;1923;228.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Süd C GmbH;SYN00002;Bayern;581;376;3041;2074;222.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Süd C GmbH;SYN00002;Bayern;700;426;3315;2171;214.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Süd C GmbH;SYN00002;Bayern;638;408;3545;2471;242.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Süd C GmbH;SYN00002;Bayern;664;414;3795;2671;248.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Süd C GmbH;SYN00002;Bayern;554;380;3969;2983;283.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Süd C GmbH;SYN00002;Bayern;517;333;4153;3205;331.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Süd C GmbH;SYN00002;Bayern;471;258;4366;3468;442.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Süd C GmbH;SYN00002;Bayern;386;287;4465;3676;406.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;98;93;92;3;43.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;97;106;83;3;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;113;117;79;3;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;122;115;86;3;39.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;123;123;86;3;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;130;125;91;3;42.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;137;132;96;3;44.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;123;133;86;3;32.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;112;119;79;3;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;89;102;66;2;34.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;90;93;63;2;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;87;89;61;2;37.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;90;66;85;3;53.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;115;77;123;4;60.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;98;87;134;5;52.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;115;100;149;5;59.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;137;94;192;7;70.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;137;110;219;21;76.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;141;99;261;55;82.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;129;95;295;103;94.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;116;79;332;155;128.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;110;80;362;192;131.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;95;66;391;239;167.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;84;56;419;280;202.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;98;65;452;292;194.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;111;65;498;318;209.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;119;87;530;337;171.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;141;97;574;349;164.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;135;241;468;257;70.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;131;251;348;150;56.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;156;235;269;42;47.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;124;233;160;6;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;133;191;102;4;33.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;90;129;63;2;35.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Ost D GmbH & Co. KG;SYN00003;Brandenburg;83;88;58;2;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;419;486;382;15;38.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;456;519;319;12;32.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;507;471;355;14;41.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;569;526;398;15;37.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;647;592;453;18;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;780;687;546;21;41.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;685;736;495;19;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;638;686;447;17;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;526;605;368;14;35.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;548;519;397;15;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;376;506;267;10;30.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;354;373;248;9;40.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;387;364;271;10;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;460;409;322;12;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;553;488;387;15;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;680;591;476;19;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;633;666;443;17;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;749;668;524;20;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;722;741;505;20;33.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;598;672;431;17;32.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;629;620;440;17;34.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;460;534;366;14;41.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;342;469;239;9;29.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;497;388;348;13;41.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;404;460;292;11;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;565;462;395;15;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;520;551;364;14;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;679;568;475;19;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;738;696;517;20;42.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;847;771;593;23;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;742;740;595;23;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;688;671;612;24;44.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;611;629;594;23;43.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;507;518;583;23;47.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Mitte E GmbH;SYN00004;Hessen;460;494;549;21;47.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;157;202;141;5;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;165;190;116;4;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;231;185;162;6;40.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;245;235;172;6;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;287;258;201;8;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;297;290;208;8;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;298;297;209;8;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;271;290;190;7;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;225;257;158;6;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;216;222;152;6;32.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;197;211;138;5;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;184;182;140;5;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;186;180;146;5;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;183;200;129;5;34.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;265;208;186;7;43.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;305;277;214;8;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;291;301;204;8;34.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;313;297;220;8;38.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;316;314;222;8;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;290;308;204;8;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;253;264;193;7;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;197;215;175;7;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;193;213;155;6;33.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;179;193;141;5;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;153;186;108;4;37.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;225;175;158;6;42.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;264;235;187;7;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;292;274;205;8;43.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;327;303;229;9;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;330;328;231;9;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;325;328;228;9;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;285;303;210;8;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;254;284;180;7;32.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;220;231;169;6;40.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Nordwest F;SYN00005;Niedersachsen;220;192;197;7;42.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;129;193;92;3;33.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;179;146;125;5;44.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;193;183;135;5;35.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;209;198;146;5;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;251;222;175;7;37.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;249;250;174;6;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;232;244;162;6;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;260;240;182;7;39.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;204;244;142;5;34.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;160;190;112;4;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;145;156;101;4;32.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;162;150;113;4;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;162;162;113;4;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;186;169;130;5;38.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;188;187;131;5;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;218;197;152;6;38.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;260;230;182;7;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;251;258;175;7;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;249;250;174;6;43.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;229;243;160;6;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;215;225;150;6;35.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;212;214;148;5;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;174;163;159;6;46.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;154;179;134;5;40.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;159;166;127;5;40.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;172;179;120;4;35.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;205;182;143;5;43.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;242;216;169;6;45.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;258;247;180;7;35.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;247;170;257;10;58.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;228;174;311;12;60.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;245;156;400;46;83.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;213;135;478;162;106.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;162;122;518;269;131.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Südwest G GmbH;SYN00006;Baden-Württemberg;200;122;596;291;144.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;45;53;39;1;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;52;54;37;1;37.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;54;53;38;1;44.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;66;57;47;1;42.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;75;69;53;2;38.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;79;76;56;2;38.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;80;80;56;2;37.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;65;75;46;1;29.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;57;63;40;1;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;55;56;39;1;32.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;51;53;37;1;35.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;48;48;37;1;33.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;46;49;34;1;35.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;55;50;39;1;44.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;60;38;61;2;58.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;65;44;82;3;68.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;72;46;108;4;80.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;76;54;130;19;80.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;78;52;156;41;98.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;72;49;179;71;112.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;55;42;192;106;133.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;55;33;214;127;187.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;49;29;234;153;216.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;45;31;248;172;218.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;49;31;266;184;236.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;52;37;281;194;212.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;75;39;317;196;221.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;67;50;334;223;183.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;75;51;358;235;192.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;75;51;382;258;201.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;71;50;403;283;222.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;71;42;432;310;275.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;68;44;456;337;279.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;52;39;469;370;319.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Nordost H;SYN00007;Mecklenburg-Vorpommern;45;31;483;393;414.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Südost I SE;SYN00008;Sachsen;42;58;29;1;31.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Südost I SE;SYN00008;Sachsen;49;44;34;1;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Südost I SE;SYN00008;Sachsen;55;51;38;1;40.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Südost I SE;SYN00008;Sachsen;70;59;49;1;35.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Südost I SE;SYN00008;Sachsen;69;70;48;1;37.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Südost I SE;SYN00008;Sachsen;78;72;54;2;41.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Südost I SE;SYN00008;Sachsen;65;74;45;1;41.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Südost I SE;SYN00008;Sachsen;69;66;48;1;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Südost I SE;SYN00008;Sachsen;66;68;46;1;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Südost I SE;SYN00008;Sachsen;53;62;37;1;33.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Südost I SE;SYN00008;Sachsen;47;51;33;1;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Südost I SE;SYN00008;Sachsen;43;46;30;1;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Südost I SE;SYN00008;Sachsen;50;37;43;1;48.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Südost I SE;SYN00008;Sachsen;55;42;56;2;54.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Südost I SE;SYN00008;Sachsen;54;54;56;2;53.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Südost I SE;SYN00008;Sachsen;76;57;75;3;55.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Südost I SE;SYN00008;Sachsen;73;62;86;3;59.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Südost I SE;SYN00008;Sachsen;69;67;88;3;53.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Südost I SE;SYN00008;Sachsen;79;63;104;4;59.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Südost I SE;SYN00008;Sachsen;69;60;113;13;67.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Südost I SE;SYN00008;Sachsen;62;50;125;34;76.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Südost I SE;SYN00008;Sachsen;57;47;135;50;92.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Südost I SE;SYN00008;Sachsen;48;43;140;67;100.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Südost I SE;SYN00008;Sachsen;42;38;144;79;118.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Südost I SE;SYN00008;Sachsen;41;43;142;78;101.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Südost I SE;SYN00008;Sachsen;48;48;142;69;94.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Südost I SE;SYN00008;Sachsen;55;50;147;64;96.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Südost I SE;SYN00008;Sachsen;75;56;166;55;95.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Südost I SE;SYN00008;Sachsen;78;141;103;4;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Südost I SE;SYN00008;Sachsen;77;126;54;2;29.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Südost I SE;SYN00008;Sachsen;76;77;53;2;35.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Südost I SE;SYN00008;Sachsen;68;74;47;1;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Südost I SE;SYN00008;Sachsen;66;67;46;1;39.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Südost I SE;SYN00008;Sachsen;65;66;45;1;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Südost I SE;SYN00008;Sachsen;47;59;33;1;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;315;394;222;8;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;329;321;230;9;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;377;344;263;10;32.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;447;398;312;12;42.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;457;450;319;12;38.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;451;455;315;12;32.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;466;455;326;13;41.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;429;455;300;12;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;383;415;268;10;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;328;367;229;9;35.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;307;322;214;8;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;280;298;196;7;34.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;317;292;221;8;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;404;343;282;11;46.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;422;409;295;11;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;456;432;319;12;38.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;472;461;330;13;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;428;459;299;11;34.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;462;438;323;12;39.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;405;445;283;11;32.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;338;385;236;9;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;319;332;223;8;32.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;324;321;226;9;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;319;322;223;8;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;320;319;224;8;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;347;329;242;9;38.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;459;380;321;12;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;485;467;339;13;35.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;489;486;342;13;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;586;518;410;16;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;474;553;331;13;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;439;463;307;12;39.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;439;439;307;12;34.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;316;402;221;8;27.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Rhein J GmbH;SYN00009;Rheinland-Pfalz;348;326;243;9;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;170;234;132;5;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;201;193;140;5;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;216;205;151;6;31.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;257;228;180;7;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;306;272;214;8;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;334;315;233;9;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;290;320;203;8;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;264;283;184;7;38.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;258;262;180;7;43.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;266;231;215;8;44.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;247;233;229;9;45.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;186;207;208;8;44.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;188;232;164;6;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;215;229;150;6;36.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;238;222;166;6;41.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;296;255;207;8;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;314;302;219;8;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;338;321;236;9;42.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;316;331;221;8;35.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;279;305;195;7;33.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;283;276;202;8;31.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;214;225;191;7;41.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;226;231;186;7;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;182;236;132;5;35.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;206;194;144;5;46.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;256;221;179;7;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;277;262;194;7;35.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;300;284;210;8;38.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;326;308;228;9;36.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;331;328;231;9;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;346;335;242;9;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;270;309;203;8;38.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;270;273;200;8;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;237;256;181;7;36.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Elbe K GmbH;SYN00010;Sachsen-Anhalt;207;201;187;7;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Main L AG;SYN00011;Hessen;65;85;49;1;33.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Main L AG;SYN00011;Hessen;70;70;49;1;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Main L AG;SYN00011;Hessen;86;75;60;2;39.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Main L AG;SYN00011;Hessen;92;88;64;2;39.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Main L AG;SYN00011;Hessen;111;97;78;3;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Main L AG;SYN00011;Hessen;116;113;81;3;41.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Main L AG;SYN00011;Hessen;117;116;82;3;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Main L AG;SYN00011;Hessen;105;114;73;2;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Main L AG;SYN00011;Hessen;85;99;59;2;29.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Main L AG;SYN00011;Hessen;71;80;50;2;38.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Main L AG;SYN00011;Hessen;77;73;54;2;38.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Main L AG;SYN00011;Hessen;61;72;43;1;34.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Main L AG;SYN00011;Hessen;74;65;52;2;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Main L AG;SYN00011;Hessen;68;72;48;1;32.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Main L AG;SYN00011;Hessen;82;73;57;2;40.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Main L AG;SYN00011;Hessen;91;84;64;2;43.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Main L AG;SYN00011;Hessen;108;96;76;3;38.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Main L AG;SYN00011;Hessen;116;111;81;3;41.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Main L AG;SYN00011;Hessen;119;117;83;3;41.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Main L AG;SYN00011;Hessen;108;114;77;3;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Main L AG;SYN00011;Hessen;94;105;66;2;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Main L AG;SYN00011;Hessen;78;89;55;2;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Main L AG;SYN00011;Hessen;77;78;54;2;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Main L AG;SYN00011;Hessen;77;77;54;2;30.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Main L AG;SYN00011;Hessen;68;74;48;1;33.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Main L AG;SYN00011;Hessen;83;73;58;2;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Main L AG;SYN00011;Hessen;85;84;59;2;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Main L AG;SYN00011;Hessen;97;88;68;2;40.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Main L AG;SYN00011;Hessen;109;101;76;3;37.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Main L AG;SYN00011;Hessen;111;81;106;4;55.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Main L AG;SYN00011;Hessen;110;80;136;5;62.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Main L AG;SYN00011;Hessen;126;69;193;11;94.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Main L AG;SYN00011;Hessen;94;64;223;83;109.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Main L AG;SYN00011;Hessen;89;62;250;115;122.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Main L AG;SYN00011;Hessen;70;48;272;161;163.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Donau M GmbH;SYN00012;Bayern;333;379;280;11;43.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Donau M GmbH;SYN00012;Bayern;363;368;275;11;35.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Donau M GmbH;SYN00012;Bayern;364;385;254;10;34.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Donau M GmbH;SYN00012;Bayern;504;406;352;14;46.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Donau M GmbH;SYN00012;Bayern;535;513;374;14;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Donau M GmbH;SYN00012;Bayern;521;531;364;14;35.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Donau M GmbH;SYN00012;Bayern;504;516;352;14;32.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Donau M GmbH;SYN00012;Bayern;477;494;335;13;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Donau M GmbH;SYN00012;Bayern;445;455;325;13;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Donau M GmbH;SYN00012;Bayern;315;420;220;8;31.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Donau M GmbH;SYN00012;Bayern;350;325;245;9;31.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Donau M GmbH;SYN00012;Bayern;291;333;203;8;40.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Donau M GmbH;SYN00012;Bayern;341;306;238;9;35.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Donau M GmbH;SYN00012;Bayern;418;364;292;11;40.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Donau M GmbH;SYN00012;Bayern;418;249;461;18;69.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Donau M GmbH;SYN00012;Bayern;568;332;697;27;76.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Donau M GmbH;SYN00012;Bayern;538;324;911;130;94.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Donau M GmbH;SYN00012;Bayern;496;349;1058;325;96.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Donau M GmbH;SYN00012;Bayern;552;352;1258;438;110.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Donau M GmbH;SYN00012;Bayern;460;291;1427;721;142.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Donau M GmbH;SYN00012;Bayern;409;256;1580;933;170.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Donau M GmbH;SYN00012;Bayern;364;209;1735;1140;223.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Donau M GmbH;SYN00012;Bayern;287;225;1797;1302;221.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Donau M GmbH;SYN00012;Bayern;393;181;2009;1358;295.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Donau M GmbH;SYN00012;Bayern;372;217;2164;1532;268.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Donau M GmbH;SYN00012;Bayern;440;240;2364;1628;262.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Donau M GmbH;SYN00012;Bayern;397;289;2472;1788;234.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Donau M GmbH;SYN00012;Bayern;452;298;2626;1859;242.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Donau M GmbH;SYN00012;Bayern;557;331;2852;1929;237.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Donau M GmbH;SYN00012;Bayern;573;317;3108;2148;264.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Donau M GmbH;SYN00012;Bayern;555;332;3331;2382;264.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Donau M GmbH;SYN00012;Bayern;493;333;3491;2616;286.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Donau M GmbH;SYN00012;Bayern;376;336;3531;2812;279.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Donau M GmbH;SYN00012;Bayern;424;272;3683;2890;361.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Donau M GmbH;SYN00012;Bayern;357;197;3843;3131;509.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Weser N GmbH;SYN00013;Bremen;128;123;106;4;47.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Weser N GmbH;SYN00013;Bremen;102;137;71;2;37.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Weser N GmbH;SYN00013;Bremen;143;114;100;4;38.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Weser N GmbH;SYN00013;Bremen;142;143;99;3;32.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Weser N GmbH;SYN00013;Bremen;157;146;110;4;38.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Weser N GmbH;SYN00013;Bremen;160;158;112;4;41.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Weser N GmbH;SYN00013;Bremen;156;159;109;4;34.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Weser N GmbH;SYN00013;Bremen;142;152;99;3;32.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Weser N GmbH;SYN00013;Bremen;127;137;89;3;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Weser N GmbH;SYN00013;Bremen;130;128;91;3;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Weser N GmbH;SYN00013;Bremen;93;111;73;2;32.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Weser N GmbH;SYN00013;Bremen;113;107;79;3;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Weser N GmbH;SYN00013;Bremen;95;87;87;3;44.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Weser N GmbH;SYN00013;Bremen;123;95;115;4;51.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Weser N GmbH;SYN00013;Bremen;138;102;151;6;56.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Weser N GmbH;SYN00013;Bremen;131;117;165;6;51.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Weser N GmbH;SYN00013;Bremen;160;123;202;8;61.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Weser N GmbH;SYN00013;Bremen;171;124;249;9;67.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Weser N GmbH;SYN00013;Bremen;153;134;268;45;75.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Weser N GmbH;SYN00013;Bremen;159;117;310;77;90.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Weser N GmbH;SYN00013;Bremen;119;116;313;134;85.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Weser N GmbH;SYN00013;Bremen;89;110;292;154;91.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Weser N GmbH;SYN00013;Bremen;95;84;303;157;109.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Weser N GmbH;SYN00013;Bremen;102;70;335;177;137.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Weser N GmbH;SYN00013;Bremen;111;84;362;191;131.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Weser N GmbH;SYN00013;Bremen;120;108;374;190;104.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Weser N GmbH;SYN00013;Bremen;139;94;419;206;127.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Weser N GmbH;SYN00013;Bremen;168;113;474;219;126.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Weser N GmbH;SYN00013;Bremen;166;289;351;106;49.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Weser N GmbH;SYN00013;Bremen;167;301;217;8;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Weser N GmbH;SYN00013;Bremen;175;270;122;4;28.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Weser N GmbH;SYN00013;Bremen;159;170;111;4;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Weser N GmbH;SYN00013;Bremen;166;161;116;4;38.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Weser N GmbH;SYN00013;Bremen;120;152;84;3;31.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Weser N GmbH;SYN00013;Bremen;99;114;69;2;34.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;59;66;54;2;45.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;71;76;49;1;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;87;75;61;2;42.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;104;93;72;2;43.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;105;104;73;2;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;106;105;74;2;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;90;101;63;2;33.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;87;89;61;2;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;70;82;49;1;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;74;72;51;2;37.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;65;71;45;1;31.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;64;65;44;1;31.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;69;65;48;1;38.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;79;72;55;2;39.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;89;82;62;2;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;91;90;63;2;42.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;92;91;64;2;34.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;105;96;73;2;31.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;99;103;69;2;35.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;101;98;72;2;35.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;91;91;72;2;44.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;73;76;69;2;42.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;72;75;66;2;42.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;62;68;60;2;40.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;77;71;66;2;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;69;82;53;2;38.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;82;78;57;2;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;83;82;58;2;40.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;98;88;68;2;43.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;109;101;76;3;45.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;106;108;74;2;39.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;97;99;72;2;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;83;83;72;2;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;72;78;66;2;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Küste O GmbH;SYN00014;Schleswig-Holstein;64;71;59;2;41.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Bergland P;SYN00015;Thüringen;348;436;319;12;42.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Bergland P;SYN00015;Thüringen;418;444;293;11;39.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Bergland P;SYN00015;Thüringen;496;442;347;13;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Bergland P;SYN00015;Thüringen;622;534;435;17;37.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Bergland P;SYN00015;Thüringen;585;611;409;16;34.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Bergland P;SYN00015;Thüringen;611;592;428;17;35.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Bergland P;SYN00015;Thüringen;636;619;445;17;35.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Bergland P;SYN00015;Thüringen;590;622;413;16;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Bergland P;SYN00015;Thüringen;495;562;346;13;32.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Bergland P;SYN00015;Thüringen;469;487;328;13;34.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Bergland P;SYN00015;Thüringen;402;449;281;11;34.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Bergland P;SYN00015;Thüringen;402;396;287;11;35.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Bergland P;SYN00015;Thüringen;392;405;274;10;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Bergland P;SYN00015;Thüringen;441;406;309;12;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Bergland P;SYN00015;Thüringen;557;476;390;15;46.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Bergland P;SYN00015;Thüringen;607;572;425;17;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Bergland P;SYN00015;Thüringen;674;627;472;18;38.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Bergland P;SYN00015;Thüringen;666;672;466;18;30.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Bergland P;SYN00015;Thüringen;689;673;482;19;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Bergland P;SYN00015;Thüringen;595;628;449;17;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Bergland P;SYN00015;Thüringen;488;540;397;15;39.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Bergland P;SYN00015;Thüringen;479;483;393;15;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Bergland P;SYN00015;Thüringen;391;440;344;13;43.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Bergland P;SYN00015;Thüringen;365;454;255;10;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Bergland P;SYN00015;Thüringen;409;378;286;11;34.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Bergland P;SYN00015;Thüringen;408;408;286;11;36.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Bergland P;SYN00015;Thüringen;535;447;374;14;41.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Bergland P;SYN00015;Thüringen;532;534;372;14;33.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Bergland P;SYN00015;Thüringen;644;565;451;18;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Bergland P;SYN00015;Thüringen;636;642;445;17;37.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Bergland P;SYN00015;Thüringen;699;655;489;19;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Bergland P;SYN00015;Thüringen;594;611;472;18;40.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Bergland P;SYN00015;Thüringen;475;595;352;14;33.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Bergland P;SYN00015;Thüringen;457;489;320;12;39.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Bergland P;SYN00015;Thüringen;453;456;317;12;37.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;289;354;234;9;37.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;330;333;231;9;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;399;350;280;11;42.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;434;410;304;12;31.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;457;441;320;12;35.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;477;463;334;13;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;443;467;310;12;31.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;450;445;315;12;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;355;406;264;10;43.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;311;352;223;8;35.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;271;304;190;7;40.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;268;270;188;7;40.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;336;288;236;9;44.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;313;330;219;8;32.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;347;323;243;9;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;507;395;355;14;40.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;500;505;350;14;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;454;486;318;12;40.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;464;457;325;13;40.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;448;449;324;12;36.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;373;423;274;10;36.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;382;379;277;11;33.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;324;344;257;10;40.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;330;303;284;11;40.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;341;307;318;12;39.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;382;352;348;13;43.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;361;393;316;12;36.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;443;449;310;12;30.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;515;464;361;14;36.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;528;312;577;23;61.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;550;289;838;45;93.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;465;308;995;307;99.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;439;236;1198;533;150.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;336;212;1322;789;181.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Heide Q GmbH;SYN00016;Niedersachsen;332;198;1456;920;210.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Tal R eG;SYN00017;Saarland;284;303;251;10;44.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Tal R eG;SYN00017;Saarland;329;349;231;9;34.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Tal R eG;SYN00017;Saarland;344;334;241;9;35.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Tal R eG;SYN00017;Saarland;398;360;279;11;38.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Tal R eG;SYN00017;Saarland;404;400;283;11;38.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Tal R eG;SYN00017;Saarland;395;401;277;11;36.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Tal R eG;SYN00017;Saarland;400;397;280;11;34.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Tal R eG;SYN00017;Saarland;397;399;278;11;37.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Tal R eG;SYN00017;Saarland;374;390;262;10;41.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Tal R eG;SYN00017;Saarland;295;342;215;8;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Tal R eG;SYN00017;Saarland;280;299;196;7;36.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Tal R eG;SYN00017;Saarland;294;284;206;8;40.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Tal R eG;SYN00017;Saarland;287;292;201;8;37.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Tal R eG;SYN00017;Saarland;313;295;219;8;37.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Tal R eG;SYN00017;Saarland;398;253;364;14;58.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Tal R eG;SYN00017;Saarland;394;283;475;19;68.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Tal R eG;SYN00017;Saarland;422;289;608;24;70.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Tal R eG;SYN00017;Saarland;435;356;687;58;68.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Tal R eG;SYN00017;Saarland;458;294;851;181;93.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Tal R eG;SYN00017;Saarland;419;318;952;329;92.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Tal R eG;SYN00017;Saarland;374;260;1066;497;119.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Tal R eG;SYN00017;Saarland;313;219;1160;668;145.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Tal R eG;SYN00017;Saarland;298;209;1249;771;168.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Tal R eG;SYN00017;Saarland;234;216;1267;875;167.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Tal R eG;SYN00017;Saarland;311;224;1354;853;169.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Tal R eG;SYN00017;Saarland;339;219;1474;928;188.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Tal R eG;SYN00017;Saarland;361;255;1580;998;178.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Tal R eG;SYN00017;Saarland;414;285;1709;1047;169.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Tal R eG;SYN00017;Saarland;454;296;1867;1142;176.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Tal R eG;SYN00017;Saarland;457;310;2014;1276;182.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Tal R eG;SYN00017;Saarland;431;344;2101;1393;176.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Tal R eG;SYN00017;Saarland;427;286;2242;1531;222.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Tal R eG;SYN00017;Saarland;378;254;2366;1713;253.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Tal R eG;SYN00017;Saarland;333;247;2452;1855;268.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Tal R eG;SYN00017;Saarland;348;185;2615;1988;375.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-01;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;240;284;210;8;41.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-02;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;310;301;219;8;37.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-03;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;284;304;199;7;36.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-04;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;351;304;246;9;39.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-05;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;372;357;261;10;42.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-06;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;354;367;248;9;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-07;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;406;370;284;11;38.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-08;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;338;385;237;9;35.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-09;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;321;333;225;9;36.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-10;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;246;299;172;6;35.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-11;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;252;247;177;7;41.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2024-12;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;218;242;153;6;40.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-01;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;293;188;258;10;50.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-02;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;272;215;315;12;51.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-03;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;331;234;412;16;60.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-04;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;396;275;533;21;68.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-05;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;421;323;631;25;67.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-06;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;418;305;744;135;86.2;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-07;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;423;292;875;251;94.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-08;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;395;294;976;384;108.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-09;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;371;246;1101;534;131.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-10;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;262;227;1136;714;145.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-11;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;334;201;1269;742;171.6;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2025-12;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;237;192;1314;915;187.4;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-01;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;244;193;1365;953;197.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-02;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;294;208;1451;967;196.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-03;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;328;247;1532;997;170.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-04;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;366;297;1601;1011;149.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-05;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;417;720;1298;657;63.9;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-06;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;437;710;1025;373;60.0;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-07;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;449;712;762;110;41.5;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-08;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;364;671;455;18;42.1;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-09;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;355;561;249;9;29.3;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-10;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;300;339;210;8;36.8;2026-11-30;SYNTHETISCH - fiktive Beispieldaten
+2026-11;Netzbetreiber Bayern-Land S GmbH;SYN00018;Bayern;235;280;165;6;38.7;2026-11-30;SYNTHETISCH - fiktive Beispieldaten

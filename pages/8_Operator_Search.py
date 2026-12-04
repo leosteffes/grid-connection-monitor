@@ -28,8 +28,11 @@ if query and not results:
 if query:
     st.caption(f"{len(results)} Treffer")
 current = st.session_state.get("profile_operator")
-operator = st.selectbox("Netzbetreiber auswählen", results, index=results.index(current) if current in results else 0,
-                        key="profile_select")
+operator = st.selectbox("Netzbetreiber auswählen", results, index=results.index(current) if current in results else None,
+                        placeholder="Netzbetreiber wählen …", key="profile_select")
+if operator is None:
+    st.info("Bitte oben einen Netzbetreiber suchen oder aus der Liste wählen.", icon="🔍")
+    st.stop()
 st.session_state["profile_operator"] = operator
 
 row = ctx.table_all[ctx.table_all["operator"] == operator]
@@ -44,7 +47,8 @@ if in_list:
 else:
     b.button("Zur Beobachtungsliste hinzufügen", on_click=add_to_watchlist, args=([operator],), type="primary",
              width="stretch", disabled=len(f.watchlist) >= max_watchlist())
-st.caption(period_caption(win))
+if period_caption(win, ctx):
+    st.caption(period_caption(win, ctx))
 
 if row.empty:
     empty_state("Für diesen Netzbetreiber liegen in der aktuellen Filterauswahl keine Daten vor.")
@@ -55,7 +59,7 @@ r = row.iloc[0]
 st.markdown(f"Vorgänge/Leistung {badge('fakt')} · Zubau im Netzgebiet {badge('proxy')} · Grid Pressure Index {badge('modell')}",
             unsafe_allow_html=True)
 k = st.columns(4)
-k[0].metric("Vorgangsvolumen (aktuell)", fmt_int(r["requests_current"]),
+k[0].metric(ctx.count_label + ("" if ctx.snapshot else " (aktuell)"), fmt_int(r["requests_current"]),
             delta=fmt_pct(r["change_prev"]) + " ggü. Vorperiode" if pd.notna(r["change_prev"]) else None)
 k[1].metric("Veränderung zum Vorjahr", fmt_pct(r["change_yoy"]),
             help="'–' wenn für den Vorjahreszeitraum keine Daten vorliegen.")
