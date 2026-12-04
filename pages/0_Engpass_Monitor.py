@@ -32,9 +32,10 @@ raw = bn.load(demo)
 # ---------------------------------------------------------------------------
 if raw.empty:
     st.info("Die Rückstau-Zeitreihe aus dem Marktstammdatenregister wird gerade aufbereitet und erscheint nach der "
-            "nächsten Datenaktualisierung. Bis dahin zeigt diese Seite eine **Momentaufnahme ohne Trend**: "
-            "Netzbetreiber mit dem höchsten Anteil noch ungeprüfter Anlagen (registriert vor mindestens sechs Monaten).",
-            icon="🕒")
+            "nächsten Datenaktualisierung – dann mit der **Anzahl offener (ungeprüfter) Prüfungen** je Netzbetreiber und "
+            "ihrem Verlauf. Bis dahin zeigt diese Seite eine **Momentaufnahme ohne Trend**: Netzbetreiber mit dem höchsten "
+            "Anteil noch ungeprüfter Anlagen (registriert vor mindestens sechs Monaten). Absolute Zahlen offener Prüfungen "
+            "enthält diese Übergangsquelle nicht.", icon="🕒")
     t = ctx.table_all
     if t.empty or t["unchecked_share"].isna().all():
         empty_state("Für eine Momentaufnahme liegen keine Prüfdaten vor. Zum Ausprobieren: Datenbasis „Demo“ wählen.")
@@ -108,7 +109,8 @@ show = pd.DataFrame({
     "Status": table["status_label"],
     "Netzbetreiber": table["operator"],
     "Bundesland": table["state"],
-    f"Offen > {AGE} T.": table["open60"],
+    "Offen gesamt": table["open"],
+    f"davon > {AGE} T.": table["open60"],
     f"Veränd. {c.get('trend_months', 3)} Mon.": table["trend_abs"],
     "Veränd. %": table["trend_pct"],
     "Abbauzeit (Mon.)": clear,
@@ -118,7 +120,7 @@ show = pd.DataFrame({
     "Vorjahr (T.)": table["median_prev_year"],
     "Engpass-Indikator": table["indicator"],
 })
-styler = styled_table(show, int_cols=[f"Offen > {AGE} T.", "Abgeschl./Mon.", "Neu/Mon.", "Prüfdauer zuletzt (T.)",
+styler = styled_table(show, int_cols=["Offen gesamt", f"davon > {AGE} T.", "Abgeschl./Mon.", "Neu/Mon.", "Prüfdauer zuletzt (T.)",
                                       "Vorjahr (T.)"], dec_cols=["Engpass-Indikator"])
 styler = styler.apply(lambda col: [f"background-color:{bn.STATUS[s][1]};color:{'white' if s in ('acute', 'falling') else '#1F2933'}"
                                    for s in table["status"]], subset=["Status"])
@@ -130,7 +132,8 @@ styler = styler.format({
 event = st.dataframe(styler, hide_index=True, width="stretch", height=min(640, 36 * len(show) + 40),
                      on_select="rerun", selection_mode="multi-row", key="bn_table")
 st.caption(
-    f"**Offen > {AGE} T.** = registriert vor mehr als {AGE} Tagen, Prüfung nicht abgeschlossen · "
+    f"**Offen gesamt** = registriert, Netzbetreiberprüfung noch nicht abgeschlossen (ungeprüft) · **davon > {AGE} T.** = "
+    f"seit mehr als {AGE} Tagen offen – Grundlage für Status, Veränderung und Abbauzeit · "
     f"**Veränd.** = ggü. Ende {fmt_month(ref)} · **Abbauzeit** = Offen ÷ Ø abgeschlossene Prüfungen je Monat "
     "(letzte 3 vollständige Monate), wenn nichts Neues hinzukäme · **Neu/Mon.** größer als **Abgeschl./Mon.** "
     "heißt: Der Netzbetreiber kommt nicht hinterher · **Prüfdauer zuletzt** = Dauer der zuletzt abgeschlossenen "
