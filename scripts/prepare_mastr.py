@@ -250,6 +250,24 @@ BROWSER_UA = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like G
               "Chrome/124.0 Safari/537.36")
 
 
+def mastr_version(when, use_version: str = "current") -> str:
+    """MaStR-Versionsnummer nach festem Release-Zyklus (Releases am 1. April und 1. Oktober, wirksam ab Folgetag)."""
+    year, release = when.tm_year, 1
+    if when.tm_mon < 4 or (when.tm_mon == 4 and when.tm_mday == 1):
+        year, release = year - 1, 2
+    elif when.tm_mon > 10 or (when.tm_mon == 10 and when.tm_mday > 1):
+        release = 2
+    if use_version == "before":
+        year, release = (year - 1, 2) if release == 1 else (year, 1)
+    return f"{year % 100}.{release}"
+
+
+def export_url(when, use_version: str = "current") -> str:
+    """Öffentliche Download-Adresse des Gesamtdatenexports (Schema seit 2024, wie in open-mastr)."""
+    return (f"https://download.marktstammdatenregister.de/Gesamtdatenexport_"
+            f"{when.tm_year:04d}{when.tm_mon:02d}{when.tm_mday:02d}_{mastr_version(when, use_version)}.zip")
+
+
 def predownload_export(output_dir: str, attempts: int = 6) -> Path:
     """Lädt den Gesamtdatenexport robust herunter (Wiederholungen, Fortsetzen, Vortags-Dateien).
 
@@ -260,7 +278,6 @@ def predownload_export(output_dir: str, attempts: int = 6) -> Path:
     from datetime import datetime, timedelta
 
     import requests
-    from open_mastr.xml_download.utils_download_bulk import gen_xml_download_url
 
     today = datetime.now()
     target = Path(output_dir) / "data" / "xml_download" / f"Gesamtdatenexport_{today:%Y%m%d}.zip"
@@ -273,7 +290,7 @@ def predownload_export(output_dir: str, attempts: int = 6) -> Path:
     for days_back in (0, 1, 2):
         when = (today - timedelta(days=days_back)).timetuple()
         for version in ("current", "before"):
-            url = gen_xml_download_url(when, use_version=version)
+            url = export_url(when, version)
             if url not in urls:
                 urls.append(url)
 
