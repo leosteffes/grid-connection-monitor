@@ -38,6 +38,8 @@ jobs:
         run: python scripts/scrape_gfk.py
 
       - name: Marktstammdatenregister laden und verdichten
+        id: mastr
+        continue-on-error: true
         run: python scripts/prepare_mastr.py --download --since 2023-01-01
 
       - name: Änderungen committen
@@ -51,3 +53,9 @@ jobs:
             git commit -m "Datenaktualisierung $(date -u +%Y-%m-%d)"
             git push
           fi
+
+      - name: Fehler im MaStR-Schritt melden
+        if: steps.mastr.outcome == 'failure'
+        run: |
+          echo "::error::Die MaStR-Aktualisierung ist fehlgeschlagen. Protokoll im Schritt 'Marktstammdatenregister laden und verdichten' prüfen."
+          exit 1
